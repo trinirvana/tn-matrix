@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121113);--ink:light-dark(#151316,#f3f1f4);--mut:light-dark(#5c5761,#b3adb9);--line:light-dark(#d9d5dd,#39353d);--soft:light-dark(#f3f1f5,#1d1b20);--red:#c00;--redt:light-dark(#c00,#ff6b6b);--pur:#53c;--purt:light-dark(#53c,#ab9bff);--field:light-dark(#fff,#1d1b20)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121113);--ink:light-dark(#151316,#f3f1f4);--mut:light-dark(#5c5761,#b3adb9);--line:light-dark(#d9d5dd,#39353d);--soft:light-dark(#f3f1f5,#1d1b20);--red:#E8352A;--redt:light-dark(#E8352A,#ff6b6b);--pur:#53c;--purt:light-dark(#53c,#ab9bff);--field:light-dark(#fff,#1d1b20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -394,7 +394,7 @@ function typed(){const f=PK.f,raw=$('ty').value,v=f[2]==='t'?ptime(raw):Number(r
 /* radar */
 const AN=MX.map((_,i)=>-Math.PI/2+i*2*Math.PI/7),RR=152,pt=(i,r)=>[Math.cos(AN[i])*r,Math.sin(AN[i])*r].map(x=>x.toFixed(1));
 function radar(){const ring=q=>AN.map((_,i)=>pt(i,RR*q)).join(' ');
- $('radar').innerHTML=`<defs><radialGradient id="rg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#221a33"/><stop offset=".7" stop-color="#120f18"/><stop offset="1" stop-color="#0b0a0e"/></radialGradient><radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b74ee" stop-opacity=".75"/><stop offset="1" stop-color="#5533CC" stop-opacity=".55"/></radialGradient></defs><circle r="246" fill="url(#rg)" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/><circle r="236" fill="none" stroke="rgba(201,184,242,.10)"/><g id="web"><g fill="none" stroke="rgba(244,239,232,.16)">${[.2,.4,.6,.8,1].map(q=>`<polygon points="${ring(q)}"/>`).join('')}${AN.map((_,i)=>`<line x2="${pt(i,RR)[0]}" y2="${pt(i,RR)[1]}"/>`).join('')}</g><polygon id="poly" fill="url(#pg)" stroke="#c9b8f2" stroke-width="2.5" stroke-linejoin="round"/></g>${MX.map((k,i)=>{const[x,y]=pt(i,[0,3,4].includes(i)?196:203);return`<text x="${x}" y="${+y+5}" text-anchor="middle" fill="#fff" font-size="16" font-weight="500">${F.find(f=>f[0]===k)[3][1]}</text>`}).join('')}${MX.map((k,i)=>`<g class="k" data-i="${i}" tabindex="0" role="slider" aria-label="${F.find(f=>f[0]===k)[3][1]}" aria-valuemin="1" aria-valuemax="10"><circle r="26" fill="transparent"/><circle r="22" fill="#CC0000" fill-opacity=".22"/><circle class="kn" r="16" fill="#CC0000" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" fill="#fff" font-size="16" font-weight="600"></text></g>`).join('')}`}
+ $('radar').innerHTML=`<defs><radialGradient id="rg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#221a33"/><stop offset=".7" stop-color="#120f18"/><stop offset="1" stop-color="#0b0a0e"/></radialGradient><radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b74ee" stop-opacity=".75"/><stop offset="1" stop-color="#5533CC" stop-opacity=".55"/></radialGradient></defs><circle r="246" fill="url(#rg)" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/><circle r="236" fill="none" stroke="rgba(201,184,242,.10)"/><g id="web"><g fill="none" stroke="rgba(244,239,232,.16)">${[.2,.4,.6,.8,1].map(q=>`<polygon points="${ring(q)}"/>`).join('')}${AN.map((_,i)=>`<line x2="${pt(i,RR)[0]}" y2="${pt(i,RR)[1]}"/>`).join('')}</g><polygon id="poly" fill="url(#pg)" stroke="#c9b8f2" stroke-width="2.5" stroke-linejoin="round"/></g>${MX.map((k,i)=>{const[x,y]=pt(i,[0,3,4].includes(i)?196:203);return`<text x="${x}" y="${+y+5}" text-anchor="middle" fill="#fff" font-size="16" font-weight="500">${F.find(f=>f[0]===k)[3][1]}</text>`}).join('')}${MX.map((k,i)=>`<g class="k" data-i="${i}" tabindex="0" role="slider" aria-label="${F.find(f=>f[0]===k)[3][1]}" aria-valuemin="1" aria-valuemax="10"><circle r="26" fill="transparent"/><circle r="22" fill="#E8352A" fill-opacity=".22"/><circle class="kn" r="16" fill="#E8352A" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" fill="#fff" font-size="16" font-weight="600"></text></g>`).join('')}`}
 function place(){$('poly').setAttribute('points',MX.map((k,i)=>pt(i,RR*S[k]/10)).join(' '));document.querySelectorAll('#radar .k').forEach((g,i)=>{const v=S[MX[i]];g.setAttribute('transform',`translate(${pt(i,RR*v/10)})`);g.setAttribute('aria-valuenow',v);g.lastChild.textContent=v})}
 function rate(i,v){v=clamp(Math.round(v),1,10);const k=MX[i];if(v===S[k])return;S[k]=v;press(k);touched=true;render()}
 
@@ -415,7 +415,7 @@ function days(s,b,w){const r=b.tp,c=b.css,W=b.ftp,[m0,m1,m2,m3,m4,m5,m6]=w.m,wz=
  const DN=[['จันทร์','Monday'],['อังคาร','Tuesday'],['พุธ','Wednesday'],['พฤหัสบดี','Thursday'],['ศุกร์','Friday'],['เสาร์','Saturday'],['อาทิตย์','Sunday']];return D.map(d=>({h:`${t(DN[d[0]])}: ${d[2]?d[1]:t(['พัก','Rest'])}`,s:d[2]?hh(d[2]):'',b:d[3]}))}
 let OUT={};
 function render(){const b=base(S),d=DIST[S.dist],r=calc(S,b),sc=scenarios(S,b),dd=weeksTo(S.date),b1=belt(S),w=week(S,dd),who=S.name||t(['นักกีฬา','Athlete']);
- place();$('radar').classList.toggle('dim',!touched);$('race').textContent=[S.name,S.rname,dd==null?'':dd<0?t(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?t(['แข่งวันนี้','race day']):t([`อีก ${dd} วัน`,`${dd} days to go`])].filter(Boolean).join(' · ');
+ place();$('radar').classList.toggle('dim',!touched);$('race').textContent=[S.name,S.rname,dd==null?'':dd<0?t(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?t(['แข่งวันนี้','race day']):t([`อีก ${dd} วัน`,`${dd} days to go`]),cardDate(S.date)].filter(Boolean).join(' · ');
  $('T').textContent=$('dt').textContent=hms(r.total);$('dl').textContent=S.rname||t(d.n);
  $('rng').textContent=t([`ช่วงที่เป็นไปได้ ${hms(sc[2].total)} ถึง ${hms(sc[0].total)}`,`Likely range ${hms(sc[2].total)} to ${hms(sc[0].total)}`]);$('eg').textContent=touched?'':t(X.eg);
  $('sp').innerHTML=['swim','tr','bike','run'].map(k=>`<div class="${k==='tr'?'tr':''}" style="flex-grow:${r[k]}"><span>${t(X[k])}</span><b>${hms(r[k])}</b></div>`).join('');
@@ -451,6 +451,7 @@ function statics(){document.documentElement.lang=L?'en':'th';document.querySelec
  ['โซน: เปอร์เซ็นต์ของ 80/20 Endurance','Zones: 80/20 Endurance percentages.'],
  ['Matrix: คะแนนเต็ม 10 หมายถึงใช้ความฟิตได้ครบ คะแนนต่ำทำให้เสียเวลา แต่คะแนนสูงไม่ทำให้เร็วกว่าที่ร่างกายทำได้','Matrix: all tens means you use all of your fitness. Low ratings cost time, but no rating can make you faster than your body.'],
  ['ค่าคลื่นน้ำ เวทสูท โค้ง การวิ่งหลังจักรยาน และช่วงเวลา เป็นสมมติฐานที่ยังไม่ได้เทียบกับผลแข่งจริงของนักกีฬา ใช้เป็นแนวทาง ไม่ใช่คำรับประกัน','Chop, wetsuit, cornering, run-off-the-bike and range values are assumptions, not yet checked against real race results. Treat the time as a guide, not a promise.']].map(x=>`<p style="break-inside:avoid;margin-bottom:10px">${t(x)}</p>`).join('')}
+function cardDate(v){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return '';const [y,m,d]=v.split('-').map(Number);try{return new Intl.DateTimeFormat(L?'en-GB':'th-TH-u-ca-gregory',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)))}catch{return v}}
 /* share code */
 const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')};
 const enc=()=>{const u=new TextEncoder().encode(JSON.stringify(KEYS.map(k=>typeof S[k]==='number'?+S[k].toFixed(3):S[k])));const s=btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return`TN1.${sum(s)}.${s}`};
@@ -554,7 +555,7 @@ const acts=document.createElement('div');acts.className='heroActs np';const go=d
 const dlg=document.createElement('dialog');dlg.id='shareDlg';dlg.className='np';dlg.setAttribute('aria-labelledby','shareTitle');
 dlg.innerHTML='<div class="box"><h2 id="shareTitle" class="vh"></h2><div class="fmts" role="group"><button type="button" data-fmt="45" aria-pressed="true">4:5</button><button type="button" data-fmt="916" aria-pressed="false">9:16</button></div><img alt=""><div class="row"><button type="button" class="b p" id="shareGo"></button><button type="button" class="b" id="shareSave"></button><button type="button" class="b" id="shareClose"></button></div><p class="note" id="shareNote" role="status"></p></div>';
 document.body.appendChild(dlg);
-let fmt='45',files={},urls={};
+let fmt='45',files={},urls={},cardStyle='matrix';
 const canShareFiles=f=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch{return false}};
 function shareLabels(){shareBtn.querySelector('span').textContent=tt(['แชร์ผลลัพธ์','Share result']);
  $('shareTitle').textContent=tt(['การ์ดผลลัพธ์','Result card']);
@@ -568,16 +569,16 @@ function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 function fit(g,text,max,weight,size,fam){let s=size;do{g.font=`${weight} ${s}px ${fam}`;if(g.measureText(text).width<=max)break;s-=2}while(s>14);return s}
 let logoP=null;
 function logoImg(){if(!logoP)logoP=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='logo-b-small.png';});return logoP;}
-async function drawCard(kind){await loadFonts();
+async function drawCard(kind,style='classic'){await loadFonts();const mtx=style==='matrix';
  const story=kind==='916',W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const sans='"Inter Tight", "Noto Sans Thai", sans-serif',serif='"Instrument Serif", "Noto Serif Thai", serif';
  /* background follows the race-day sky */
- const SK={hot:['#3a170d','#1c0d0c','rgba(255,150,60,.45)','rgba(204,0,0,.34)'],sun:['#0d2a52','#0a1426','rgba(255,214,130,.42)','rgba(42,123,212,.40)'],wind:['#2b333d','#141920','rgba(135,150,168,.36)','rgba(135,150,168,.12)'],cool:['#0c1530','#0a0e1c','rgba(90,120,190,.36)','rgba(85,51,204,.18)'],mild:['#1b2230','#0e1118','rgba(120,140,170,.30)','rgba(85,51,204,.22)']};
- const sk=SK[skyKind()]||SK.mild;const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,sk[0]);lg.addColorStop(.5,sk[1]);lg.addColorStop(1,'#08070a');g.fillStyle=lg;g.fillRect(0,0,W,H);
+ const SK={hot:['#3a170d','#1c0d0c','rgba(255,150,60,.45)','rgba(232,53,42,.34)'],sun:['#0d2a52','#0a1426','rgba(255,214,130,.42)','rgba(42,123,212,.40)'],wind:['#2b333d','#141920','rgba(135,150,168,.36)','rgba(135,150,168,.12)'],cool:['#0c1530','#0a0e1c','rgba(90,120,190,.36)','rgba(85,51,204,.18)'],mild:['#1b2230','#0e1118','rgba(120,140,170,.30)','rgba(85,51,204,.22)']};
+ const sk=mtx?['#1a0b10','#0d090d','rgba(232,53,42,.30)','rgba(85,51,204,.26)']:SK[skyKind()]||SK.mild;const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,sk[0]);lg.addColorStop(.5,sk[1]);lg.addColorStop(1,'#08070a');g.fillStyle=lg;g.fillRect(0,0,W,H);
  let rg=g.createRadialGradient(W*.8,-60,0,W*.8,-60,W*1.0);rg.addColorStop(0,sk[2]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
  rg=g.createRadialGradient(0,H*.05,0,0,H*.05,W*.9);rg.addColorStop(0,sk[3]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
  g.textAlign='center';g.textBaseline='alphabetic';
- const top=story?250:96;
+ const top=story?(mtx?318:250):96;
  /* wordmark, drawn once: TRI in cream, NIRVANA in coral, tracked like the header pill */
  g.font='600 34px '+sans;try{g.letterSpacing='6px'}catch{}
  const A='TRI',B='NIRVANA',gap=22,wa=g.measureText(A).width,wb=g.measureText(B).width,tw=wa+gap+wb,px=34,pw=tw+px*2,ph=76;
@@ -589,13 +590,15 @@ async function drawCard(kind){await loadFonts();
  g.textAlign='left';g.fillStyle='rgba(255,255,255,.86)';g.fillText(A,tx,top);g.fillStyle='#ff6a5e';g.fillText(B,tx+wa+gap,top);
  try{g.letterSpacing='0px'}catch{} g.textAlign='center';
  g.font='500 32px '+sans;g.fillStyle='#c9b8f2';g.fillText('Mastery Matrix',W/2,top+76);
+ if(mtx){await drawMatrixCard(g,{story,W,H,top,sans,serif});return new Promise(res=>c.toBlob(res,'image/png'));}
  /* who and race */
  const dd=weeksTo(S.date),d=DIST[S.dist];
  const days=dd==null?'':dd<0?tt(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?tt(['แข่งวันนี้','race day']):tt([`อีก ${dd} วัน`,`${dd} days to go`]);
  const nm=(S.name||'').trim();
  let y=story?600:330;
  if(nm){fit(g,nm,W-200,500,46,sans);g.fillStyle='#fff';g.fillText(nm,W/2,y);y+=story?70:58;}
- const race=[S.rname||tt(d.n),days].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?36:42,sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,y);
+ const dateW=cardDate(S.date);
+ const race=[S.rname||tt(d.n),...cardRaceStatus()].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?36:42,sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,y);
  /* predicted time: always the final values, never a mid-animation frame */
  const fin=anim?anim.fin:null;const T=fin?fin.T:$('T').textContent,RN=fin?fin.rng:$('rng').textContent;
  y+=story?330:262;g.font=`400 ${story?280:250}px ${serif}`;g.fillStyle='#fff';g.fillText(T,W/2,y);
@@ -608,9 +611,27 @@ async function drawCard(kind){await loadFonts();
   g.fillStyle='rgba(255,255,255,.76)';g.font='400 31px '+sans;g.fillText(dv.querySelector('span').textContent,x+cw/2,sy+92);
   g.fillStyle='#fff';g.font='400 60px '+serif;g.fillText(fin&&fin.sp[i]!=null?fin.sp[i]:dv.querySelector('b').textContent,x+cw/2,sy+166);});
  /* conditions label */
- let cy=sy+ch+(story?110:70);g.font='400 30px '+sans;const chip=skyChip.textContent,chw=g.measureText(chip).width+56;
+ let cy=sy+ch+(story?110:70);
+ if(style==='matrix'){
+  const fy0=story?H-300:H-150,R0=story?84:58,my=(sy+ch+fy0-64)/2-(story?22:6);g.save();g.translate(W/2-(story?190:170),my);
+  const an=MX.map((_,i)=>-Math.PI/2+i*2*Math.PI/7),pp=(i,r)=>[Math.cos(an[i])*r,Math.sin(an[i])*r];
+  g.strokeStyle='rgba(244,239,232,.18)';g.lineWidth=2;
+  for(const q of [.5,1]){g.beginPath();an.forEach((_,i)=>{const [x,y]=pp(i,R0*q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();}
+  an.forEach((_,i)=>{const [x,y]=pp(i,R0);g.beginPath();g.moveTo(0,0);g.lineTo(x,y);g.stroke();});
+  g.beginPath();MX.forEach((k,i)=>{const [x,y]=pp(i,R0*S[k]/10);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
+  g.fillStyle='rgba(85,51,204,.55)';g.fill();g.strokeStyle='#c9b8f2';g.lineWidth=4;g.stroke();
+  MX.forEach((k,i)=>{const [x,y]=pp(i,R0*S[k]/10);g.beginPath();g.arc(x,y,11,0,6.2832);g.fillStyle='#E8352A';g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();});
+  g.restore();
+  const b1=belt(S),B=BT[BELT[b1.i]];
+  cy=my+R0+(story?58:44);g.font='500 32px '+sans;const bl=$('bH').textContent+' · '+b1.score.toFixed(1)+'/10',bw=g.measureText(bl).width+70;
+  g.fillStyle='rgba(8,7,12,.45)';g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=2;const bx=W/2+(story?120:110);cy=my-6;rr(g,bx-bw/2,cy-38,bw,56,28);g.fill();g.stroke();
+  g.beginPath();g.arc(bx-bw/2+28,cy-10,11,0,6.2832);g.fillStyle=B[1];g.fill();g.strokeStyle='rgba(255,255,255,.5)';g.stroke();
+  g.fillStyle='#f4efe8';g.fillText(bl,bx+14,cy);
+  cy+=story?64:56;g.font='400 26px '+sans;g.fillStyle='rgba(244,239,232,.7)';g.fillText(S.temp+'°C · '+S.rh+'% · '+tt(['ลม ','wind '])+S.wind+' km/h',bx,cy);
+ }else{
+ g.font='400 30px '+sans;const chip=skyChip.textContent,chw=g.measureText(chip).width+56;
  g.fillStyle='rgba(8,7,12,.45)';g.strokeStyle='rgba(255,255,255,.16)';rr(g,W/2-chw/2,cy-40,chw,60,30);g.fill();g.stroke();
- g.fillStyle='#f4efe8';g.fillText(chip,W/2,cy);
+ g.fillStyle='#f4efe8';g.fillText(chip,W/2,cy);}
  /* example label only while the example athlete is showing */
  if(!touched){cy+=story?100:72;const ex=tt(['นักกีฬาตัวอย่าง','Example athlete']);g.font='400 30px '+sans;const ew=g.measureText(ex).width+52;
   g.fillStyle='rgba(201,184,242,.12)';g.strokeStyle='rgba(201,184,242,.36)';rr(g,W/2-ew/2,cy-40,ew,58,29);g.fill();g.stroke();g.fillStyle='#f4efe8';g.fillText(ex,W/2,cy);}
@@ -618,7 +639,7 @@ async function drawCard(kind){await loadFonts();
  const fy=story?H-300:H-150;g.strokeStyle='rgba(244,239,232,.14)';g.lineWidth=2;g.beginPath();g.moveTo(140,fy-64);g.lineTo(W-140,fy-64);g.stroke();
  g.font='400 34px '+sans;g.fillStyle='#cfc9d4';g.fillText(tt(['ทำนายเวลาเข้าเส้นชัยของคุณที่ ','Predict your finish time at '])+TN_SHARE_SITE,W/2,fy);
  return new Promise(res=>c.toBlob(res,'image/png'));}
-async function makeAll(){for(const k of ['45','916']){if(urls[k])URL.revokeObjectURL(urls[k]);const b=await drawCard(k);files[k]=new File([b],`tri-nirvana-mastery-matrix-${k==='45'?'post':'story'}.png`,{type:'image/png'});urls[k]=URL.createObjectURL(b);}}
+async function makeAll(){for(const k of ['45','916']){if(urls[k])URL.revokeObjectURL(urls[k]);const b=await drawCard(k,cardStyle);files[k]=new File([b],`tri-nirvana-mastery-matrix-${k==='45'?'post':'story'}.png`,{type:'image/png'});urls[k]=URL.createObjectURL(b);}}
 function showFmt(){dlg.querySelector('img').src=urls[fmt];dlg.querySelectorAll('[data-fmt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fmt===fmt));shareLabels();}
 shareBtn.onclick=async()=>{finish();$('shareNote').textContent='';if(!dlg.open)dlg.showModal();shareLabels();await makeAll();showFmt();};
 dlg.querySelector('.fmts').onclick=e=>{const b=e.target.closest('[data-fmt]');if(b){fmt=b.dataset.fmt;showFmt();}};
@@ -629,10 +650,436 @@ $('shareClose').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 /* ---------- hooks ---------- */
-const r0=render;render=function(){r0();sky();countUp();};
+globalThis.TN_SHARE={makeAll,showFmt,setStyle(v){cardStyle=v},getStyle(){return cardStyle}};const r0=render;render=function(){r0();sky();countUp();};
 const s0=statics;statics=function(){s0();sky();shareLabels();};
 sky();shareLabels();prevV=readVals();live.textContent=tt(['เวลาที่คาดการณ์ ','Predicted finish '])+$('T').textContent+', '+$('rng').textContent;
 })();
+
+/* ===== Tabs preview: Matrix, Numbers, Race, Training, Guide. Added 25 Dec 2026. ===== */
+(()=>{
+const tt=a=>a[L];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const TABS=[
+ ['matrix',['Matrix','Matrix'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 21.5,9.4 17.9,20.5 6.1,20.5 2.5,9.4"/><polygon points="12,7 16.5,10.3 14.8,15.6 9.2,15.6 7.5,10.3" opacity=".55"/></svg>'],
+ ['numbers',['ข้อมูล','Numbers'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>'],
+ ['race',['วันแข่ง','Race'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3"/><path d="M6 4h12l-2.5 4L18 12H6"/></svg>'],
+ ['training',['การซ้อม','Training'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15l2.5 2.5L16 13"/></svg>'],
+ ['guide',['คู่มือ','Guide'],'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>']];
+const IDS=TABS.map(x=>x[0]);
+/* sport icons: drawn lines, inherit colour */
+const ICON={
+ swim:'<svg class="spi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16.5" cy="6" r="2"/><path d="M3 12.5 9 9l4.5 2.5 3-1.5"/><path d="M9 9 6.5 5.5"/><path d="M2 17c1.7 0 1.7 1.4 3.3 1.4S7 17 8.7 17s1.7 1.4 3.3 1.4S13.7 17 15.3 17s1.7 1.4 3.3 1.4S20.3 17 22 17"/><path d="M2 20.5c1.7 0 1.7 1.2 3.3 1.2"/></svg>',
+ bike:'<svg class="spi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.8"/><circle cx="18.5" cy="16.5" r="3.8"/><path d="M5.5 16.5 9 9h6l3.5 7.5M9 9l3 7.5h-6.5M15 9l1.2-3H18"/><path d="M1.5 6.5h4M0.8 9.5h3"/></svg>',
+ run:'<svg class="spi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2"/><path d="M8.5 21l3-5-2.5-2.5 1.5-5 3.5 2.5 3 1"/><path d="M10.5 8.5 7 10l-1.5 3"/><path d="M11.5 16l3 2 1 3"/><path d="M1.5 8h3.5M2.5 12h2.5"/></svg>',
+ tr:'<svg class="spi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>'};
+
+const main=document.querySelector('main');
+const hero=$('hero'), intro=$('intro'), start=$('start'), matrixCard=$('matrixCard'), belt=$('belt'), guide=$('guide');
+const whySec=$('why').closest('section'), scSec=$('sc').closest('section'), zSec=$('zt').closest('section'), weekSec=$('days').closest('section');
+const coachSec=$('coach').closest('section'), methSec=$('meth').closest('section');
+const footer=document.querySelector('footer');
+
+/* top bar */
+const topbar=document.createElement('div');topbar.id='topbar';topbar.className='np';
+const top=hero.querySelector('.top');
+topbar.innerHTML='<div class="tbIn"></div>';
+const tbIn=topbar.firstChild;
+const mark=top.querySelector('.mark'), langBox=top.querySelector('.lang');
+tbIn.append(mark);
+const mid=document.createElement('div');mid.className='tbMid';mid.innerHTML='<span class="tbLab" id="tbLab"></span><b id="topT" class="num"></b>';
+tbIn.append(mid,langBox);
+document.body.prepend(topbar);
+
+/* tab bar */
+const bar=document.createElement('nav');bar.id='tabbar';bar.className='np';
+bar.innerHTML='<div class="tl" role="tablist"></div>';
+document.body.appendChild(bar);
+const tl=bar.firstChild;
+
+/* panels */
+const panels={};
+for(const id of IDS){const p=document.createElement('div');p.className='tp';p.id='tab-'+id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tb-'+id);p.tabIndex=-1;panels[id]=p;main.appendChild(p);
+ const b=document.createElement('button');b.type='button';b.id='tb-'+id;b.setAttribute('role','tab');b.setAttribute('aria-controls','tab-'+id);b.dataset.tab=id;b.innerHTML=TABS.find(x=>x[0]===id)[2]+'<span></span>';tl.appendChild(b);}
+
+/* --- Matrix panel: hero with the radar --- */
+const glance=hero.querySelector('.glance');
+const mHead=document.createElement('div');mHead.className='mHead';
+glance.prepend(mHead);mHead.append($('race'));
+const mTime=document.createElement('div');mTime.className='mTime';mHead.append(mTime);mTime.append($('T'),$('Tlive'));
+mHead.append($('rng'));
+const radarWrap=matrixCard.querySelector('.radarwrap');radarWrap.classList.add('heroR');
+const mxText=matrixCard.querySelector('.rtext');mxText.id='mxText';mxText.classList.add('np-keep');
+$('rng').after(radarWrap);
+const axInfo=document.createElement('p');axInfo.className='axInfo';axInfo.id='axInfo';axInfo.setAttribute('aria-live','polite');radarWrap.after(axInfo);
+axInfo.after($('sp'));
+$('sp').after($('eg'));
+const mActs=document.createElement('div');mActs.className='mActs';$('eg').after(mActs);
+const go=hero.querySelector('a.go');mActs.append(go);
+hero.querySelector('.lead')?.remove();
+
+panels.matrix.append(hero,whySec,mxText,belt);
+matrixCard.remove();
+
+/* --- Numbers --- */
+panels.numbers.append(start);
+
+/* --- Race: course line, scenarios + race plan, share --- */
+const raceSec=document.createElement('section');raceSec.className='band';raceSec.id='course';
+raceSec.innerHTML='<div class="in"><h2 id="courseH"></h2><div class="course"><div class="courseBar" id="courseBar" aria-hidden="true"></div><div class="courseLegs" id="courseLegs"></div><p class="condLine" id="condLine"></p></div></div>';
+const shareSec=document.createElement('section');shareSec.className='band np';shareSec.id='shareSec';
+shareSec.innerHTML='<div class="in"><div class="row" id="shareRow"></div></div>';
+panels.race.append(raceSec,scSec,shareSec);{const sb=$('shareBtn');if(sb)shareSec.querySelector('#shareRow').append(sb);}hero.querySelector('.heroActs')?.remove();
+
+
+/* --- Training --- */
+panels.training.append(zSec,weekSec);
+
+/* --- Guide --- */
+panels.guide.append(intro,guide,methSec,coachSec);
+
+/* move the two halves of the scores/plan section: scores stay? scSec holds scores + plan. keep together on Race */
+
+/* sub-navigation */
+function subnav(panel,items){const n=document.createElement('div');n.className='subnav np';n.setAttribute('role','group');
+ n.innerHTML=items.map(([id,key])=>'<button type="button" data-to="'+id+'"><span data-sub="'+key+'"></span></button>').join('');
+ panel.prepend(n);
+ n.onclick=e=>{const b=e.target.closest('[data-to]');if(!b)return;const el=document.getElementById(b.dataset.to);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(topbar.offsetHeight+8);scrollTo({top:Math.max(0,y),behavior:RM.matches?'auto':'smooth'});n.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x===b));};
+ return n;}
+/* give fieldsets ids */
+function tagFields(){const fs=[...$('fields').querySelectorAll('fieldset')];['fs-fit','fs-race','fs-cond','fs-skills','fs-mx'].forEach((id,i)=>{if(fs[i])fs[i].id=id});
+ /* sport marks on fitness tiles */
+ for(const [k,s] of [['css','swim'],['ftp','bike'],['tp','run'],['sw','swim'],['bk','bike'],['rn','run']]){const el=$('f-'+k);const lab=el?.closest('div')?.querySelector('span');}
+ dateWords();}
+const SUB={
+ fit:['ความฟิต','Fitness'],race:['รายการแข่ง','Race'],cond:['สนามและอากาศ','Course and conditions'],skills:['ทักษะวันแข่ง','Race-day skills'],mx:['คะแนน Matrix','Matrix ratings'],
+ why:['เวลาหายไปตรงไหน','Where the time goes'],gain:['ได้เวลาคืน','Biggest gains'],belt:['เข็มขัด','Belt'],
+ plan:['แผนวันแข่ง','Race-day plan'],sc:['สามสถานการณ์','Three scenarios'],share:['แชร์ผลลัพธ์','Share result'],
+ zones:['โซนการฝึก','Zones'],week:['สัปดาห์นี้','This week'],
+ intro:['เริ่มต้น','Start'],how:['วิธีใช้','How to use'],meth:['วิธีคำนวณ','How it works'],coach:['โค้ช','Coach']};
+whySec.id='whySec';$('plan').closest('div').id='planBox';$('sc').closest('div').id='scBox';
+subnav(panels.numbers,[['fs-fit','fit'],['fs-race','race'],['fs-cond','cond'],['fs-skills','skills'],['fs-mx','mx']]);
+subnav(panels.matrix,[['hero','mx'],['whySec','why'],['belt','belt']]);
+subnav(panels.race,[['course','race'],['planBox','plan'],['scBox','sc'],['shareSec','share']]);
+subnav(panels.training,[['zt','zones'],['days','week']]);
+subnav(panels.guide,[['intro','intro'],['guide','how'],['meth','meth'],['coach','coach']]);
+/* first matrix sub chip should say Matrix: reuse */
+panels.matrix.querySelector('.subnav [data-sub=mx]').dataset.sub='matrixTab';SUB.matrixTab=['Matrix','Matrix'];
+
+/* sport icons in splits */
+function sportSplits(){const ks=['swim','tr','bike','run'];[...$('sp').children].forEach((d,i)=>{if(!d.querySelector('.spi'))d.insertAdjacentHTML('afterbegin',ICON[ks[i]]);});}
+
+
+/* ===== Race date handling, 25 Dec 2026 =====
+   - A race name of the user's own with no date ever set shows "Add race date" / "ใส่วันแข่ง" instead of the example countdown.
+   - The untouched example keeps its example date, labelled as the example.
+   - Only complete dates from 2026 to 2040 are accepted; Buddhist years 2569-2583 are converted (minus 543); partial years are ignored.
+   - Day / month name / year picker replaces the native date field, so day and month cannot be swapped. */
+const EXR='Ironman 70.3 Thailand';
+const DKEY='tn-matrix-date';
+let dateSet=false;
+function isoOk(v){if(typeof v!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v))return false;const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;}
+/* returns a clean ISO date, '' for empty, or null if not acceptable */
+function cleanDate(v){if(v===''||v==null)return '';if(typeof v!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v))return null;let [y,m,d]=v.split('-').map(Number);
+ if(y>=2569&&y<=2583)y-=543;if(y<2026||y>2040)return null;const o=y+'-'+pad(m)+'-'+pad(d);return isoOk(o)?o:null;}
+/* saved data / coach codes: convert Buddhist years and drop partial years, keep anything else that loads */
+function cleanStored(v){if(typeof v!=='string'||!v)return '';if(!/^\d{4}-\d\d-\d\d$/.test(v))return '';let [y,m,d]=v.split('-').map(Number);
+ if(y>=2569&&y<=2583){y-=543;const o=y+'-'+pad(m)+'-'+pad(d);return isoOk(o)?o:'';}
+ if(y<1000)return '';return isoOk(v)?v:'';}
+function ownRaceName(){const n=String(S.rname||'').trim();return !!n&&n!==EXR;}
+function dateMissing(){return touched&&!dateSet&&ownRaceName();}
+function effDate(){return dateMissing()?'':S.date;}
+/* pieces after the race name: countdown and date, or Add race date, or example label */
+
+function raceLine(){const el=$('race');if(!el)return;const d=DIST[S.dist];
+ el.textContent=[S.name,S.rname,...raceStatus()].filter(Boolean).join(' · ');}
+function cardRaceStatus(){return raceStatus().filter(x=>x!=='Add race date'&&x!=='ใส่วันแข่ง');}
+function raceStatus(){const ex=tt(['ตัวอย่าง','example']);
+ if(dateMissing())return [tt(['ใส่วันแข่ง','Add race date'])];
+ const dd=weeksTo(S.date);if(dd==null)return touched&&!S.date&&ownRaceName()?[tt(['ใส่วันแข่ง','Add race date'])]:[];
+ const days=dd<0?tt(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?tt(['แข่งวันนี้','race day']):tt(['อีก '+dd+' วัน',dd+' days to go']);
+ const dw=cardDate(S.date);
+ return !touched?[days+' ('+ex+')',dw]:[days,dw];}
+
+/* date in words */
+/* keep 'days to go' and the date together so the race line wraps cleanly */
+function raceWrap(){const el=$('race');if(!el||el.children.length)return;const tx=el.textContent;const nt=tx.replace(/(\d+) (days to go)/,'$1\u00a0$2').replace(/อีก (\d+) วัน/,'อีก\u00a0$1\u00a0วัน').replace(/ · (\d+ \S+ \d{4})$/,' ·\u00a0$1');if(nt!==tx)el.textContent=nt;}
+function dateWords(){const inp=$('f-date');if(!inp)return;let el=$('dateWords');if(!el){el=document.createElement('span');el.id='dateWords';el.className='dw';inp.parentNode.appendChild(el);}
+ const miss=dateMissing();el.textContent=miss?tt(['ใส่วันแข่ง','Add race date']):(S.date?fmtDate(S.date):'');el.classList.toggle('miss',miss);}
+function fmtDate(v){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return '';const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));
+ try{return new Intl.DateTimeFormat(L?'en-GB':'th-TH-u-ca-gregory',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}catch{return v}}
+
+/* radar: labels in the page language, sport sectors, tap for meaning */
+const AXTH={heart:'ใจ',time:'เวลา',reality:'ความเป็นจริง',elements:'ธาตุ',nutrition:'โภชนาการ',knowledge:'ความรู้',motivation:'แรงจูงใจ'};
+let axSel=-1;
+function radarLabels(){const labs=[...document.querySelectorAll('#radar .axLab')];
+ labs.forEach((g,i)=>{const k=MX[i],f=F.find(x=>x[0]===k);g.querySelector('.nm').textContent=L?f[3][1]:AXTH[k];g.setAttribute('aria-label',f[3][L]+' '+S[k]+'/10');});
+ document.querySelectorAll('#radar .k').forEach((g,i)=>g.setAttribute('aria-label',F.find(f=>f[0]===MX[i])[3][L]));
+ showAx();}
+function buildRadarExtras(){const R=$('radar');
+ /* sectors: three sport arcs behind the web, swim / bike / run */
+ const arc=(a0,a1,r0,r1)=>{const p=(a,r)=>[(Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1)];const big=(a1-a0)>Math.PI?1:0;
+  const[x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);return 'M'+x0+' '+y0+' A'+r1+' '+r1+' 0 '+big+' 1 '+x1+' '+y1+' L'+x2+' '+y2+' A'+r0+' '+r0+' 0 '+big+' 0 '+x3+' '+y3+' Z';};
+ const seg=2*Math.PI/3,off=-Math.PI/2-seg/2;
+ const cols=[['swim','#5cc8ff'],['bike','#ff6a5e'],['run','#3ccf7e']];
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','sectors');g.setAttribute('aria-hidden','true');
+ g.innerHTML=cols.map(([s,c],i)=>'<path class="sector" d="'+arc(off+i*seg+.03,off+(i+1)*seg-.03,158,170)+'" fill="'+c+'" fill-opacity=".55"/>').join('');
+ R.querySelector('#web').before(g);
+ /* wrap labels so they can be tapped */
+ [...R.querySelectorAll(':scope > text')].forEach((tx,i)=>{const w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class','axLab');w.dataset.i=i;w.setAttribute('tabindex','0');w.setAttribute('role','button');
+  tx.replaceWith(w);w.appendChild(tx);tx.classList.add('nm');tx.removeAttribute('font-size');
+  const sc=document.createElementNS('http://www.w3.org/2000/svg','text');sc.setAttribute('class','sc');sc.setAttribute('text-anchor','middle');w.appendChild(sc);
+  const hit=document.createElementNS('http://www.w3.org/2000/svg','rect');hit.setAttribute('fill','transparent');w.appendChild(hit);});
+ placeLabels();}
+function placeLabels(){const labs=[...document.querySelectorAll('#radar .axLab')];
+ labs.forEach((w,i)=>{const a=AN[i],[x,y]=pt(i,192);const tx=w.querySelector('.nm'),sc=w.querySelector('.sc');
+  const c=Math.cos(a),s=Math.sin(a);const anchor=c>.3?'start':c<-.3?'end':'middle';
+  tx.setAttribute('text-anchor',anchor);sc.setAttribute('text-anchor',anchor);
+  const dx=c>.3?6:c<-.3?-6:0;tx.setAttribute('x',(+x+dx).toFixed(1));sc.setAttribute('x',(+x+dx).toFixed(1));
+  const top=s<-.9;tx.setAttribute('y',(top?+y-8:+y+(s>.3?14:6)).toFixed(1));sc.setAttribute('y',(+tx.getAttribute('y')+17).toFixed(1));
+  tx.style.fontSize=(L?'19px':'19px');});
+ labelBoxes();}
+function labelBoxes(){document.querySelectorAll('#radar .axLab').forEach(w=>{const hit=w.querySelector('rect');let bb;try{bb=w.getBBox()}catch{return}
+  hit.setAttribute('x',bb.x-8);hit.setAttribute('y',bb.y-6);hit.setAttribute('width',bb.width+16);hit.setAttribute('height',bb.height+12);});}
+function showAx(){const labs=[...document.querySelectorAll('#radar .axLab')];
+ labs.forEach((w,i)=>{w.setAttribute('aria-pressed',i===axSel);w.querySelector('.sc').textContent=S[MX[i]]+'/10';});
+ axInfo.classList.toggle('on',axSel>=0);if(axSel<0){axInfo.innerHTML='<span class="mut">'+esc(tt(['แตะชื่อด้านบนวงกลมเพื่อดูความหมาย หรือลากจุดเพื่อให้คะแนน','Tap a name around the circle to see what it means, or drag a point to rate it.']))+'</span>';return;}
+ const k=MX[axSel],f=F.find(x=>x[0]===k);axInfo.innerHTML='<b>'+esc(f[3][L])+' '+S[k]+'/10</b> · <span class="mut">'+esc(t(f[4]))+'</span>';}
+{const R=$('radar');
+ R.addEventListener('click',e=>{const w=e.target.closest('.axLab');if(w){const i=+w.dataset.i;axSel=axSel===i?-1:i;showAx();}});
+ R.addEventListener('keydown',e=>{const w=e.target.closest('.axLab');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+w.dataset.i;axSel=axSel===i?-1:i;showAx();}});
+}
+
+/* course line on Race */
+function course(){const bs=[...$('sp').children].map(d=>d.querySelector('b'));
+ const vals=['swim','tr','bike','run'].map(k=>k);
+ const secs=bs.map(b=>{const p=String(b.textContent).split(':').map(Number);return p.reduce((a,x)=>a*60+x,0)});
+ const tot=secs.reduce((a,b)=>a+b,0)||1;const ks=['swim','tr','bike','run'];
+ $('courseBar').innerHTML=ks.map((k,i)=>'<i class="'+k+'" style="width:'+(secs[i]/tot*100).toFixed(2)+'%"></i>').join('');
+ $('courseLegs').innerHTML=ks.map((k,i)=>'<div style="--c:var(--c-'+k+')">'+ICON[k]+'<span>'+esc($('sp').children[i].querySelector('span').textContent)+'</span><b>'+esc(bs[i].textContent)+'</b><small>'+Math.round(secs[i]/tot*100)+'%</small></div>').join('');
+ $('courseH').textContent=tt(['เส้นทางการแข่ง','Race course']);
+ const d=DIST[S.dist];
+ const cond=[S.temp+'°C',S.rh+'%',tt(['ลม ','wind '])+S.wind+' km/h'].join(' · ');
+ $('condLine').innerHTML=esc((S.rname||t(d.n))+' · '+cond)+(dateMissing()?' · <a href="#numbers">'+esc(tt(['ใส่วันแข่ง','Add race date']))+'</a>':S.date?' · '+esc(fmtDate(S.date)):'')+' · <a href="#numbers">'+esc(tt(['แก้ไขในข้อมูล','Edit in Numbers']))+'</a>';}
+
+/* tab switching */
+let cur=null;const pos={};
+const OLD={start:'numbers',numbers:'numbers',guide:'guide',intro:'guide',coach:'guide',belt:'matrix',zones:'training',zt:'training',zP:'training',week:'training',days:'training',why:'matrix',gain:'matrix',matrixCard:'matrix',hero:'matrix',matrix:'matrix',race:'race',course:'race',training:'training',plan:'race'};
+function tabOfEl(el){const p=el.closest('.tp');return p?p.id.slice(4):null}
+function show(id,opt={}){if(!IDS.includes(id))id='matrix';
+ if(cur&&cur!==id)pos[cur]=scrollY;
+ const prev=cur;cur=id;
+ for(const k of IDS){const on=k===id;panels[k].hidden=!on;$('tb-'+k).setAttribute('aria-selected',on);$('tb-'+k).tabIndex=on?0:-1;}
+ if(prev&&prev!==id&&!RM.matches){const dir=IDS.indexOf(id)>IDS.indexOf(prev)?1:-1;panels[id].style.setProperty('--dx',(dir*18)+'px');panels[id].style.animation='none';void panels[id].offsetWidth;panels[id].style.animation='';}
+ if(opt.target){const el=opt.target;const y=el.getBoundingClientRect().top+scrollY-(topbar.offsetHeight+8);scrollTo(0,Math.max(0,y));}
+ else if(opt.keep!==true){scrollTo(0,pos[id]??0);}
+ if(opt.focus)panels[id].focus({preventScroll:true});
+ if(id==='matrix')labelBoxes();
+ if(opt.history==='push')history.pushState({tab:id},'', '#'+id);
+ else if(opt.history==='replace')history.replaceState({tab:id},'', '#'+id);}
+tl.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;const id=b.dataset.tab;if(id===cur){scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}show(id,{history:'push'});});
+tl.addEventListener('keydown',e=>{const i=IDS.indexOf(cur);let n=null;
+ if(e.key==='ArrowRight')n=(i+1)%5;else if(e.key==='ArrowLeft')n=(i+4)%5;else if(e.key==='Home')n=0;else if(e.key==='End')n=4;
+ if(n==null)return;e.preventDefault();show(IDS[n],{history:'push'});$('tb-'+IDS[n]).focus();});
+function fromHash(h,hist){h=(h||'').replace(/^#/,'');if(!h){show('matrix',{history:hist});return}
+ const el=document.getElementById(h);const tab=IDS.includes(h)?h:OLD[h]||(el?tabOfEl(el):null)||'matrix';
+ show(tab,{history:hist,target:el&&!IDS.includes(h)&&el!==panels[tab]?el:null});}
+addEventListener('popstate',()=>fromHash(location.hash));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);if(!h)return;
+ const el=document.getElementById(h);const tab=IDS.includes(h)?h:OLD[h]||(el?tabOfEl(el):null);if(!tab)return;e.preventDefault();
+ const target=el&&el.closest('.tp')&&!IDS.includes(h)?el:null;show(tab,{history:'push',target});});
+
+/* swipe */
+{let x0=null,y0=0,pid=null,lock=null,edge=false,t0=0;
+ const bad='input,textarea,select,.drum,#drums,#radar .k,.rate,.chips,.subnav,table,pre,dialog,#sheet,#shareDlg,#tabbar,#topbar,[contenteditable]';
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;if(e.target.closest(bad)){x0=null;return}
+  x0=e.clientX;y0=e.clientY;pid=e.pointerId;lock=null;t0=Date.now();edge=e.clientX<22||e.clientX>innerWidth-22;},{passive:true});
+ document.addEventListener('pointermove',e=>{if(x0==null||e.pointerId!==pid||lock)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<12&&Math.abs(dy)<12)return;lock=Math.abs(dx)>Math.abs(dy)*1.4?'x':'y';},{passive:true});
+ const end=(e,cancel)=>{if(x0==null||e.pointerId!==pid)return;const dx=e.clientX-x0,dy=e.clientY-y0,dt=Date.now()-t0;x0=null;pid=null;
+  if(cancel||edge||lock!=='x')return;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||dt>800)return;
+  const i=IDS.indexOf(cur),n=i+(dx<0?1:-1);if(n<0||n>=IDS.length)return;show(IDS[n],{history:'push'});};
+ document.addEventListener('pointerup',e=>end(e,false),{passive:true});document.addEventListener('pointercancel',e=>end(e,true),{passive:true});}
+
+/* labels */
+function tabLabels(){tl.setAttribute('aria-label',tt(['ส่วนของแอป','App sections']));
+ for(const [id,n] of TABS)$('tb-'+id).querySelector('span').textContent=tt(n);
+ $('tbLab').textContent=tt(['คาดการณ์','Predicted']);
+ document.querySelectorAll('[data-sub]').forEach(s=>{const k=s.dataset.sub;s.textContent=k==='matrixTab'?'Matrix':tt(SUB[k]||['',''])});
+ document.querySelectorAll('.subnav').forEach(n=>n.setAttribute('aria-label',tt(['ไปที่หัวข้อ','Jump to'])));
+ if(go)go.textContent=tt(X.go);}
+function syncTop(){$('topT').textContent=$('T').textContent;}
+
+/* hooks into render/statics/fields */
+const f0=fields;fields=function(){f0();tagFields();buildDatePicker(true);};
+const r1=render;render=function(){r1();sportSplits();course();dateWords();raceLine();raceWrap();showAx();syncTop();buildDatePicker();persistDateFlag();};
+const s1=statics;statics=function(){s1();tabLabels();radarLabels();course();dateWords();raceLine();raceWrap();syncTop();buildDatePicker(true);};
+$('radar').setAttribute('viewBox','-300 -262 600 524');buildRadarExtras();
+tagFields();sportSplits();tabLabels();radarLabels();course();syncTop();
+/* count-up writes #T; mirror it */
+new MutationObserver(syncTop).observe($('T'),{childList:true,characterData:true,subtree:true});
+if(!RM.matches){$('radar').classList.add('draw');}
+
+/* share dialog: Matrix card version is the default, classic stays available */
+{let lastL=L;const dlg=$('shareDlg');
+ if(dlg){const st=document.createElement('div');st.className='fmts styles';st.setAttribute('role','group');st.id='shareStyles';
+  st.innerHTML='<button type="button" data-style="matrix" aria-pressed="true"></button><button type="button" data-style="classic" aria-pressed="false"></button>';
+  dlg.querySelector('.fmts').after(st);
+  const lab=()=>{st.querySelector('[data-style=classic]').textContent=tt(['แบบเดิม','Classic']);st.querySelector('[data-style=matrix]').textContent=tt(['แบบ Matrix','With Matrix']);st.setAttribute('aria-label',tt(['แบบการ์ด','Card style']));};
+  st.onclick=async e=>{const b=e.target.closest('[data-style]');if(!b||b.dataset.style===TN_SHARE.getStyle())return;TN_SHARE.setStyle(b.dataset.style);st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x===b));await TN_SHARE.makeAll();TN_SHARE.showFmt();};
+  
+  $('shareBtn')?.addEventListener('click',()=>{setTimeout(()=>{TN_SHARE.setStyle('matrix');st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.style==='matrix'));lab();},0);return;TN_SHARE.setStyle('matrix');st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.style==='matrix'));});
+  lab();new MutationObserver(()=>{if(L!==lastL){lastL=L;lab();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}}
+
+/* photos: subtle behind the matrix, stronger bands on Race and Training; the app works if one fails */
+{const ph=document.createElement('div');ph.id='heroPhoto';ph.setAttribute('aria-hidden','true');hero.prepend(ph);
+ const probe=new Image();probe.onload=()=>{ph.style.backgroundImage='url(img/bike.webp)';};probe.src='img/bike.webp';
+ const band=(src,cls,pos)=>{const d=document.createElement('div');d.className='photoBand np '+cls;const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.decoding='async';if(pos)im.style.objectPosition=pos;im.onerror=()=>d.remove();d.appendChild(im);return d;};
+ panels.race.insertBefore(band('img/run.webp','tall','center 35%'),raceSec);
+ panels.training.insertBefore(band('img/bike-wide.webp','','center 40%'),zSec);}
+fromHash(location.hash,'replace');
+/* loading a code scrolls to top of its tab */
+
+
+/* date state: remember whether the user ever set a date (kept beside the saved data, not inside S, so TN1 codes keep their format) */
+function persistDateFlag(){try{const q=JSON.parse(localStorage.getItem(KEY));if(!q||!q.S)return;if(q.dateSet===dateSet)return;q.dateSet=dateSet;localStorage.setItem(KEY,JSON.stringify(q));}catch{}}
+{let q=null;try{q=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(q&&q.S){const before=q.S.date,after=cleanStored(before);if(before!==after)S.date=after;
+  if(typeof q.dateSet==='boolean')dateSet=q.dateSet;
+  else{const own=String(q.S.rname||'').trim()!==''&&String(q.S.rname||'').trim()!==EXR;
+   /* older saves carry no flag: a date counts as set, unless the race was renamed and the date is still the example's 168-days-ahead date */
+   dateSet=!!q.touched&&!!after&&!(own&&after===EX().date);}}}
+if(S.date&&cleanStored(S.date)!==S.date)S.date=cleanStored(S.date);
+/* training week: without a usable date it falls back to the base phase, the same as an empty date */
+const weekD=week;week=function(s,days){return weekD(s,dateMissing()?null:days);};
+/* loading a coach code: its date counts as set */
+$('load').addEventListener('click',()=>{setTimeout(()=>{if($('lmsg').textContent&&S.date!==undefined){dateSet=!!cleanStored(S.date);if(S.date!==cleanStored(S.date)){S.date=cleanStored(S.date);}persistDateFlag();render();buildDatePicker(true);}},0);});
+$('reset')?.addEventListener('click',()=>{setTimeout(()=>{dateSet=false;persistDateFlag();render();buildDatePicker(true);},0);});
+
+/* picker */
+var MON_TH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var MON_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function daysIn(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+function buildDatePicker(force){const inp=$('f-date');if(!inp)return;
+ let box=$('dpick');
+ if(!box){box=document.createElement('div');box.id='dpick';box.className='dpick';
+  box.innerHTML='<select id="dp-d" data-dp="d"></select><select id="dp-m" data-dp="m"></select><select id="dp-y" data-dp="y"></select>';
+  inp.after(box);inp.classList.add('nativeDate');inp.tabIndex=-1;inp.setAttribute('aria-hidden','true');
+  const lab=document.querySelector('label[for=f-date]');if(lab)lab.htmlFor='dp-d';
+  box.addEventListener('change',onPick);}
+ if(!force&&box.contains(document.activeElement))return; /* never overwrite while focused */
+ fillPicker();}
+function fillPicker(){
+ const v=dateMissing()?'':(cleanStored(S.date)||'');
+ const [y,m,d]=v?v.split('-').map(Number):[0,0,0];
+ const sd=$('dp-d'),sm=$('dp-m'),sy=$('dp-y');
+ const dl=tt(['วัน','Day']),ml=tt(['เดือน','Month']),yl=tt(['ปี','Year']);
+ sd.setAttribute('aria-label',dl);sm.setAttribute('aria-label',ml);sy.setAttribute('aria-label',yl);
+ const nd=y&&m?daysIn(y,m):31;
+ sd.innerHTML='<option value="">'+esc(dl)+'</option>'+Array.from({length:nd},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+ sm.innerHTML='<option value="">'+esc(ml)+'</option>'+(L?MON_EN:MON_TH).map((n,i)=>'<option value="'+(i+1)+'">'+n+'</option>').join('');
+ const ys=[];for(let k=2026;k<=2040;k++)ys.push(k);if(y&&!ys.includes(y))ys.push(y);ys.sort((a,b)=>a-b);
+ sy.innerHTML='<option value="">'+esc(yl)+'</option>'+ys.map(k=>'<option value="'+k+'">'+(L?k:k+' ('+(k+543)+')')+'</option>').join('');
+ sd.value=d?String(d):'';sm.value=m?String(m):'';sy.value=y?String(y):'';
+ sd.classList.toggle('ph',!d);sm.classList.toggle('ph',!m);sy.classList.toggle('ph',!y);}
+function onPick(){const sd=$('dp-d'),sm=$('dp-m'),sy=$('dp-y');const d=+sd.value,m=+sm.value,y=+sy.value;const er=$('e-date');
+ [sd,sm,sy].forEach(s=>s.classList.toggle('ph',!s.value));
+ if(!sd.value&&!sm.value&&!sy.value){ /* all cleared: no date */
+  if(er)er.textContent='';dateSet=false;S.date='';touched=true;render();persistDateFlag();return;}
+ if(!d||!m||!y){if(er)er.textContent=tt(['เลือกวัน เดือน และปีให้ครบ','Choose day, month and year']);return;}
+ if(d>daysIn(y,m)){if(er)er.textContent=tt(['วันที่ไม่ถูกต้อง','Not a valid date']);return;}
+ const v=cleanDate(y+'-'+pad(m)+'-'+pad(d));if(!v){if(er)er.textContent=tt(['วันที่ไม่ถูกต้อง','Not a valid date']);return;}
+ if(er)er.textContent='';
+ dateSet=true;S.date=v;touched=true;render();persistDateFlag();
+ /* day list length can change with month */
+ const keep=sd.value;const nd=daysIn(y,m);if(sd.options.length-1!==nd){sd.innerHTML='<option value="">'+esc(tt(['วัน','Day']))+'</option>'+Array.from({length:nd},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');sd.value=keep;}}
+
+buildDatePicker(true);render();persistDateFlag();
+
+globalThis.raceStatus=raceStatus;
+
+function cardBelt(s){const avg=MX.reduce((a,k)=>a+s[k],0)/7,score=Math.min(10,s.exp*2)*.3+Math.min(10,s.hrs/2)*.3+avg*.4;return{score,i:clamp(Math.floor(score)-1,0,8)}}
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function fit(g,text,max,weight,size,fam){let s=size;do{g.font=`${weight} ${s}px ${fam}`;if(g.measureText(text).width<=max)break;s-=2}while(s>14);return s}
+/* matrix share card layout (4:5 post and 9:16 story): name and race, time, matrix, splits, belt, conditions, URL */
+async function drawMatrixCard(g,{story,W,H,top,sans,serif}){
+ const A=(typeof anim!=='undefined')?anim:null;const fin=A?A.fin:null;const T=fin?fin.T:$('T').textContent,RN=fin?fin.rng:$('rng').textContent;
+ const d=DIST[S.dist],nm=(S.name||'').trim();
+ const rs=cardRaceStatus();
+ /* fixed rows so nothing overlaps; story keeps 250 px clear at top and bottom */
+ const P=story
+  ? {name:nm?470:0, race:nm?530:500, time:790, timePx:240, range:852, my:1152, R:186, fs:33, sy:1404, ch:146, belt:1590, cond:1590, url:1662}
+  : {name:nm?236:0, race:nm?284:266, time:452, timePx:176, range:498, my:792, R:176, fs:28, sy:1038, ch:148, belt:1230, cond:1290, url:1336};
+ if(nm){fit(g,nm,W-200,500,story?52:46,sans);g.fillStyle='#fff';g.fillText(nm,W/2,P.name);}
+ const race=[S.rname||tt(d.n),...rs].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?(story?40:36):(story?46:42),sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,P.race);
+ g.font='400 '+P.timePx+'px '+serif;g.fillStyle='#fff';g.fillText(T,W/2,P.time);
+ g.font='400 '+(story?42:38)+'px '+sans;g.fillStyle='rgba(255,255,255,.84)';g.fillText(RN,W/2,P.range);
+ drawCardMatrix(g,W/2,P.my,P.R,P.fs,sans);
+ const cells=[...document.querySelectorAll('#sp div')];const cols=['#5cc8ff','#c9b8f2','#ff6a5e','#3ccf7e'];
+ const cw=222,gp=20,tot=cells.length*cw+(cells.length-1)*gp,sx=W/2-tot/2,sy=P.sy,ch=P.ch;
+ cells.forEach((dv,i)=>{const x=sx+i*(cw+gp);g.fillStyle='rgba(255,255,255,.06)';g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;rr(g,x,sy,cw,ch,28);g.fill();g.stroke();
+  g.fillStyle=cols[i];rr(g,x+cw/2-24,sy+(story?22:16),48,7,4);g.fill();
+  g.fillStyle='rgba(255,255,255,.76)';g.font='400 '+(story?31:28)+'px '+sans;g.fillText(dv.querySelector('span').textContent,x+cw/2,sy+(story?68:58));
+  g.fillStyle='#fff';g.font='400 '+(story?58:50)+'px '+serif;g.fillText(fin&&fin.sp[i]!=null?fin.sp[i]:dv.querySelector('b').textContent,x+cw/2,sy+(story?124:116));});
+ const b1=cardBelt(S),B=BT[BELT[b1.i]];
+ const cond=S.temp+'°C · '+S.rh+'% · '+tt(['ลม ','wind '])+S.wind+' km/h';
+ const bl=$('bH').textContent+' · '+b1.score.toFixed(1)+'/10';
+ const pill=(cxp,cyp)=>{
+  g.font='500 '+(story?34:32)+'px '+sans;const bw=g.measureText(bl).width+78,bh=story?60:56;
+  g.fillStyle='rgba(8,7,12,.45)';g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=2;rr(g,cxp-bw/2,cyp-bh/2,bw,bh,bh/2);g.fill();g.stroke();
+  g.beginPath();g.arc(cxp-bw/2+34,cyp,13,0,6.2832);g.fillStyle=B[1];g.fill();g.strokeStyle='rgba(255,255,255,.5)';g.stroke();
+  g.fillStyle='#f4efe8';g.fillText(bl,cxp+16,cyp+11);return bw;};
+ if(story){
+  g.font='500 34px '+sans;const bw=g.measureText(bl).width+78;
+  g.font='400 30px '+sans;const cw2=g.measureText(cond).width,gap2=40,x0=W/2-(bw+gap2+cw2)/2;
+  pill(x0+bw/2,P.belt);
+  g.font='400 30px '+sans;g.fillStyle='rgba(244,239,232,.7)';g.textAlign='left';g.fillText(cond,x0+bw+gap2,P.belt+10);g.textAlign='center';
+ } else {
+  pill(W/2,P.belt);
+  g.font='400 27px '+sans;g.fillStyle='rgba(244,239,232,.7)';g.fillText(cond,W/2,P.cond);
+ }
+ /* the example is labelled in the race line: '168 days to go (example)' */
+ const fy=P.url;g.strokeStyle='rgba(244,239,232,.14)';g.lineWidth=2;if(!story){g.beginPath();g.moveTo(140,fy-30);g.lineTo(W-140,fy-30);g.stroke();}
+ g.font='400 '+(story?34:32)+'px '+sans;g.fillStyle='#cfc9d4';g.fillText(tt(['ทำนายเวลาเข้าเส้นชัยของคุณที่ ','Predict your finish time at '])+TN_SHARE_SITE,W/2,fy);
+}
+function drawCardMatrix(g,cx,cy,R,fs,sans){
+ const an=MX.map((_,i)=>-Math.PI/2+i*2*Math.PI/7),pp=(i,r)=>[cx+Math.cos(an[i])*r,cy+Math.sin(an[i])*r];
+ g.save();
+ /* sport sectors outside the ring: swim, bike, run */
+ const seg=2*Math.PI/3,off=-Math.PI/2-seg/2,cols=['#5cc8ff','#ff6a5e','#3ccf7e'];
+ cols.forEach((c,i)=>{g.beginPath();g.arc(cx,cy,R+12,off+i*seg+.04,off+(i+1)*seg-.04);g.strokeStyle=c;g.globalAlpha=.75;g.lineWidth=7;g.lineCap='round';g.stroke();});
+ g.globalAlpha=1;
+ g.strokeStyle='rgba(244,239,232,.20)';g.lineWidth=2.5;
+ for(const q of [.25,.5,.75,1]){g.beginPath();an.forEach((_,i)=>{const [x,y]=pp(i,R*q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();}
+ an.forEach((_,i)=>{const [x,y]=pp(i,R);g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();});
+ g.beginPath();MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
+ g.fillStyle='rgba(85,51,204,.55)';g.fill();g.strokeStyle='#c9b8f2';g.lineWidth=6;g.lineJoin='round';g.stroke();
+ MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);g.beginPath();g.arc(x,y,15,0,6.2832);g.fillStyle='#E8352A';g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();});
+ /* labels: name and score. Top label sits above the ring; bottom labels sit on one line each so they stay close to the ring */
+ const TH={heart:'ใจ',time:'เวลา',reality:'ความเป็นจริง',elements:'ธาตุ',nutrition:'โภชนาการ',knowledge:'ความรู้',motivation:'แรงจูงใจ'};
+ MX.forEach((k,i)=>{const a=an[i],c=Math.cos(a),s=Math.sin(a);
+  const f=F.find(q=>q[0]===k);const name=L?f[3][1]:TH[k];const sc=S[k]+'/10';
+  if(s<-.9){ /* top: name then score, stacked upward from the ring */
+   const yb=cy-(R+26);g.textAlign='center';
+   g.font='500 '+Math.round(fs*.8)+'px '+sans;g.fillStyle='rgba(255,255,255,.66)';g.fillText(sc,cx,yb);
+   g.font='600 '+fs+'px '+sans;g.fillStyle='#fff';g.fillText(name,cx,yb-fs*.86);return;}
+  if(s>.3){ /* bottom: one line, name and score; the pair is kept at least 28 px from the centre line so the two bottom labels never touch */
+   const lr=R+34,y=cy+s*lr;
+   g.textAlign='center';g.font='600 '+fs+'px '+sans;
+   const wn=g.measureText(name).width;g.font='500 '+Math.round(fs*.8)+'px '+sans;const ws=g.measureText(sc).width;const gap=10,tot=wn+gap+ws;
+   const x=c<0?Math.min(cx+c*lr,cx-14-tot/2):Math.max(cx+c*lr,cx+14+tot/2);
+   const base=y+fs*.75;
+   g.textAlign='left';g.font='600 '+fs+'px '+sans;g.fillStyle='#fff';g.fillText(name,x-tot/2,base);
+   g.font='500 '+Math.round(fs*.8)+'px '+sans;g.fillStyle='rgba(255,255,255,.66)';g.fillText(sc,x-tot/2+wn+gap,base);return;}
+  const lr=R+40,x=cx+c*lr,y=cy+s*lr;
+  g.textAlign=c>0?'left':'right';
+  g.font='600 '+fs+'px '+sans;g.fillStyle='#fff';g.fillText(name,x,y-2);
+  g.font='500 '+Math.round(fs*.8)+'px '+sans;g.fillStyle='rgba(255,255,255,.66)';g.fillText(sc,x,y+fs*.9);});
+ g.textAlign='center';g.restore();
+}
+globalThis.drawMatrixCard=drawMatrixCard;globalThis.cardRaceStatus=cardRaceStatus;
+})();
+
+
+
 }
 </script>
 <!-- Visitor count (Cloudflare Web Analytics). OFF. To switch on: paste the site token from
@@ -658,7 +1105,7 @@ window.TN_VISITOR_COUNT = { enabled: false, cloudflareToken: "" };
  --z-serif:"Instrument Serif","Noto Serif Thai",Georgia,serif;--z-sans:"Inter Tight","Noto Sans Thai",system-ui,sans-serif;
  --z-r-card:24px;--z-r-inner:16px;--z-pill:999px;
  /* Tri Nirvana brand */
- --brand-red:#CC0000;--brand-purple:#5533CC;--purple-soft:#8b74ee;
+ --brand-red:#E8352A;--brand-purple:#5533CC;--purple-soft:#8b74ee;
  /* Matrix mapping (overrides the original light/dark tokens) */
  --bg:var(--z-bg);--ink:var(--z-ink);--mut:var(--z-mut);--line:var(--z-line);--soft:rgba(255,255,255,.045);--red:var(--brand-red);
  --redt:#ff7a6e;--pur:var(--brand-purple);--purt:var(--z-lav);--field:rgba(255,255,255,.05);
@@ -666,7 +1113,7 @@ window.TN_VISITOR_COUNT = { enabled: false, cloudflareToken: "" };
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 html{background:var(--z-bg);scroll-padding-top:20px}
 body{background:var(--z-bg);color:var(--z-ink);font:16px/1.55 var(--z-sans);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(204,0,0,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(204,0,0,.10),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(232,53,42,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(232,53,42,.10),transparent 70%)}
 h1,h2,h3,.num{font-family:var(--z-serif);font-weight:400;letter-spacing:0}
 h2{font-size:clamp(30px,4vw,40px);line-height:1.15;margin-bottom:8px}
 h3{font-size:22px;line-height:1.25}
@@ -755,7 +1202,7 @@ legend{font:400 25px/1.2 var(--z-serif);padding:0 6px;margin-left:-6px}
 th,td{border-bottom:1px solid var(--z-line)}
 th{color:var(--z-mut)}
 #sc tr:last-child td{font:400 21px var(--z-serif)}
-#sc .m{background:rgba(204,0,0,.18)}
+#sc .m{background:rgba(232,53,42,.18)}
 table td{font-variant-numeric:tabular-nums}
 
 /* belt */
@@ -811,8 +1258,8 @@ footer a{color:var(--z-lav)!important}
 .introLinks a.go2{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--z-ink)!important;font-weight:500;text-decoration:none}
 /* ===== Extras chosen by Sam: race-day background, count-up, share card ===== */
 /* 1. Race-day background, driven by the entered weather (data-sky on <html>) */
-:root{--sky:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(204,0,0,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(204,0,0,.10),transparent 70%)}
-:root[data-sky=hot]{--sky:radial-gradient(120% 70% at 80% -10%,rgba(255,150,60,0.39),transparent 60%),radial-gradient(90% 60% at 10% 0%,rgba(204,0,0,0.27),transparent 65%),linear-gradient(#230e08,#110807 50%,#040406)}
+:root{--sky:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(232,53,42,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(232,53,42,.10),transparent 70%)}
+:root[data-sky=hot]{--sky:radial-gradient(120% 70% at 80% -10%,rgba(255,150,60,0.39),transparent 60%),radial-gradient(90% 60% at 10% 0%,rgba(232,53,42,0.27),transparent 65%),linear-gradient(#230e08,#110807 50%,#040406)}
 :root[data-sky=sun]{--sky:radial-gradient(90% 55% at 82% -8%,rgba(255,214,130,0.39),transparent 60%),radial-gradient(120% 70% at 20% 0%,rgba(42,123,212,0.32),transparent 65%),linear-gradient(#081a32,#060c17 55%,#040406)}
 :root[data-sky=wind]{--sky:radial-gradient(120% 60% at 50% -10%,rgba(135,150,168,0.29),transparent 65%),linear-gradient(#1a1f25,#0c0f13 55%,#040406)}
 :root[data-sky=cool]{--sky:radial-gradient(110% 60% at 50% -10%,rgba(90,120,190,0.28),transparent 65%),linear-gradient(#070d1d,#060811 55%,#040406)}
@@ -851,6 +1298,215 @@ body>*:not(#skyBits,#dock,#sheet){position:relative;z-index:1} /* picker sheet a
 
  :root{--sky:none}body::before,#skyBits,.skyChip,#shareBtn,#shareDlg{display:none!important}
 }
+</style>
+<style id="tn-tabs">
+
+/* ===== Tabs preview (HAR-21), 25 Dec 2026 ===== */
+:root{--tb-h:54px;--tab-h:62px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+ --c-swim:#5cc8ff;--c-tr:#c9b8f2;--c-bike:#ff6a5e;--c-run:#3ccf7e}
+html{scroll-padding-top:calc(var(--tb-h) + var(--safe-t) + 12px);scroll-padding-bottom:calc(var(--tab-h) + var(--safe-b) + 12px)}
+/* identity: near-black performance base, no weather sky */
+:root,:root[data-sky]{--sky:radial-gradient(90% 40% at 50% -10%,rgba(85,51,204,.20),transparent 65%),radial-gradient(60% 30% at 100% 0%,rgba(232,53,42,.10),transparent 70%)}
+#skyBits,.skyChip{display:none!important}
+body{padding-top:calc(var(--tb-h) + var(--safe-t));padding-bottom:calc(var(--tab-h) + var(--safe-b))}
+#dock{display:none!important}
+
+/* slim top bar: brand, predicted time, language */
+#topbar{position:fixed!important;top:0;left:0;right:0;z-index:8;padding-top:var(--safe-t);background:rgba(8,7,10,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+#topbar .tbIn{height:var(--tb-h);max-width:1112px;margin:auto;padding:0 max(14px,4vw);display:flex;align-items:center;gap:10px}
+#topbar .mark{flex:none}
+#topbar .tbMid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;white-space:nowrap;overflow:hidden;line-height:1.1}
+#topbar .tbLab{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--z-mut);letter-spacing:.02em}
+#topT{font:400 25px/1 var(--z-serif);color:#fff;font-variant-numeric:tabular-nums}
+#topbar .lang{flex:none}
+
+/* tab bar */
+#tabbar{position:fixed!important;left:0;right:0;bottom:0;z-index:8;padding-bottom:var(--safe-b);background:rgba(10,9,13,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.10)}
+#tabbar .tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;margin:auto;height:var(--tab-h)}
+#tabbar button{appearance:none;border:0;background:none;color:#9d97a4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:6px 2px 5px;cursor:pointer;font:500 11.5px/1.15 var(--z-sans);position:relative;-webkit-tap-highlight-color:transparent}
+#tabbar button svg{width:23px;height:23px;display:block}
+#tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabbar button[aria-selected=true]{color:#fff}
+#tabbar button[aria-selected=true] svg{color:var(--z-coral)}
+#tabbar button[aria-selected=true]::before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;border-radius:0 0 3px 3px;transform:translateX(-50%);background:var(--z-coral)}
+#tabbar button:focus-visible{outline-offset:-4px;border-radius:12px}
+@media(max-width:359px){#tabbar button{font-size:10.5px}}
+
+/* panels */
+.tp[hidden]{display:none!important}
+.tp{animation:tpIn .22s ease-out}
+@keyframes tpIn{from{opacity:0;transform:translateX(var(--dx,14px))}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tp{animation:none}}
+main{padding-top:0}
+.tp>section,.tp>header{margin:12px auto 0}
+footer.band{padding-block:26px 30px!important}
+
+/* sub-navigation chips inside long tabs */
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1112px;margin:12px auto 0;padding:2px max(16px,4vw);scroll-padding-inline:16px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--z-ink);font:500 14px var(--z-sans);cursor:pointer;white-space:nowrap}
+.subnav button[aria-current=true]{background:var(--z-ink);border-color:var(--z-ink);color:#0b0a0c}
+@media(min-width:700px){.subnav{padding-inline:max(16px,4vw)}}
+
+/* Matrix opening screen */
+#hero{padding:10px max(14px,4vw) 4px;position:relative;isolation:isolate;overflow:hidden}
+#hero .in{max-width:720px}
+#hero .top{display:none}
+.mHead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding-top:4px}
+#race{font-size:14.5px;margin:0;color:rgba(255,255,255,.86)}
+.mTime{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+#T{font-size:clamp(50px,14.5vw,68px)!important;margin:0!important;line-height:1.02!important}
+#rng{font-size:13.5px}
+.radarwrap.heroR{margin:2px auto 0;width:min(100%,420px)}
+.radarwrap.heroR #radar{max-width:none;width:100%}
+#eg{margin:6px auto 0;font-size:12.5px;padding:3px 11px}
+.mActs{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.mActs .go{margin:0;min-height:48px;padding:10px 24px}
+.mBelow{margin-top:6px}
+#heroPhoto{position:absolute;inset:0;z-index:-1;pointer-events:none;background-position:center 30%;background-size:cover;opacity:.16;filter:grayscale(.4)}
+#heroPhoto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,7,10,.35),#08070a 92%)}
+
+/* radar */
+#radar.dim{opacity:1}
+#radar .axLab{cursor:pointer}
+#radar .axLab text{font-family:var(--z-sans);font-weight:500}
+#radar .axLab .nm{fill:#fff}
+#radar .axLab .sc{fill:rgba(255,255,255,.62);font-size:12px}
+#radar .axLab[aria-pressed=true] .nm{fill:#ffd9d9}
+#radar .sector{opacity:.9}
+#poly{transform-box:view-box;transform-origin:0 0}
+#radar.draw #poly{animation:polyIn .8s cubic-bezier(.2,.8,.25,1) both}
+#radar.draw .k{animation:knIn .5s ease-out .45s both}
+@keyframes polyIn{from{transform:scale(.04);opacity:0}to{transform:none;opacity:1}}
+@keyframes knIn{from{opacity:0}to{opacity:1}}
+.axInfo{margin:6px auto 0;max-width:440px;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);font-size:14px;text-align:center;color:var(--z-ink)}
+.axInfo b{font-weight:600}
+.axInfo .mut{color:var(--z-mut)}
+.hint{display:none}
+
+/* sport identity */
+.spi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.sp div{display:flex;flex-direction:column;align-items:center}
+.sp .spi{width:20px;height:20px;margin-bottom:3px;color:var(--c)}
+.sp div::before{display:none!important}
+.sp div{padding:8px 4px 9px!important}
+legend .spi,h2 .spi,.subnav .spi{margin-right:7px;color:var(--sc,var(--z-lav))}
+.s-swim{--sc:var(--c-swim)}.s-bike{--sc:var(--c-bike)}.s-run{--sc:var(--c-run)}
+.gainRow .spi{margin-right:6px}
+fieldset.s-swim{border-top:2px solid color-mix(in srgb,var(--c-swim) 55%,transparent)}
+
+/* course line */
+.course{margin-top:6px}
+.courseBar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.06);gap:2px}
+.courseBar i{display:block;height:100%}
+.courseBar .swim{background:var(--c-swim)}.courseBar .tr{background:var(--c-tr)}.courseBar .bike{background:var(--c-bike)}.courseBar .run{background:var(--c-run)}
+.courseLegs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.courseLegs div{border-radius:14px;padding:9px 6px 10px;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--c)}
+.courseLegs .spi{width:22px;height:22px;color:var(--c);display:block;margin:0 auto 3px}
+.courseLegs span{display:block;font-size:12.5px;color:var(--z-mut)}
+.courseLegs b{display:block;font:400 21px/1.2 var(--z-serif);color:#fff}
+.courseLegs small{display:block;font-size:12px;color:var(--z-mut);margin-top:1px}
+.condLine{margin-top:12px;font-size:14px;color:var(--z-mut)}
+.condLine a{color:var(--z-lav);font-weight:500}
+
+/* photos in other tabs */
+.photoBand{position:relative;max-width:1112px;margin:12px auto 0;border-radius:24px;overflow:hidden;height:150px;background:#121014;border:1px solid rgba(255,255,255,.08)}
+.photoBand img{width:100%;height:100%;object-fit:cover;display:block}
+.photoBand::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,10,.78),rgba(8,7,10,.15) 70%)}
+.photoBand.tall{height:190px}
+@media(min-width:760px){.photoBand{height:220px}.photoBand.tall{height:260px}}
+.photoBand.s-swim img{object-position:center 40%}
+
+/* date in words */
+.dw{display:block;font-size:13.5px;color:var(--z-lav);margin-top:4px;min-height:1.2em}
+.dw:empty{display:none}
+
+/* share dialog variant toggle */
+#shareDlg .fmts.styles{margin-top:6px}
+
+/* desktop: tabs sit in the top bar */
+@media(min-width:900px){
+ #tabbar{top:0;bottom:auto;padding-bottom:0;padding-top:var(--safe-t);background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;height:calc(var(--tb-h) + var(--safe-t))}
+ #tabbar .tl{height:var(--tb-h);max-width:560px;pointer-events:auto}
+ #tabbar button{flex-direction:row;gap:7px;font-size:14.5px}
+ #tabbar button svg{width:19px;height:19px}
+ #tabbar button[aria-selected=true]::before{top:auto;bottom:0;border-radius:3px 3px 0 0}
+ body{padding-bottom:0}
+ :root{--tb-h:60px}
+ /* predicted time sits just left of the language switch, clear of the centred tabs */
+ #topbar .tbIn{display:grid;grid-template-columns:1fr auto auto;column-gap:18px}
+ #topbar .tbMid{justify-content:center;padding-right:0;min-width:64px}
+ #topbar .lang{justify-self:end}
+ .radarwrap.heroR{width:min(100%,470px)}
+ #T{font-size:64px!important}
+}
+
+/* print: everything, no bars */
+@media print{
+ #topbar,#tabbar,.subnav,.axInfo,.photoBand,#heroPhoto{display:none!important}
+ body{padding:0!important}
+ .tp[hidden]{display:block!important}
+ .tp{animation:none}
+ #hero .top{display:flex}
+ #T{font-size:68px!important}
+ .dw{color:#333}
+}
+
+
+/* fixes */
+#topbar .lang button{min-width:50px;padding:0 11px;overflow:visible}
+#radar{overflow:visible}
+.radarwrap{overflow:visible}
+#hero{overflow:visible}
+#tab-matrix>.subnav{display:none}
+.axInfo{min-height:0;margin-top:2px;padding:5px 12px;font-size:13px;border-color:transparent;background:none}
+.axInfo.on{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.04)}
+#hero .glance{padding-top:6px}
+#hero #race{text-wrap:balance}
+.mActs{margin-top:6px}
+.axInfo:not(.on){position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;border:0}
+@media(max-height:800px) and (max-width:899px){
+ .radarwrap.heroR{width:min(100%,330px)}
+ #T{font-size:48px!important}
+ #hero .glance{padding-top:2px}
+ .mActs{margin-top:4px}
+ #eg{margin-top:4px}
+}
+@media(max-height:760px) and (max-width:899px){
+ .radarwrap.heroR{width:min(100%,290px)}
+ #T{font-size:44px!important}
+ .mHead{padding-top:0}
+ #hero .sp{margin-top:4px}
+ #eg{margin-top:2px;padding-top:3px;padding-bottom:3px}
+ .mActs{margin-top:2px}
+ .mActs .go{min-height:44px;padding:8px 22px}
+}
+/* keep the new Hanuman logo aligned now that the brand pill lives in the slim top bar */
+#topbar .mark{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px!important}
+#topbar .mark .markLogo{display:block;width:26px;height:26px;border-radius:50%}
+@media(max-width:359px){#topbar .mark{font-size:11px!important;letter-spacing:.12em}}
+
+/* race date picker: day / month name / year, unambiguous in every browser language */
+.nativeDate{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important;border:0!important;min-height:0!important}
+.dpick{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.35fr) minmax(0,1.45fr);gap:8px}
+.dpick select{width:100%;min-width:0;min-height:46px;font-size:16px;padding:9px 22px 9px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background-color:rgba(255,255,255,.05);color:var(--z-ink);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.6) 50%),linear-gradient(135deg,rgba(255,255,255,.6) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.dpick select.ph{color:var(--z-mut)}
+.dpick select option{color:#111;background:#fff}
+.dw.miss{color:var(--z-coral,#ff6a5e)}
+
+/* photo bands: show the whole photo so no crop cuts off the head or hands */
+.photoBand,.photoBand.tall{height:auto!important;aspect-ratio:auto}
+.photoBand img,.photoBand.tall img{height:auto!important;object-fit:contain;object-position:center}
+.ff>div:has(>#dpick){grid-column:1/-1}
+.dpick{max-width:560px}
+
+/* horizontal swipes stay with the page so tab swipes are not cancelled by the browser */
+.tp,#topbar{touch-action:pan-y}
+
+.axInfo:not(.on) *{display:inline-block;max-width:1px;overflow:hidden}
+
+/* between 900 and 1023 px the centred tabs leave no room beside the language switch */
+@media(min-width:900px) and (max-width:1023px){#topbar .tbMid{visibility:hidden}}
 </style>
 </body>
 </html>
