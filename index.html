@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastery Matrix | Triathlon Race Predictor by Tri Nirvana</title>
+<meta name="description" content="Predict your triathlon finish time and plan race day, in about 3 minutes. Enter your fitness, course and weather and get a predicted time, splits, a race-day plan, 80/20 zones and a training week. Thai and English, free from Tri Nirvana.">
+<link rel="canonical" href="https://matrix.trinirvana.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tri Nirvana">
+<meta property="og:title" content="Mastery Matrix | Triathlon Race Predictor by Tri Nirvana">
+<meta property="og:description" content="Predict your triathlon finish time and plan race day, in about 3 minutes. Predicted time, splits, race-day plan, 80/20 zones and a training week. Thai and English.">
+<meta property="og:url" content="https://matrix.trinirvana.com/">
+<meta property="og:image" content="https://matrix.trinirvana.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mastery Matrix by Tri Nirvana: a predicted triathlon finish time beside the seven-point Mastery Matrix radar.">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mastery Matrix | Triathlon Race Predictor by Tri Nirvana">
+<meta name="twitter:description" content="Predict your triathlon finish time and plan race day, in about 3 minutes. Thai and English, free from Tri Nirvana.">
+<meta name="twitter:image" content="https://matrix.trinirvana.com/og-image.png">
+<meta name="theme-color" content="#08070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c00'/%3E%3Cpolygon points='32,9 53.9,24.9 45.5,50.6 18.5,50.6 10.1,24.9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpolygon points='32,20 43.4,28.3 39.1,41.7 24.9,41.7 20.6,28.3' fill='%23a45cff' stroke='%23ffb08a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Triathlon race time predictor and calculator in Thai and English from Tri Nirvana. An athlete enters tested thresholds or expected splits, course and weather, and picks numbers on scroll-wheel pickers, taps buttons for the course and weather, and drags seven points on a radar chart; the page updates finish time, splits, pacing, fuelling, 80/20 zones, belt level and a training week. Red header with a black radar disc, white body.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121113);--ink:light-dark(#151316,#f3f1f4);--mut:light-dark(#5c5761,#b3adb9);--line:light-dark(#d9d5dd,#39353d);--soft:light-dark(#f3f1f5,#1d1b20);--red:#c00;--redt:light-dark(#c00,#ff6b6b);--pur:#53c;--purt:light-dark(#53c,#ab9bff);--field:light-dark(#fff,#1d1b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Kanit,"Noto Sans Thai",system-ui,sans-serif;font-weight:600;line-height:1.2;margin:0}
+.num{font-variant-numeric:tabular-nums}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px;text-wrap:balance}h3{font-size:19px}
+p{margin:0;max-width:68ch}.mut{color:var(--mut)}.sm{font-size:14px}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.soft{background:var(--soft)}
+button,select,input,textarea{font:inherit;color:inherit}
+.b{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer;font-weight:500}
+.b:hover{border-color:var(--purt)}.b.p{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--purt);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;font-weight:500;color:var(--mut)}td{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{@page{size:A4;margin:12mm 15mm 14mm}body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.np,#dock{display:none!important}.band{padding:14px!important}.soft{background:none}.in{max-width:794px}.day,section.keep,tr{break-inside:avoid}}
+</style>
+
+</head>
+<body>
+<style>
+#hero{background:var(--red);color:#fff;padding-top:18px}
+#hero :focus-visible{outline-color:#fff}
+.lead{font-size:clamp(16px,1.6vw,19px);font-weight:500;max-width:60ch;margin:0 0 clamp(14px,2.5vw,24px);text-wrap:balance}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(14px,3vw,30px)}
+.top b{font:600 18px Kanit,sans-serif}.lang{display:flex;border:1.5px solid #fff;border-radius:6px;overflow:hidden}
+.lang button{min-height:44px;min-width:52px;border:0;background:none;color:#fff;cursor:pointer;font-weight:600}.lang button[aria-pressed=true]{background:#fff;color:#a00000}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:center}
+#hero h1{font-size:clamp(26px,3.4vw,38px)}
+#race{font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+#T{font-size:clamp(68px,11.5vw,148px);line-height:1;margin:14px 0 4px;letter-spacing:-.02em}
+#rng{font-size:17px}#eg{margin-top:10px;font-size:14px}
+.sp{display:flex;gap:8px;margin-top:20px}.sp div{flex-basis:0;border-top:10px solid #fff;padding-top:8px;min-width:62px}.sp .tr{border-color:#14090a;min-width:50px}
+.sp span{display:block;font-size:14px}.sp b{font:600 clamp(16px,1.6vw,20px) Kanit,sans-serif;font-variant-numeric:tabular-nums}
+#radar{display:block;width:100%;max-width:540px;margin:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#radar .k{cursor:grab;touch-action:none}#radar .k:focus{outline:none}#radar .k:focus-visible .kn{stroke:#ffd9d9;stroke-width:7}
+#radar text{font-family:Kanit,"Noto Sans Thai",sans-serif}
+#poly{transition:opacity .2s}@keyframes form{from{transform:scale(.05) rotate(-50deg);opacity:0}}#web{animation:form .9s cubic-bezier(.2,.9,.3,1)}
+.hint{text-align:center;font-size:14px;margin:4px auto 0;max-width:36ch}
+#radar{transition:opacity .3s}#radar.dim{opacity:.5}#radar.dim:hover,#radar.dim:focus-within{opacity:.85}
+.go{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:10px 20px;border-radius:6px;background:#fff;color:#a00000;font:600 17px Kanit,"Noto Sans Thai",sans-serif;text-decoration:none}.go:hover{background:#ffe5e5}
+.go2{background:transparent;color:#fff;border:1.5px solid #fff;margin-left:0}.go2:hover{background:rgb(255 255 255/.15)}
+@media(max-width:420px){.go2{margin-left:0}}
+@media(max-width:640px){.hg{grid-template-columns:minmax(0,1fr)}#radar{max-width:400px}}
+</style>
+<header id="hero" class="band">
+<div class="in">
+ <div class="top"><b class="mark">TRI <i>NIRVANA</i></b><div class="topr"><span class="appn">Mastery Matrix</span><div class="lang np" role="group" aria-label="Language"><button id="lth">ไทย</button><button id="len">EN</button></div></div></div>
+ <div class="glance">
+  <h1 class="vh">Mastery Matrix</h1>
+  <p id="race"></p>
+  <div id="T" class="num" aria-live="polite">–</div>
+  <p id="rng"></p>
+  <div class="sp" id="sp"></div>
+  <p id="eg"></p>
+  <a class="go np" href="#start" data-t="go"></a>
+  <p class="lead" data-t="lead"></p>
+ </div>
+</div>
+</header>
+
+<style>
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,64px);margin-top:24px}
+fieldset{border:0;padding:0;margin:0}legend{font:600 20px Kanit,"Noto Sans Thai",sans-serif;padding:0 0 12px}
+.ff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.w{grid-column:1/-1}
+label{display:block;font-size:14.5px;font-weight:500;margin-bottom:4px}
+.ff input,.ff select,textarea{width:100%;min-height:46px;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--field)}
+.ff>div{display:flex;flex-direction:column;justify-content:flex-end}
+.lb{display:block;font-size:14.5px;font-weight:500;margin-bottom:6px}
+.tile{width:100%;min-height:68px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;text-align:start}
+.tile span{font-size:13.5px;color:var(--mut);line-height:1.3}.tile b{font:600 23px Kanit,sans-serif;font-variant-numeric:tabular-nums}.tile:hover{border-color:var(--purt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.rate button{min-height:46px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;font-weight:500;padding:6px 14px;line-height:1.3}
+.chips button[aria-pressed=true],.rate button[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.rate{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.rate button{padding:0;font:600 17px Kanit,sans-serif}
+.mxg .ff{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+[aria-invalid=true]{border-color:var(--redt)!important}.er{color:var(--redt);font-size:13.5px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:6px;overflow:hidden}.seg button{flex:1;min-height:46px;border:0;background:var(--field);cursor:pointer;font-weight:500;padding:6px 10px;line-height:1.3}.seg button[aria-pressed=true]{background:var(--pur);color:#fff}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.rl .lb{margin:0}
+.rd{font-size:13.5px;color:var(--mut);line-height:1.45;margin-bottom:6px}
+#toast{display:flex;gap:10px;align-items:center}
+@media(max-width:640px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#intro{border-bottom:1px solid var(--line)}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 19px Kanit,sans-serif}
+.steps b{display:block;font-family:Kanit,sans-serif;font-weight:600;font-size:17px}
+#intro a{color:var(--purt);font-weight:600}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section id="intro" class="band np"><div class="in"><h2 data-t="ihH"></h2><p data-t="ihP"></p><ol class="steps" id="isteps"></ol><p class="introLinks" style="margin-top:20px"><a href="#guide" data-t="ihG"></a><a class="go2 np" href="#coach" data-t="coGo"></a></p></div></section>
+<section id="start" class="band np"><div class="in">
+ <h2 data-t="inH"></h2><p class="mut" data-t="inP"></p>
+ <div class="fg" id="fields"></div>
+ <div class="row" style="margin-top:24px"><button class="b" id="reset" data-t="reset"></button><span id="toast" role="status"></span></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,64px)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.bar b{font:600 17px Kanit,sans-serif;font-variant-numeric:tabular-nums}.bar i{grid-column:1/-1;height:10px;background:var(--redt);min-width:2px}.bar i.g{background:var(--purt)}
+.bar.tot{border-bottom:0;font-weight:600}.bar.tot b{font-size:22px}
+#sc td:not(:first-child),#sc th:not(:first-child){text-align:end;padding-right:0;padding-left:10px}#sc tr:last-child td{font:600 18px Kanit,sans-serif;border:0}#sc .m{background:light-dark(#fbe9e9,#3a1a1d)}#sc .m:is(td,th){padding-right:8px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}#sc{font-size:14px}}
+</style>
+
+<section id="matrixCard" class="band"><div class="in"><div class="rgrid"><div class="rtext"><h2 data-t="mxH"></h2><p class="mut" data-t="mxP"></p></div><div class="radarwrap"><svg id="radar" viewBox="-250 -250 500 500" role="group" aria-label="Mastery Matrix"></svg><p class="hint np" data-t="drag" hidden></p></div></div></div></section>
+
+<section class="band soft"><div class="in two">
+ <div><h2 data-t="whyH"></h2><p class="mut" data-t="whyP"></p><div id="why" style="margin-top:14px"></div></div>
+ <div><h2 data-t="gainH"></h2><p class="mut" data-t="gainP"></p><div id="gain" style="margin-top:14px"></div></div>
+</div></section>
+
+<section class="band keep"><div class="in two">
+ <div><h2 data-t="scH"></h2><p class="mut" data-t="scP"></p><table id="sc" style="margin-top:14px"></table></div>
+ <div><h2 data-t="planH"></h2><p class="mut" data-t="planP"></p><table id="plan" style="margin-top:14px"></table><div id="warn" style="margin-top:14px"></div></div>
+</div></section>
+
+<style>
+#belt{background:#151316;color:#fff}#belt .mut{color:#c3bdc9}
+.lad{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;align-items:end;margin-top:26px}
+.lad div{text-align:center;font-size:13px;line-height:1.3;color:#c3bdc9}.lad i{display:block;height:30px;border-radius:3px;margin-bottom:6px;border:1px solid #6a6470}
+.lad .on{color:#fff;font-weight:600}.lad .on i{height:74px}
+@media(max-width:640px){.lad div:not(.on) span{display:none}.lad .on{overflow:visible;white-space:nowrap}}
+</style>
+<section id="belt" class="band keep"><div class="in"><h2 id="bH"></h2><p id="bP"></p><p id="bN" class="mut" style="margin-top:8px"></p><div class="lad" id="lad"></div></div></section>
+
+<style>
+.zm{color:var(--mut)}.zm td:first-child{text-decoration:line-through;text-decoration-color:var(--redt)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px);margin-top:18px}
+.day{padding:20px 0;border-top:2px solid var(--ink)}.day header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+.day pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;margin:0}.day .b{flex:none}
+.mix{display:flex;height:34px;margin-top:16px;border-radius:4px;overflow:hidden;color:#fff;font-weight:600;font-size:14px}.mix div{padding:6px 10px;white-space:nowrap;background:var(--pur)}.mix div+div{background:var(--red)}
+@media(max-width:720px){.days{grid-template-columns:minmax(0,1fr)}#zt{font-size:14px}#zt td,#zt th{padding-right:8px}}
+</style>
+<section class="band keep"><div class="in"><h2 data-t="zH"></h2><p class="mut" id="zP"></p><table id="zt" style="margin-top:14px"></table></div></section>
+<section class="band soft"><div class="in"><h2 id="wH"></h2><p class="mut" id="wP"></p><div class="mix" id="mix"></div><div class="row np" style="margin-top:16px"><button class="b p" id="cw" data-t="cpWeek"></button></div><div class="days" id="days"></div></div></section>
+
+<section class="band np"><div class="in two">
+ <div><h2 data-t="shH"></h2><p class="mut" data-t="shP"></p><div class="row" style="margin-top:14px"><button class="b p" id="cs" data-t="cpSum"></button><button class="b" id="cc" data-t="cpCode"></button><button class="b" id="pr" data-t="print" hidden></button></div>
+ <textarea id="out" readonly rows="5" style="margin-top:12px" hidden></textarea><p class="sm mut" style="margin-top:12px">LINE: <b>chotibund</b></p>
+  <div id="coach" class="coach np"><h3 data-t="coH"></h3><p class="sm mut" data-t="coP"></p>
+   <div class="row" style="margin-top:12px"><a class="b p" id="cline" href="https://line.me/ti/p/~chotibund" target="_blank" rel="noopener" data-t="coLine"></a><button type="button" class="b" id="cid" data-t="coId"></button><button type="button" class="b" id="csum" data-t="coSum"></button></div>
+   <p class="sm mut" style="margin-top:10px" data-t="coNote"></p></div></div>
+ <div><label for="codein" data-t="loadL" style="font:600 20px Kanit,sans-serif"></label><textarea id="codein" rows="3" placeholder="TN1…"></textarea><div class="row" style="margin-top:10px"><button class="b" id="load" data-t="load"></button><span id="lmsg" role="status"></span></div></div>
+</div></section>
+<style>
+#coach{margin-top:22px;padding:16px 18px;border:1.5px solid var(--line);border-left:5px solid var(--red);border-radius:8px;background:var(--soft)}
+#coach h3{font-size:20px}#coach p{margin-top:4px}#coach a.b{display:inline-flex;align-items:center;text-decoration:none}
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px);margin-top:20px;counter-reset:g}
+.gd article{counter-increment:g;padding:20px 0;border-top:2px solid var(--ink);break-inside:avoid}.gd h3::before{content:counter(g) ". ";color:var(--redt)}
+.gd p,.gd li{font-size:15.5px;margin-top:8px}.gd ul{padding-inline-start:20px;margin:0}
+@media(max-width:720px){.gd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="guide" class="band"><div class="in"><h2 data-t="gH"></h2><p class="mut" data-t="gP"></p><div class="gd" id="gd"></div></div></section>
+<section class="band soft"><div class="in"><h2 data-t="mH"></h2><div id="meth" class="sm" style="columns:2 320px;column-gap:48px;margin-top:12px"></div></div></section>
+</main>
+<footer class="band" style="background:var(--red);color:#fff;padding-block:26px 84px"><div class="in row" style="justify-content:space-between"><b>Tri Nirvana</b><span>Catch the Sun // Live Forever</span><a style="color:#fff" href="https://www.trinirvana.com">www.trinirvana.com</a></div></footer>
+<style>#dock{position:fixed;inset:auto 0 0 0;background:#151316;color:#fff;padding:8px max(5vw,16px) calc(8px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:12px;transform:translateY(110%);transition:transform .2s;z-index:5}#dock.s{transform:none}#dock b{font:600 26px Kanit,sans-serif;font-variant-numeric:tabular-nums}</style>
+<style>
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#sheet .scrim{position:absolute;inset:0;background:rgb(0 0 0/.5)}
+.pan{position:relative;background:var(--bg);width:min(100%,520px);border-radius:16px 16px 0 0;padding:18px max(18px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgb(0 0 0/.3)}
+@media(min-width:700px){#sheet{align-items:center}.pan{border-radius:16px}}
+.pan h3{font-size:20px;padding-inline-end:8px}
+#drums{position:relative;display:flex;justify-content:center;gap:4px;margin:14px 0}
+#drums::before{content:"";position:absolute;inset-inline:0;top:50%;height:46px;transform:translateY(-50%);background:var(--soft);border-block:2px solid var(--purt);border-radius:8px;pointer-events:none}
+.dc{position:relative;display:flex;align-items:center;gap:2px}.dc span{font-size:15px;color:var(--mut);min-width:30px}
+.drum{height:230px;width:78px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);border-radius:8px}
+.drum.wide{width:130px}.drum::-webkit-scrollbar{display:none}
+.drum ul{list-style:none;margin:0;padding:92px 0}.drum li{height:46px;line-height:46px;text-align:center;scroll-snap-align:center;font:500 22px Kanit,sans-serif;color:var(--mut);cursor:pointer;font-variant-numeric:tabular-nums}
+.drum li.on{color:var(--ink);font-size:27px;font-weight:600}.drum:focus-visible{outline:3px solid var(--purt);outline-offset:-3px}
+.ty{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}.ty label{margin:0;color:var(--mut)}
+.ty input{min-height:46px;font-size:16px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--field)}
+.pan .row .b{flex:1}
+</style>
+<div id="sheet" hidden><div class="scrim" id="scrim"></div><div class="pan" role="dialog" aria-modal="true" aria-labelledby="shT">
+<h3 id="shT"></h3><div id="drums"></div>
+<div class="ty"><label for="ty" data-t="type"></label><input id="ty" autocomplete="off" inputmode="decimal"></div>
+<div class="row"><button class="b" id="pkC" data-t="cancel"></button><button class="b p" id="pkD" data-t="done"></button></div></div></div>
+<div id="dock" aria-hidden="true"><span id="dl" class="sm"></span><b id="dt"></b></div>
+<script>
+{
+/* ---------- ENGINE: pure functions, no DOM. Every assumption lives here. ---------- */
+const DIST={
+ supersprint:{n:['ซูเปอร์สปรินต์ 400 ม./10/2.5 กม.','Super sprint 400 m / 10 / 2.5 km'],sw:400,bk:10,rn:2.5,IF:[.92,.97,1.02],kS:1.00,kR:1.02,open:.5,d:['8:00','20:00','15:00','4:00']},
+ sprint:{n:['สปรินต์ 750 ม./20/5 กม.','Sprint 750 m / 20 / 5 km'],sw:750,bk:20,rn:5,IF:[.90,.95,.98],kS:1.02,kR:1.04,open:1,d:['15:00','40:00','25:00','5:00']},
+ olympic:{n:['โอลิมปิก 1.5/40/10 กม.','Olympic 1.5 / 40 / 10 km'],sw:1500,bk:40,rn:10,IF:[.84,.89,.93],kS:1.02,kR:1.06,open:2,d:['30:00','1:15:00','50:00','7:00']},
+ t100:{n:['T100 2/80/18 กม.','T100 2 / 80 / 18 km'],sw:2000,bk:80,rn:18,IF:[.76,.81,.85],kS:1.03,kR:1.09,open:4,d:['40:00','2:15:00','1:35:00','8:00']},
+ half:{n:['ฮาล์ฟ (70.3) 1.9/90/21.1 กม.','Half (70.3) 1.9 / 90 / 21.1 km'],sw:1900,bk:90,rn:21.1,IF:[.72,.78,.83],kS:1.03,kR:1.10,open:5,d:['35:00','2:45:00','1:50:00','8:00']},
+ full:{n:['ฟูล (140.6) 3.8/180/42.2 กม.','Full (140.6) 3.8 / 180 / 42.2 km'],sw:3800,bk:180,rn:42.2,IF:[.64,.70,.75],kS:1.04,kR:1.17,open:5,d:['1:10:00','5:30:00','3:45:00','12:00']}};
+const CDA={road:.36,clip:.31,tt:.27,tto:.24},GRADE={flat:.008,rolling:.012,hilly:.03,mountainous:.055};
+const WATER={calm:0,light:.015,moderate:.04,rough:.08},TECH={easy:0,moderate:.012,technical:.03,very:.05};
+const BIKE_KG=10,CRR=.0042,ETA=.97,G=9.81;
+const MX=['heart','time','reality','elements','nutrition','knowledge','motivation'];
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const rho=(t,alt)=>101325*Math.exp(-alt/8434)/(287.05*(t+273.15));
+const wbgt=(t,rh)=>.567*t+.393*(rh/100*6.105*Math.exp(17.27*t/(237.7+t)))+3.94;      // Australian BoM approximation
+const aer=alt=>{const x=alt/1000;return clamp((.178*x**3-1.43*x**2-4.07*x+100)/100,.5,1)}; // Bassett 1999, non-acclimatised
+// ground speed (m/s) for power P at wheel, headwind w, slope s. Wind drag keeps its sign so strong tailwinds help.
+function speed(P,m,cda,r,w,s){let a=.3,b=30;for(let i=0;i<50;i++){const v=(a+b)/2,u=v+w;(.5*r*cda*u*Math.abs(u)+CRR*m*G+m*G*s)*v<P?a=v:b=v}return Math.min((a+b)/2,s<0?16.7:30)}
+function bikeTime(km,P,m,cda,r,wind,gain,grade){P*=ETA;const D=km*1000,w=wind/3.6*.42;let g=GRADE[grade];if(gain>0)g=Math.max(g,2*gain/D);
+ const up=gain>0?gain/g:0,flat=Math.max(0,D-2*up),both=(L,p,s)=>L/2/speed(p,m,cda,r,w,s)+L/2/speed(p,m,cda,r,-w,s);
+ return (flat?both(flat,P,0):0)+(up?both(up,P*1.05,g)+both(up,P*.85,-g):0)}
+// splits -> equivalent thresholds, or tested thresholds as typed
+function base(s){const d=DIST[s.dist];if(s.mode==='tested')return{css:s.css,ftp:s.ftp,tp:s.tp,IF:s.IF};
+ let a=20,b=900;for(let i=0;i<50;i++){const P=(a+b)/2;bikeTime(d.bk,P,s.kg+BIKE_KG,CDA[s.pos],rho(15,0),0,0,'flat')>s.bk?a=P:b=P}
+ return{css:s.sw/(d.sw/100*d.kS),ftp:a/d.IF[1],tp:s.rn/(d.rn*d.kR),IF:d.IF[1]}}
+// f switches each effect on, so the breakdown is the model itself, not a separate estimate
+const ALL={hills:1,wind:1,heat:1,alt:1,water:1,tech:1,exec:1};
+function calc(s,b,f=ALL){const d=DIST[s.dist],R={},m=s.kg+BIKE_KG,c=(b.cda??CDA[s.pos]);
+ const T=f.heat?s.temp:15,al=f.alt?s.alt:0,air=rho(T,al),ae=aer(al);
+ const s0=d.sw/100*b.css*d.kS,r0=d.rn*b.tp*d.kR,b0=bikeTime(d.bk,b.ftp*b.IF,m,c,rho(15,0),0,0,'flat'),H=(s0+b0+r0+s.tr)/3600;
+ const W=wbgt(s.temp,s.rh),kH=clamp(.15+.025*H,.15,.45)/100;
+ const heat=f.heat?Math.max(0,W-15)*kH*(1.35-.07*s.heatad):0,cold=f.heat?Math.max(0,10-s.temp)*.004*(1.4-.08*s.coldad):0;
+ const w={heart:1,time:1,reality:1.2,elements:.8+heat*5,nutrition:.4+H*.16,knowledge:.8,motivation:.8,mental:1};
+ let sw=0,E=0;for(const k in w){sw+=w[k];E+=w[k]*s[k]}E/=sw;
+ const ex=f.exec?(10-E)*clamp(.0025+.0004*H,0,.007):0,tech=f.tech?TECH[s.tech]*(1.4-.08*s.techsk):0;
+ R.swim=s0*(1+(f.water?WATER[s.water]:0))*(f.water&&s.suit==='yes'?.96:1)*(1+(1-ae)*.6)*(1+ex*.5);
+ const P=b.ftp*b.IF*ae*(1-heat*.35-cold)*(1-ex);
+ R.bike=bikeTime(d.bk,P,m,c,air,f.wind?s.wind:0,f.hills?s.gain:0,s.grade)*(1+tech);
+ const over=s.mode==='tested'?Math.max(0,b.IF-d.IF[1])*100*.008:0;
+ R.run=b.tp*d.kR*(d.rn+(f.hills?s.rgain*5/1000:0))*(1+heat)*(1+cold*.5)/(1-(1-ae)*.9)*(1+ex)*(1+over);
+ R.tr=s.tr;for(const k of['swim','bike','run','tr'])R[k]=Math.round(R[k]);
+ R.total=R.swim+R.tr+R.bike+R.run;return Object.assign(R,{P,W,heat,E,H,ex,over,ae})}
+function breakdown(s,b){const f={};for(const k in ALL)f[k]=0;let last=calc(s,b,f).total;const o=[['base',last]];
+ for(const k of['hills','wind','alt','heat','water','tech','exec']){f[k]=1;const t=calc(s,b,f).total;o.push([k,t-last]);last=t}return o}
+function scenarios(s,b){const r=calc(s,b),q=.6+.05*r.H,hi=(.03+.004*(10-r.E))*q,lo=.028*q;
+ const mk=(a,n)=>{const x={swim:Math.round(r.swim*(1+a*.5)),bike:Math.round(r.bike*(1+a)),run:Math.round(r.run*(1+a*1.3)),tr:Math.round(r.tr*(1+a))};x.total=x.swim+x.bike+x.run+x.tr;return x};
+ return[mk(hi),r,mk(-lo)]}
+function gains(s,b){const t=calc(s,b).total,up=k=>({...s,[k]:Math.min(10,s[k]+2)}),o=[];const add=(k,S,B)=>{const g=t-calc(S,B).total;if(g>=10)o.push([k,g])};
+ add('ftp',s,{...b,ftp:b.ftp+10});add('tp',s,{...b,tp:b.tp-5});add('css',s,{...b,css:b.css-3});add('cda',s,{...b,cda:CDA[s.pos]-.02});
+ if(s.gain>0&&s.kg>=60)add('kg',{...s,kg:s.kg-2},b);if(s.tr>=180)add('tr',{...s,tr:s.tr-60},b);add('heatad',up('heatad'),b);add('nutrition',up('nutrition'),b);add('reality',up('reality'),b);
+ return o.sort((x,y)=>y[1]-x[1]).slice(0,6)}
+const BELT=['white','yellow','orange','purple','blue','green','brown','red','black'];
+function belt(s){const avg=MX.reduce((a,k)=>a+s[k],0)/7,score=Math.min(10,s.exp*2)*.3+Math.min(10,s.hrs/2)*.3+avg*.4;return{score,i:clamp(Math.floor(score)-1,0,8)}}
+// 80/20 Endurance zones, % of threshold power / speed
+const Z=[['1',50,70,60,76,75,84],['2',70,83,76,87,84,91],['X',83,91,87,93,91,96],['3',91,100,93,100,96,100],['Y',100,102,100,102,100,102],['4',102,110,102,115,102,106],['5',110,0,115,0,106,0]];
+function weeksTo(date){if(!/^\d{4}-\d\d-\d\d$/.test(date))return null;const[y,m,d]=date.split('-').map(Number),n=new Date();return Math.round((Date.UTC(y,m-1,d)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+const phaseOf=d=>d==null||d<0?'base':d<=14?'taper':d<=42?'peak':d<=112?'build':'base';
+// Minutes per session. Easy time is what is left after the work reps, so distances and durations always agree.
+function week(s,days){const ph=phaseOf(days),H=s.hrs*(ph==='taper'?.6:1),rest=s.hrs<6,sh=rest?[0,.15,.2,.11,.15,.17,.22]:[.08,.13,.18,.1,.14,.16,.21],m=sh.map(x=>Math.round(x*H*60/5)*5);
+ [[0,90],[1,110],[3,90],[4,150],[5,170]].forEach(([i,c])=>{const x=m[i]-c;if(x>0){m[i]=c;const a=Math.round(x/10)*5;m[2]+=a;m[6]+=x-a}});   // surplus hours go to the easy ride and the brick
+ const iv=(D,rep,rec,max)=>{const wu=clamp(Math.round(D*.22),5,20),cd=clamp(Math.round(D*.13),4,12),n=clamp(Math.floor((D-wu-cd)/(rep+rec)),1,max),left=D-wu-cd-n*(rep+rec);const z2=left>=8?left:0;return{D,wu,z2,cd:cd+(z2?0:Math.max(0,left)),n,rep,rec,hard:n*rep,ok:D>=wu+cd+rep+rec}};
+ const long=ph==='base'||ph==='peak'&&['half','full','t100'].includes(s.dist),q=ph==='taper'?4:8;
+ const t=long?iv(m[1],8,2,q):iv(m[1],3,2,q),f=long?iv(m[4],8,3,q):iv(m[4],5,3,q);
+ const total=m.reduce((a,x)=>a+x,0),swimH=Math.round(m[3]*.35);
+ return{ph,m,t,f,zone:long?'3':'4',rest,total,swimH,hard:(t.ok?t.hard:0)+(f.ok?f.hard:0)+swimH}}
+/* ---------- END ENGINE ---------- */
+const X={ // [th, en]
+mxH:['ให้คะแนนตัวเองบน Mastery Matrix','Rate yourself on the Mastery Matrix'],mxP:['ขั้นสุดท้าย หลังใส่ค่าของคุณแล้ว ลากจุดทั้งเจ็ดจาก 1 ถึง 10 หรือใช้ปุ่มตัวเลขด้านล่าง','The last step, after your numbers. Drag the seven points from 1 to 10, or use the number buttons below.'],
+lead:['ทำนายเวลาเข้าเส้นชัยไตรกีฬา และวางแผนวันแข่ง ได้ในเวลาประมาณ 3 นาที','Predict your triathlon finish time and plan race day, in about 3 minutes.'],
+coGo:['ถามโค้ชแซมเรื่องการโค้ช','Ask Coach Sam about coaching'],
+coH:['อยากให้โค้ชแซมช่วยวางแผนต่อไหม','Want Coach Sam to help with your plan?'],
+coP:['คัดลอกสรุปผล แล้วส่งให้โค้ชแซมทาง LINE พร้อมคำถามเรื่องการโค้ช หรือเพิ่มโค้ชแซมเป็นเพื่อนก่อนก็ได้','Copy your result summary and send it to Coach Sam on LINE with your coaching question, or add Coach Sam on LINE first.'],
+coLine:['เปิด LINE ของโค้ชแซม','Open Coach Sam on LINE'],coId:['คัดลอก LINE ID: chotibund','Copy LINE ID: chotibund'],coSum:['คัดลอกสรุปผล','Copy result summary'],
+coNote:['LINE ID: chotibund · วางสรุปผลในแชตได้เลย ถ้าส่งรหัส TN1 ไปด้วย โค้ชจะเห็นทุกค่าที่คุณกรอก','LINE ID: chotibund · Paste the summary into the chat. If you also send the TN1 code, your coach sees every entry.'],
+drag:['ให้คะแนนตัวเองเป็นขั้นสุดท้าย หลังใส่ค่าของคุณแล้ว ลากจุดทั้งเจ็ด 1–10','Rate yourself last, after your numbers. Drag the seven points 1–10.'],go:['เริ่มที่นี่: ใส่ค่าของคุณ','Start here: enter your numbers'],
+type:['หรือพิมพ์','Or type'],cancel:['ยกเลิก','Cancel'],done:['เสร็จ','Done'],
+ihH:['Mastery Matrix คืออะไร','What Mastery Matrix does'],
+ihP:['คาดการณ์เวลาจบสำหรับรายการที่คุณจะแข่ง จากความฟิต สนาม อากาศ และฝีมือการแข่งจริงของคุณ แล้วบอกว่าเวลาหายไปตรงไหน อะไรช่วยได้มากที่สุด พร้อมโซนและตารางซ้อมหนึ่งสัปดาห์จากค่าของคุณเอง ใช้เวลาประมาณ 3 นาที','It predicts your finish time for one race, from your fitness, the course, the weather and how well you race on the day. Then it shows where the time goes, what would save the most, and your zones and a training week built from your own numbers. It takes about 3 minutes.'],
+ihG:['อ่านคู่มือทั้งหมด','Read the full guide'],gH:['วิธีใช้ทีละขั้น','How to use it, step by step'],gP:['อ่านครั้งเดียวก่อนเริ่ม แล้วกลับมาดูเมื่อไม่แน่ใจ','Read it once before you start, then come back when unsure.'],
+inH:['ใส่ข้อมูลของคุณ','Enter your numbers'],inP:['ผลลัพธ์อัปเดตทันทีทุกครั้งที่แก้ไข และบันทึกไว้ในเบราว์เซอร์นี้','Results update as you type, and stay saved in this browser.'],
+reset:['ล้างกลับเป็นตัวอย่าง','Reset to example'],undo:['เลิกทำ','Undo'],
+whyH:['เวลาหายไปตรงไหน','Where the time goes'],whyP:['เริ่มจากสนามราบ 15°C ไม่มีลม แล้วบวกผลของแต่ละปัจจัย ผลรวมตรงกับเวลาด้านบน','Starts from a flat, calm, 15°C course and adds each factor. It sums to the time at the top.'],
+gainH:['ทำอะไรได้เวลาคืนมากที่สุด','What buys the most time'],gainP:['เวลาที่ประหยัดได้ในสนามนี้ ถ้าปรับทีละอย่าง','Time saved on this course if you change one thing at a time.'],
+scH:['สามสถานการณ์','Three scenarios'],scP:['ทุกช่องบวกกันได้เวลารวมพอดี','Each column adds up to its total.'],
+planH:['แผนวันแข่ง','Race-day plan'],planP:['คุมจักรยานด้วยวัตต์ ไม่ใช่ความเร็ว และออกวิ่งช่วงแรกแบบยั้งไว้','Ride by power, not speed, and hold back at the start of the run.'],
+zH:['โซนการฝึก 80/20','Your 80/20 training zones'],cpWeek:['คัดลอกทั้งสัปดาห์','Copy the week'],cp:['คัดลอก','Copy'],ok:['คัดลอกแล้ว','Copied'],
+shH:['ส่งให้โค้ช','Send it to your coach'],shP:['สรุปเป็นข้อความสำหรับแชต ส่วนรหัสเก็บทุกช่องที่กรอกรวมถึงชื่อ โค้ชวางรหัสแล้วเห็นหน้านี้เหมือนคุณ','The summary is plain text for chat. The code holds every entry, including the name, so your coach can paste it and see exactly this page.'],
+cpSum:['คัดลอกสรุป','Copy summary'],cpCode:['คัดลอกรหัส','Copy code'],print:['พิมพ์ / PDF','Print / PDF'],loadL:['เปิดรหัสนักกีฬา','Open an athlete code'],load:['โหลดรหัส','Load code'],
+badcode:['รหัสไม่ถูกต้องหรือไม่ครบ ลองคัดลอกใหม่ทั้งบรรทัด','That code is incomplete or damaged. Copy the whole line again.'],loaded:['โหลดแล้ว','Loaded'],mH:['วิธีคำนวณ','How it is calculated'],
+eg:['ตัวเลขตัวอย่าง แก้ไขเป็นของคุณด้านล่าง','Example athlete. Replace with your own numbers below.'],
+swim:['ว่ายน้ำ','Swim'],bike:['จักรยาน','Bike'],run:['วิ่ง','Run'],tr:['T1+T2','T1+T2'],total:['รวม','Total']};
+const WHY={base:['ความฟิตบนสนามมาตรฐาน','Your fitness on a neutral course'],hills:['เนินและความชัน','Hills'],wind:['ลม','Wind'],alt:['ความสูงจากระดับน้ำทะเล','Altitude'],heat:['อุณหภูมิและความชื้น','Temperature and humidity'],water:['สภาพน้ำและเวทสูท','Water and wetsuit'],tech:['โค้งและทางเทคนิค','Corners and technical riding'],exec:['การแข่งจริง (Matrix)','Execution (your Matrix)'],total:['เวลาที่คาดการณ์','Predicted finish']};
+const GAIN={ftp:['เพิ่ม FTP 10 วัตต์','10 W more FTP'],tp:['Threshold วิ่งเร็วขึ้น 5 วิ/กม.','Run threshold 5 s/km faster'],css:['CSS เร็วขึ้น 3 วิ/100 ม.','CSS 3 s/100 m faster'],cda:['ท่าปั่นลู่ลมขึ้น (CdA −0.02)','A slipperier position (CdA −0.02)'],kg:['น้ำหนักลด 2 กก. โดยวัตต์เท่าเดิม','2 kg lighter at the same power'],tr:['ทรานซิชันเร็วขึ้น 1 นาที','1 minute off transitions'],heatad:['ปรับตัวกับความร้อน +2','Heat adaptation +2'],nutrition:['โภชนาการ +2','Nutrition +2'],reality:['Reality (คุมเพซตามจริง) +2','Reality (honest pacing) +2']};
+const BT={white:[['ขาว','White'],'#E0E0E0',['จุดเริ่มต้นของการเดินทาง เปิดใจเรียนรู้','The start of the journey, open to learn.']],yellow:[['เหลือง','Yellow'],'#FFC107',['ควบคุมพลังงานของร่างกายได้มากขึ้น','Growing control of your own energy.']],orange:[['ส้ม','Orange'],'#FF9800',['มั่นคง มีพื้นฐานครบ','Stable, with the fundamentals in place.']],purple:[['ม่วง','Purple'],'#9C27B0',['ก้าวสู่ระดับกลาง ควบคุมเทคนิคและจังหวะได้','Intermediate: technique and rhythm under control.']],blue:[['น้ำเงิน','Blue'],'#2196F3',['ลื่นไหลและปรับตัวตามสถานการณ์ได้','Flow, and the ability to adapt.']],green:[['เขียว','Green'],'#4CAF50',['ถ่อมตนและทุ่มเท เมื่อการฝึกจริงจังขึ้น','Humble and dedicated as training gets serious.']],brown:[['น้ำตาล','Brown'],'#795548',['ระดับสูง มีทั้งประสบการณ์และความรู้','Advanced, with experience and knowledge.']],red:[['แดง','Red'],'#F44336',['ใกล้ถึงความเชี่ยวชาญ ฝึกอย่างสร้างสรรค์','Close to mastery, and creative with it.']],black:[['ดำ','Black'],'#000',['รางวัลที่แท้จริงคือการรู้จักตนเอง','The real reward is knowing yourself.']]};
+const PH={base:['ช่วงสร้างฐาน','Base'],build:['ช่วงพัฒนา','Build'],peak:['ช่วงพีก','Peak'],taper:['ช่วงเทเปอร์','Taper']};
+const STEP={hrs:.5,alt:10,gain:10,rgain:5,IF:.01};
+const ISTEP=[[['แตะตัวเลข แล้วหมุนวงล้อ','Tap a number, spin the wheel'],['แตะช่องใดก็ได้ เลื่อนวงล้อถึงค่าของคุณ แล้วกดเสร็จ','Tap any box, scroll to your value, then tap Done.']],[['แตะเลือกรายการและอากาศ','Tap the race and weather'],['ระยะ สนาม และสภาพอากาศเป็นปุ่มให้แตะ ไม่ต้องพิมพ์','Distance, course and conditions are buttons. No typing.']],[['ให้คะแนนตัวเอง','Rate yourself'],['ลากจุดบนวงกลมหรือแตะ 1–10 ผลลัพธ์เปลี่ยนทันที','Drag the circle points or tap 1–10. Results change instantly.']]];
+const GUIDE=[
+[['เลือกวิธีคาดการณ์','Choose how to predict'],['<p><b>ค่าที่ทดสอบ</b> แม่นที่สุด ใช้ผลทดสอบจริงของ CSS, FTP และ threshold วิ่ง</p><p>ยังไม่เคยทดสอบ เลือก <b>เวลาที่คาดไว้</b> แล้วใส่เวลาที่คิดว่าทำได้บนสนามราบ อากาศเย็น ไม่มีลม หน้านี้จะปรับให้เข้ากับสนามจริงเอง</p>','<p><b>Tested thresholds</b> is the most accurate: real CSS, FTP and run threshold results.</p><p>Not tested yet? Choose <b>Expected splits</b> and enter what you could do on a flat, cool, calm course. The page adjusts for the real one.</p>']],
+[['ทดสอบค่าของคุณ','Test your thresholds'],['<ul><li><b>CSS ว่ายน้ำ:</b> วอร์มแล้วว่าย 400 ม. เต็มที่ พักจนหาย แล้ว 200 ม. เต็มที่ CSS ต่อ 100 ม. = (เวลา 400 − เวลา 200) ÷ 2</li><li><b>FTP จักรยาน:</b> ปั่นเต็มที่ 20 นาที วัตต์เฉลี่ย × 0.95 หรือใช้ ramp test</li><li><b>Threshold วิ่ง:</b> วิ่งคนเดียวเต็มที่ 30 นาที เพซเฉลี่ยทั้ง 30 นาทีคือค่า threshold</li><li>ทดสอบตอนเช้าที่อากาศเย็น ความร้อนทำให้ค่าต่ำกว่าจริง และอย่าใช้ค่าที่นาฬิกาเดาให้</li></ul>','<ul><li><b>Swim CSS:</b> after a warm-up, swim 400 m all-out, rest fully, then 200 m all-out. CSS per 100 m = (400 time − 200 time) ÷ 2.</li><li><b>Bike FTP:</b> 20 minutes all-out, average watts × 0.95, or a ramp test.</li><li><b>Run threshold:</b> 30 minutes all-out on your own. Your average pace for the whole 30 minutes is your threshold pace.</li><li>Test on a cool morning, because heat drags the numbers down, and never use values your watch guessed.</li></ul>']],
+[['ตั้งค่ารายการแข่ง','Set up the race'],['<p>แตะระยะการแข่ง เวลาและ IF จะปรับให้เหมาะกับระยะนั้น ใส่วันแข่งเพื่อให้ตารางซ้อมรู้ว่าคุณอยู่ช่วงไหน</p><p>ความสูงไต่ (elevation gain) ของจักรยานและวิ่งดูได้จากเว็บไซต์ของรายการ ไม่แน่ใจเรื่องอากาศ แตะสภาพอากาศสำเร็จรูปที่ใกล้เคียงแล้วค่อยปรับ</p>','<p>Tap the distance: times and bike IF reset to suit it. The race date tells the training week which phase you are in.</p><p>Bike and run climbing (total ascent) are on the race website. Unsure about the weather? Tap the closest preset, then adjust.</p>']],
+[['ให้คะแนนตัวเองตามจริง','Rate yourself honestly'],['<p>ลากจุดบนวงกลม หรือแตะ 1–10 ให้คะแนนจากวันปกติที่ดี ไม่ใช่วันที่ดีที่สุด 10 คือไม่เคยเสียเวลาเพราะเรื่องนี้เลย</p><p>คะแนนต่ำทำให้เสียเวลา แต่คะแนนสูงไม่ทำให้เร็วกว่าความฟิต ถ้าไม่แน่ใจให้ถามโค้ช</p>','<p>Drag the points on the circle, or tap 1–10. Rate a normal good day, not your best day. 10 means it never costs you time.</p><p>Low ratings cost time, but high ones can’t make you faster than your fitness. Unsure? Ask your coach.</p>']],
+[['อ่านผล','Read the results'],['<p>ตัวเลขใหญ่คือเวลาที่ <b>น่าจะเป็น</b> ใต้ตัวเลขคือช่วงที่เป็นไปได้ <b>เวลาหายไปตรงไหน</b> บอกว่าสนามและอากาศกินเวลาเท่าไร <b>ทำอะไรได้เวลาคืน</b> เรียงสิ่งที่ควรฝึกก่อน</p><p><b>แผนวันแข่ง</b> ให้วัตต์ เพซ และคาร์บต่อชั่วโมง คุมจักรยานด้วยวัตต์ ไม่ใช่ความเร็ว และวิ่งช่วงแรกแบบยั้งไว้</p>','<p>The big number is the <b>realistic</b> finish, with the likely range under it. <b>Where the time goes</b> shows what the course and weather cost. <b>What buys the most time</b> ranks what to work on first.</p><p>The <b>race-day plan</b> gives watts, pace and carbs per hour. Ride to the watts, not the speed, and hold back at the start of the run.</p>']],
+[['ฝึกตามโซน','Train with your zones'],['<p>โซนคำนวณจากค่าของคุณ ซ้อมส่วนใหญ่ใน Z1–Z2 และไม่ตั้งเป้าที่ X หรือ Y</p><p>ตารางสัปดาห์นี้คิดจากชั่วโมงซ้อมและวันแข่ง แตะ <b>คัดลอก</b> แล้ววางในช่อง description ของ workout ใน TrainingPeaks</p>','<p>Zones come from your own numbers. Do most training in Z1–Z2 and never target X or Y.</p><p>The week is sized from your hours and race date. Tap <b>Copy</b> and paste it into the workout description in TrainingPeaks.</p>']],
+[['ส่งให้โค้ช','Send it to your coach'],['<p><b>คัดลอกสรุป</b> ได้ข้อความสั้นสำหรับ LINE <b>คัดลอกรหัส</b> ได้รหัสที่เก็บทุกค่าที่กรอก โค้ชวางรหัสแล้วเห็นหน้าเดียวกับคุณ</p><p>ข้อมูลบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เปลี่ยนเครื่องให้ใช้รหัส ตัวเลขทั้งหมดเป็นแนวทาง ไม่ใช่คำรับประกัน</p>','<p><b>Copy summary</b> gives a short text for LINE. <b>Copy code</b> holds every entry: your coach pastes it and sees your exact page.</p><p>Entries are saved in this browser only, so use the code to move to another device. Every number is a guide, not a promise.</p>']]];
+// id, group, kind, label, then min,max,step | options | hint
+const F=[
+['mode','fit','seg',['ใช้ข้อมูลจาก','Predict from'],[['tested',['ค่าที่ทดสอบ','Tested thresholds']],['splits',['เวลาที่คาดไว้','Expected splits']]]],
+['css','fit','t',['CSS ว่ายน้ำ (นาที:วิ /100 ม.)','Swim CSS (min:s /100 m)'],60,240,'tested'],['ftp','fit','n',['FTP จักรยาน (วัตต์)','Bike FTP (W)'],60,500,'tested'],
+['tp','fit','t',['Threshold วิ่ง (นาที:วิ /กม.)','Run threshold (min:s /km)'],150,540,'tested'],['IF','fit','n2',['ความหนักจักรยาน (IF)','Bike intensity (IF)'],.5,1.1,'tested'],
+['sw','fit','t',['เวลาว่ายน้ำ','Swim time'],180,9000,'splits'],['bk','fit','t',['เวลาจักรยาน','Bike time'],600,43200,'splits'],['rn','fit','t',['เวลาวิ่ง','Run time'],420,32400,'splits'],
+['tr','fit','t',['T1 + T2 (นาที:วิ)','T1 + T2 (min:s)'],20,3600],['kg','fit','n',['น้ำหนักตัว (กก.)','Body weight (kg)'],35,160],
+['pos','fit','sel',['ท่าปั่น','Riding position'],[['road',['เสือหมอบ มือบนเบรก','Road bike, on the hoods']],['clip',['เสือหมอบ + แอโรบาร์','Road bike, clip-on bars']],['tt',['จักรยานไตร','Triathlon bike']],['tto',['จักรยานไตร ฟิตติงดีมาก','Triathlon bike, dialled in']]],,'w'],
+['name','race','s',['ชื่อนักกีฬา','Athlete name'],40,'w'],['rname','race','s',['ชื่อรายการ','Race name'],60,'w'],['dist','race','sel',['ระยะ','Distance'],Object.entries(DIST).map(([k,v])=>[k,v.n]),,'w'],
+['date','race','d',['วันแข่ง','Race date']],['hrs','race','n',['ชั่วโมงฝึกต่อสัปดาห์','Training hours per week'],3,20],['exp','race','n',['ประสบการณ์ (ปี)','Years of experience'],0,50],
+['preset','cond','pre',['สภาพอากาศสำเร็จรูป','Typical conditions']],
+['temp','cond','n',['อุณหภูมิ (°C)','Air temperature (°C)'],-5,45],['rh','cond','n',['ความชื้น (%)','Humidity (%)'],5,100],['wind','cond','n',['ลม (กม./ชม.)','Wind (km/h)'],0,60],['alt','cond','n',['ความสูงสนาม (ม.)','Race altitude (m)'],0,4000],
+['gain','cond','n',['ไต่ระดับจักรยาน (ม.)','Bike climbing (m)'],0,6000],['rgain','cond','n',['ไต่ระดับวิ่ง (ม.)','Run climbing (m)'],0,2500],
+['grade','cond','sel',['ลักษณะเนิน','Type of climbs'],[['flat',['ลาดน้อยมาก','Barely sloping']],['rolling',['ลูกคลื่น','Rolling']],['hilly',['เนินชัน','Hilly']],['mountainous',['ภูเขา','Mountainous']]]],
+['tech','cond','sel',['ความเทคนิคของเส้นทาง','Course handling'],[['easy',['ตรง โค้งน้อย','Straight, few turns']],['moderate',['ปานกลาง','Moderate']],['technical',['โค้งมาก ลงเขายาก','Many turns, tricky descents']],['very',['เทคนิคมาก','Very technical']]]],
+['water','cond','sel',['สภาพน้ำ','Swim water'],[['calm',['นิ่ง','Calm']],['light',['คลื่นเล็ก','Light chop']],['moderate',['คลื่นปานกลาง','Moderate waves']],['rough',['คลื่นแรง','Rough']]]],
+['suit','cond','sel',['เวทสูท','Wetsuit'],[['no',['ไม่ใช้','No']],['yes',['ใช้','Yes']]]],
+['heart','mx','r',['Heart','Heart'],['แรงขับจากข้างใน','Inner drive']],['time','mx','r',['Time','Time'],['พลัง ท่าทาง การเตรียมตัว','Power, position, preparation']],['reality','mx','r',['Reality','Reality'],['รู้จักตัวเองตามจริง: อดีต ปัจจุบัน อนาคต','Honest about past, present and future']],['elements','mx','r',['Elements','Elements'],['รับมืออากาศ อุปกรณ์ ภูมิประเทศ','Weather, tech and terrain']],['nutrition','mx','r',['Nutrition','Nutrition'],['แผนเติมพลังงานที่ซ้อมแล้ว','A fuelling plan you have rehearsed']],['knowledge','mx','r',['Knowledge','Knowledge'],['เข้าใจการฝึกและการแข่ง','Understanding of training and racing']],['motivation','mx','r',['Motivation','Motivation'],['ความอยากซ้อมและอยากแข่ง','Appetite to train and race']],
+['mental','sp','r',['ความแกร่งของใจ','Mental toughness'],['นับรวมในการแข่งจริง','Counts towards execution']],['heatad','sp','r',['ปรับตัวกับความร้อน','Heat adaptation'],['มีผลเมื่ออากาศร้อน','Matters when it is hot']],['coldad','sp','r',['ปรับตัวกับความเย็น','Cold adaptation'],['มีผลเมื่อต่ำกว่า 10°C','Matters below 10°C']],['techsk','sp','r',['ทักษะคุมรถ','Bike handling'],['มีผลบนเส้นทางเทคนิค','Matters on technical courses']]];
+const GR=[['fit',['ความฟิต','Fitness']],['race',['รายการแข่ง','Race']],['cond',['สนามและอากาศ','Course and weather']],['sp',['ทักษะวันแข่ง','Race-day skills']],['mx',['คะแนน Matrix','Matrix ratings']]];
+const PRE=[[['ชายฝั่งไทย ร้อนชื้น','Thai coast, hot and humid'],{temp:31,rh:75,wind:14,alt:5}],[['ไทยเหนือ ฤดูหนาว','Northern Thailand, cool season'],{temp:20,rh:65,wind:8,alt:400}],[['ยุโรป ฤดูร้อน','European summer'],{temp:21,rh:60,wind:15,alt:50}],[['อากาศเย็น ลมแรง','Cool and windy'],{temp:13,rh:70,wind:28,alt:20}]];
+const pad=n=>String(n).padStart(2,'0'),$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const hms=t=>{t=Math.round(t);const h=Math.floor(t/3600);return h?`${h}:${pad(Math.floor(t%3600/60))}:${pad(t%60)}`:`${Math.floor(t/60)}:${pad(t%60)}`};
+const ptime=v=>{v=v.trim();if(!/^\d{1,3}(:[0-5]?\d){1,2}$/.test(v))return NaN;return v.split(':').reduce((a,x)=>a*60+ +x,0)};
+const pace=s=>`${hms(s)}/km (${hms(s*1.609344)}/mi)`;
+const EX=()=>({mode:'tested',css:115,ftp:210,tp:290,IF:.78,sw:2100,bk:9900,rn:6600,tr:480,kg:70,pos:'clip',name:'',rname:'Ironman 70.3 Thailand',dist:'half',date:plus(168),hrs:8,exp:2,temp:31,rh:75,wind:14,alt:5,gain:650,rgain:80,grade:'rolling',tech:'moderate',water:'light',suit:'no',heart:7,time:6,reality:5,elements:6,nutrition:7,knowledge:5,motivation:8,mental:7,heatad:5,coldad:6,techsk:6});
+let S=EX(),L=0,PREV=null,touched=false;const t=a=>a[L],KEYS=Object.keys(S),KEY='tn-matrix-1';
+const valid=(k,v)=>{const f=F.find(f=>f[0]===k);if(!f)return false;switch(f[2]){case'n':case'n2':case't':return typeof v==='number'&&isFinite(v)&&v>=f[4]&&v<=f[5];case'r':return Number.isInteger(v)&&v>=1&&v<=10;case's':return typeof v==='string'&&v.length<=f[4];case'd':return v===''||typeof v==='string'&&weeksTo(v)!=null;default:return f[4].some(o=>o[0]===v)}};
+const adopt=o=>{const n=EX();for(const k of KEYS)if(o&&valid(k,o[k]))n[k]=o[k];return n};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,L,touched}))}catch{}};
+
+/* fields */
+const show=(f,v)=>f[2]==='t'?hms(v):f[2]==='n2'?v.toFixed(2):v;
+function fields(){$('fields').innerHTML=GR.map(([g,n])=>`<fieldset class="${g==='mx'?'w mxg':''}"><legend>${t(n)}</legend><div class="ff">${F.filter(f=>f[1]===g&&(!['tested','splits'].includes(f[6])||f[6]===S.mode)).map(f=>{const[id,,k,l]=f,I='f-'+id,v=S[id];
+ const lab=`<label for="${I}">${t(l)}</label>`;
+ if(k==='seg')return`<div class="w"><label>${t(l)}</label><div class="seg" role="group" aria-label="${t(l)}">${f[4].map(([x,n])=>`<button type="button" data-mode="${x}" aria-pressed="${v===x}">${t(n)}</button>`).join('')}</div><p class="rd" style="margin-top:6px">${t(S.mode==='tested'?['ใช้ค่าจากการทดสอบจริงเท่านั้น อย่าใช้ค่าที่นาฬิกาเดาให้','Use field, ramp or lactate test results, not values your watch guessed.']:['ใส่เวลาที่ทำได้บนสนามราบ อากาศเย็น ไม่มีลม แล้วระบบจะปรับตามสนามจริง','Enter what you would do on a flat, cool, calm course. The page then adjusts for the real one.'])}</p></div>`;
+ if(k==='pre')return`<div class="w"><label>${t(l)}</label><div class="row">${PRE.map((p,i)=>`<button type="button" class="b" data-pre="${i}">${t(p[0])}</button>`).join('')}</div></div>`;
+ if(k==='sel')return`<div class="w"><span class="lb" id="l-${id}">${t(l)}</span><div class="chips" role="group" aria-labelledby="l-${id}">${f[4].map(([x,n])=>`<button type="button" data-k="${id}" data-v="${x}" aria-pressed="${x===v}">${t(n)}</button>`).join('')}</div></div>`;
+ if(k==='r')return`<div class="${g==='mx'?'':'w'}"><div class="rl"><span class="lb" id="l-${id}">${t(l)}</span><span class="rd">${t(f[4])}</span></div><div class="rate" role="group" aria-labelledby="l-${id}">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button type="button" data-k="${id}" data-v="${i}" aria-pressed="${i===v}" aria-label="${t(l)} ${i}">${i}</button>`).join('')}</div></div>`;
+ if(k==='t'||k==='n'||k==='n2')return`<div><button type="button" class="tile" data-pick="${id}" id="${I}"><span>${t(l)}</span><b id="v-${id}">${show(f,v)}</b></button></div>`;
+ return`<div class="${k==='s'?'w':''}">${lab}<input id="${I}" data-k="${id}" ${k==='d'?'type="date"':`type="text" autocomplete="off" ${k==='s'?`maxlength="${f[4]}"`:`inputmode="${k==='t'?'text':'decimal'}"`}`} value="${esc(show(f,v))}"><span class="er" id="e-${id}" role="alert"></span></div>`}).join('')}</div></fieldset>`).join('')}
+function setv(k,v){S[k]=v;touched=true;render()}
+function note(m,undo){$('toast').innerHTML=(m?esc(m):'')+(undo?` <button class="b" id="undo">${t(X.undo)}</button>`:'');if(undo)$('undo').onclick=()=>{[S,touched]=PREV;PREV=null;note('');fields();render()}}
+const remember=()=>{PREV=[{...S},touched]};
+function read(e){const k=e.target.dataset.k;if(!k||e.target.tagName!=='INPUT')return;const f=F.find(f=>f[0]===k),v=e.target.value;
+ const good=valid(k,v),er=$('e-'+k);if(er){e.target.setAttribute('aria-invalid',!good);er.textContent=good?'':t(['วันที่ไม่ถูกต้อง','Not a valid date'])}
+ if(good)setv(k,v)}
+const press=k=>document.querySelectorAll(`[data-k="${k}"][data-v]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(S[k])));
+function setField(k,v){if(!valid(k,v)||v===S[k])return;
+ if(k==='dist'){remember();const d=DIST[v];Object.assign(S,{dist:v,IF:d.IF[1],sw:ptime(d.d[0]),bk:ptime(d.d[1]),rn:ptime(d.d[2]),tr:ptime(d.d[3]),gain:Math.round(d.bk*7/10)*10,rgain:Math.round(d.rn*4/5)*5});touched=true;fields();render();note(t(['ปรับเวลา IF และความสูงไต่ให้เข้ากับระยะใหม่แล้ว','Times, IF and climbing reset to suit the new distance.']),1);document.querySelector(`[data-k=dist][data-v=${v}]`)?.focus();return}
+ S[k]=v;press(k);const o=$('v-'+k);if(o)o.textContent=show(F.find(f=>f[0]===k),v);touched=true;render()}
+/* drum picker */
+const IH=46,rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);let PK=null;
+function pcols(id,v){const f=F.find(x=>x[0]===id);
+ if(f[2]==='t'){const H=f[5]>3600,c=H?[{v:rng(0,Math.floor(f[5]/3600)),u:t(['ชม.','h'])},{v:rng(0,59),u:t(['นาที','min']),p:1},{v:rng(0,59),u:t(['วิ','s']),p:1}]:[{v:rng(Math.floor(f[4]/60),Math.floor(f[5]/60)),u:t(['นาที','min'])},{v:rng(0,59),u:t(['วิ','s']),p:1}];
+  const parts=H?[Math.floor(v/3600),Math.floor(v%3600/60),v%60]:[Math.floor(v/60),v%60];c.forEach((x,i)=>x.i=Math.max(0,x.v.indexOf(Math.round(parts[i]))));return{f,c,join:a=>a.reduce((s,x)=>s*60+x,0)}}
+ const st=STEP[id]||1,vals=rng(0,Math.round((f[5]-f[4])/st)).map(i=>+(f[4]+i*st).toFixed(2)),i=vals.reduce((b,x,j)=>Math.abs(x-v)<Math.abs(vals[b]-v)?j:b,0);
+ return{f,c:[{v:vals,i,w:1,fmt:x=>f[2]==='n2'?x.toFixed(2):String(x)}],join:a=>a[0]}}
+const pval=()=>{const f=PK.f,x=PK.join(PK.c.map(c=>c.v[c.i]));return f[2]==='n2'?+x.toFixed(2):clamp(x,f[4],f[5])};
+function mark(d){const c=PK.c[+d.dataset.c],i=clamp(Math.round(d.scrollTop/IH),0,c.v.length-1);if(c.i===i&&d.querySelector('.on'))return;c.i=i;d.querySelector('.on')?.classList.remove('on');d.children[0].children[i].classList.add('on');
+ const tx=c.p?pad(c.v[i]):c.fmt?c.fmt(c.v[i]):c.v[i];d.setAttribute('aria-valuenow',c.v[i]);d.setAttribute('aria-valuetext',tx+(c.u?' '+c.u:''));if(document.activeElement!==$('ty'))$('ty').value=show(PK.f,pval())}
+function drums(){$('drums').innerHTML=PK.c.map((c,ci)=>`<div class="dc"><div class="drum${c.w?' wide':''}" tabindex="0" role="spinbutton" aria-label="${esc(c.u||t(PK.f[3]))}" aria-valuemin="${c.v[0]}" aria-valuemax="${c.v[c.v.length-1]}" data-c="${ci}"><ul>${c.v.map((x,i)=>`<li data-i="${i}">${c.p?pad(x):c.fmt?c.fmt(x):x}</li>`).join('')}</ul></div>${c.u?`<span>${c.u}</span>`:''}</div>`).join('');
+ $('drums').querySelectorAll('.drum').forEach(d=>{d.scrollTop=PK.c[+d.dataset.c].i*IH;mark(d)})}
+function openPick(id){PK={id,...pcols(id,S[id]),from:document.activeElement};$('shT').textContent=t(PK.f[3]);$('ty').setAttribute('inputmode',PK.f[2]==='t'?'text':'decimal');
+ $('sheet').hidden=false;document.body.style.overflow='hidden';drums();$('ty').removeAttribute('aria-invalid');$('drums').querySelector('.drum').focus({preventScroll:true})}
+function closePick(ok){if(!PK)return;const id=PK.id,v=pval(),from=PK.from;$('sheet').hidden=true;document.body.style.overflow='';PK=null;if(ok)setField(id,v);(from&&document.contains(from)?from:$('f-'+id))?.focus({preventScroll:true})}
+function typed(){const f=PK.f,raw=$('ty').value,v=f[2]==='t'?ptime(raw):Number(raw.replace(',','.'));const ok=raw.trim()!==''&&isFinite(v)&&v>=f[4]&&v<=f[5];$('ty').setAttribute('aria-invalid',!ok);if(!ok)return false;
+ const n=pcols(PK.id,v);PK.c.forEach((c,i)=>c.i=n.c[i].i);$('drums').querySelectorAll('.drum').forEach(d=>{d.scrollTop=PK.c[+d.dataset.c].i*IH;d.querySelector('.on')?.classList.remove('on');d.children[0].children[PK.c[+d.dataset.c].i].classList.add('on')});return true}
+
+/* radar */
+const AN=MX.map((_,i)=>-Math.PI/2+i*2*Math.PI/7),RR=152,pt=(i,r)=>[Math.cos(AN[i])*r,Math.sin(AN[i])*r].map(x=>x.toFixed(1));
+function radar(){const ring=q=>AN.map((_,i)=>pt(i,RR*q)).join(' ');
+ $('radar').innerHTML=`<defs><radialGradient id="rg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#221a33"/><stop offset=".7" stop-color="#120f18"/><stop offset="1" stop-color="#0b0a0e"/></radialGradient><radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b74ee" stop-opacity=".75"/><stop offset="1" stop-color="#5533CC" stop-opacity=".55"/></radialGradient></defs><circle r="246" fill="url(#rg)" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/><circle r="236" fill="none" stroke="rgba(201,184,242,.10)"/><g id="web"><g fill="none" stroke="rgba(244,239,232,.16)">${[.2,.4,.6,.8,1].map(q=>`<polygon points="${ring(q)}"/>`).join('')}${AN.map((_,i)=>`<line x2="${pt(i,RR)[0]}" y2="${pt(i,RR)[1]}"/>`).join('')}</g><polygon id="poly" fill="url(#pg)" stroke="#c9b8f2" stroke-width="2.5" stroke-linejoin="round"/></g>${MX.map((k,i)=>{const[x,y]=pt(i,[0,3,4].includes(i)?196:203);return`<text x="${x}" y="${+y+5}" text-anchor="middle" fill="#fff" font-size="16" font-weight="500">${F.find(f=>f[0]===k)[3][1]}</text>`}).join('')}${MX.map((k,i)=>`<g class="k" data-i="${i}" tabindex="0" role="slider" aria-label="${F.find(f=>f[0]===k)[3][1]}" aria-valuemin="1" aria-valuemax="10"><circle r="26" fill="transparent"/><circle r="22" fill="#CC0000" fill-opacity=".22"/><circle class="kn" r="16" fill="#CC0000" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" fill="#fff" font-size="16" font-weight="600"></text></g>`).join('')}`}
+function place(){$('poly').setAttribute('points',MX.map((k,i)=>pt(i,RR*S[k]/10)).join(' '));document.querySelectorAll('#radar .k').forEach((g,i)=>{const v=S[MX[i]];g.setAttribute('transform',`translate(${pt(i,RR*v/10)})`);g.setAttribute('aria-valuenow',v);g.lastChild.textContent=v})}
+function rate(i,v){v=clamp(Math.round(v),1,10);const k=MX[i];if(v===S[k])return;S[k]=v;press(k);touched=true;render()}
+
+/* output */
+const sg=d=>(d<0?'−':'+')+hms(Math.abs(d));
+function days(s,b,w){const r=b.tp,c=b.css,W=b.ftp,[m0,m1,m2,m3,m4,m5,m6]=w.m,wz=(a,z)=>`${Math.round(W*a/100)}–${Math.round(W*z/100)} W`,rz=(a,z)=>z?`${pace(r*100/z)} – ${pace(r*100/a)}`:'',sz=(a,z)=>`${hms(c*100/z)}–${hms(c*100/a)}/100 m`,hh=m=>m>=60?`${Math.floor(m/60)}:${pad(m%60)} ${t(['ชม.','h'])}`:`${m} ${t(['นาที','min'])}`;
+ const km=(m,q)=>(m*60/(r/q)).toFixed(1),mtr=(m,q)=>Math.round(m*60/(c/q)*100/100)*100,mi=t(['นาที','min']),z=w.zone,rb=z==='3'?[93,100]:[102,110],bb=z==='3'?[91,100]:[102,110];
+ const C=(wu,ms,cd,fe)=>`WARM UP\n${wu}\n\nMAIN SET\n${ms}\n\nCOOL DOWN\n${cd}\n\nHOW IT SHOULD FEEL\n${fe}`,z1r=`Z1 ${t(['ช้ากว่า','slower than'])} ${pace(r/.76)}`,z1w=`Z1 ${wz(50,70)}`;
+ const rest=t(['พัก','easy']),hardF=z==='3'?t(['หนักแบบคุมได้ พูดได้เป็นคำๆ จบแล้วยังทำต่อได้อีกหนึ่งเที่ยว','Controlled hard. Single words only. Finish knowing you had one more in you.']):t(['หนักมาก หายใจแรง แต่เที่ยวสุดท้ายต้องเท่าเที่ยวแรก','Very hard, breathing heavily, with the last rep as fast as the first.']);
+ const easyF=t(['สบาย พูดได้เป็นประโยค ถ้าต้องเลือก ให้ช้ากว่าไว้ก่อน','Easy, full sentences. If in doubt, go slower.']),n100=Math.max(3,Math.round(w.swimH*60/c)),e=x=>Math.max(5,Math.round(x));
+ const D=[[0,t(['ว่ายน้ำเทคนิค','Technique swim']),m0,m0?C(`5 ${mi} Z1 ${sz(75,84)}`,`${m0-10} ${mi} Z1–Z2 ${sz(75,91)}\n${t(['สลับดริลทุก 50 ม.: catch-up, แขนเดียว, sighting','Alternate 50 m drill, 50 m swim: catch-up, single arm, sighting'])}`,`5 ${mi} Z1`,easyF+`\n≈ ${mtr(m0,.8)} m`):t(['พักเต็มวัน หรือยืดเหยียด 15 นาที','Full rest, or 15 minutes of mobility.'])],
+ [1,t(['วิ่งอินเทอร์วัล','Run intervals']),m1,w.t.ok?C(`${w.t.wu} ${mi} ${z1r}`,`${w.t.n} × ${w.t.rep} ${mi} Z${z} @ ${rz(...rb)}\n${w.t.rec} ${mi} ${rest} Z1${w.t.z2?`\n${t(['แล้วต่อด้วย','then'])} ${w.t.z2} ${mi} Z2 @ ${rz(76,87)}`:''}`,`${w.t.cd} ${mi} Z1`,hardF):C(`5 ${mi} Z1`,`${m1-10} ${mi} Z2 @ ${rz(76,87)}`,`5 ${mi} Z1`,easyF)],
+ [2,t(['จักรยานเอนดูรานซ์','Endurance ride']),m2,C(`10 ${mi} ${z1w}`,`${m2-15} ${mi} Z2 ${wz(70,83)}`,`5 ${mi} Z1`,easyF)],
+ [3,t(['ว่ายน้ำความเร็ว','Speed swim']),m3,C(`${e(m3*.25)} ${mi} Z1–Z2 ${sz(75,91)}`,`${n100} × 100 m Z3 @ ${sz(96,100)}\n${t(['พัก 15–20 วินาที','15–20 s rest'])}`,`${t(['เวลาที่เหลือ','Remaining time'])} Z1`,t(['เร็วแต่ยาว ถ้าสโตรกสั้นลงให้พักเพิ่ม','Fast but long. If the stroke shortens, take more rest.']))],
+ [4,t(['จักรยานอินเทอร์วัล','Bike intervals']),m4,w.f.ok?C(`${w.f.wu} ${mi} ${z1w}`,`${w.f.n} × ${w.f.rep} ${mi} Z${z} @ ${wz(...bb)}\n${w.f.rec} ${mi} ${rest} Z1${w.f.z2?`\n${t(['แล้วต่อด้วย','then'])} ${w.f.z2} ${mi} Z2 ${wz(70,83)}`:''}`,`${w.f.cd} ${mi} Z1`,hardF):C(`5 ${mi} Z1`,`${m4-10} ${mi} Z2 ${wz(70,83)}`,`5 ${mi} Z1`,easyF)],
+ [5,t(['วิ่งยาว','Long run']),m5,C(`10 ${mi} ${z1r}`,`${m5-15} ${mi} Z2 @ ${rz(76,87)}`,`5 ${mi} Z1`,easyF+`\n≈ ${km(m5,.8)} km`)],
+ [6,t(['บริก จักรยานต่อวิ่ง','Brick: bike then run']),m6,(()=>{const R=Math.max(10,Math.round(m6*.25/5)*5),B=m6-R;return C(`10 ${mi} ${z1w}`,`${t(X.bike)} ${B-10} ${mi} Z2 ${wz(70,83)}\n${t(['เปลี่ยนรองเท้าให้เร็ว แล้ววิ่งทันที','Change shoes fast and go'])}\n${t(X.run)} ${R-5} ${mi} Z2 @ ${rz(76,87)}`,`5 ${mi} Z1`,t(['ซ้อมเติมพลังงานเหมือนวันแข่ง 10 นาทีแรกของการวิ่งต้องยั้งไว้','Rehearse race fuelling. Hold back for the first 10 minutes of the run.']))})()]];
+ const DN=[['จันทร์','Monday'],['อังคาร','Tuesday'],['พุธ','Wednesday'],['พฤหัสบดี','Thursday'],['ศุกร์','Friday'],['เสาร์','Saturday'],['อาทิตย์','Sunday']];return D.map(d=>({h:`${t(DN[d[0]])}: ${d[2]?d[1]:t(['พัก','Rest'])}`,s:d[2]?hh(d[2]):'',b:d[3]}))}
+let OUT={};
+function render(){const b=base(S),d=DIST[S.dist],r=calc(S,b),sc=scenarios(S,b),dd=weeksTo(S.date),b1=belt(S),w=week(S,dd),who=S.name||t(['นักกีฬา','Athlete']);
+ place();$('radar').classList.toggle('dim',!touched);$('race').textContent=[S.name,S.rname,dd==null?'':dd<0?t(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?t(['แข่งวันนี้','race day']):t([`อีก ${dd} วัน`,`${dd} days to go`])].filter(Boolean).join(' · ');
+ $('T').textContent=$('dt').textContent=hms(r.total);$('dl').textContent=S.rname||t(d.n);
+ $('rng').textContent=t([`ช่วงที่เป็นไปได้ ${hms(sc[2].total)} ถึง ${hms(sc[0].total)}`,`Likely range ${hms(sc[2].total)} to ${hms(sc[0].total)}`]);$('eg').textContent=touched?'':t(X.eg);
+ $('sp').innerHTML=['swim','tr','bike','run'].map(k=>`<div class="${k==='tr'?'tr':''}" style="flex-grow:${r[k]}"><span>${t(X[k])}</span><b>${hms(r[k])}</b></div>`).join('');
+ const bd=breakdown(S,b).filter(([k,v])=>k==='base'||v),mx=Math.max(60,...bd.slice(1).map(x=>Math.abs(x[1])));
+ $('why').innerHTML=bd.map(([k,v])=>`<div class="bar"><span>${t(WHY[k])}</span><b>${k==='base'?hms(v):sg(v)}</b>${k==='base'?'':`<i class="${v<0?'g':''}" style="width:${Math.abs(v)/mx*100}%"></i>`}</div>`).join('')+`<div class="bar tot"><span>${t(WHY.total)}</span><b>${hms(r.total)}</b></div>`;
+ const g=gains(S,b);$('gain').innerHTML=g.map(([k,v])=>`<div class="bar"><span>${t(GAIN[k])}</span><b>−${hms(v)}</b><i class="g" style="width:${v/g[0][1]*100}%"></i></div>`).join('');
+ $('sc').innerHTML=`<thead><tr><th></th><th>${t(['ระวังไว้','Conservative'])}</th><th class="m">${t(['น่าจะเป็น','Realistic'])}</th><th>${t(['วันที่ดีมาก','Stretch'])}</th></tr></thead><tbody>${['swim','tr','bike','run','total'].map(k=>`<tr><td>${t(X[k])}</td>${sc.map((x,i)=>`<td class="${i===1?'m':''}">${hms(x[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const rp=r.run/d.rn,op=rp*1.03,rp2=(r.run-op*d.open)/(d.rn-d.open),lh=(r.bike+r.run)/3600,cb=lh<1.25?[30,30]:lh<2.5?[60,45]:[90,60],cap=S.nutrition<5?60:S.nutrition<7?75:90,cB=Math.min(cb[0],cap),cR=Math.min(cb[1],cap);
+ const P=[[X.swim,`${hms(r.swim/(d.sw/100))}/100 m`],[X.bike,`${Math.round(r.P)} W · ${(d.bk/(r.bike/3600)).toFixed(1)} km/h`+(S.mode==='tested'?` · IF ${(r.P/b.ftp).toFixed(2)}`+(b.IF-r.P/b.ftp>=.01?t([` (ตั้งไว้ ${b.IF.toFixed(2)} ปรับลดตามสภาพ)`,` (set ${b.IF.toFixed(2)}, eased for conditions)`]):''):'')],[[`วิ่ง ${d.open} กม. แรก`,`Run, first ${d.open} km`],pace(op)],[['วิ่งหลังจากนั้น','Run, after that'],pace(rp2)],[['คาร์บบนจักรยาน','Carbs on the bike'],t([`${cB} ก./ชม. (รวม ~${Math.round(cB*r.bike/36000)*10} ก.)`,`${cB} g/h (about ${Math.round(cB*r.bike/36000)*10} g in all)`])],[['คาร์บตอนวิ่ง','Carbs on the run'],t([`ไม่เกิน ${cR} ก./ชม.`,`up to ${cR} g/h`])]];
+ $('plan').innerHTML=P.map(([a,v])=>`<tr><th scope="row">${t(a)}</th><td>${v}</td></tr>`).join('');
+ const wn=[];if(r.over)wn.push(t([`IF ${S.IF.toFixed(2)} สูงกว่าช่วงปลอดภัยของระยะนี้ (${d.IF[0].toFixed(2)}–${d.IF[2].toFixed(2)}) ระบบบวกเวลาวิ่งให้แล้ว`,`IF ${S.IF.toFixed(2)} is above the safe range for this distance (${d.IF[0].toFixed(2)}–${d.IF[2].toFixed(2)}). The run time already pays for it.`]));
+ if(r.W>=28)wn.push(t([`ดัชนีความร้อน WBGT ประมาณ ${r.W.toFixed(0)}°C เสี่ยงโรคลมแดด ลดเป้า ทำตัวให้เย็น และหยุดเมื่อเวียนหัว หนาวสั่น หรือสับสน`,`Estimated WBGT is ${r.W.toFixed(0)}°C, a real heat-illness risk. Ease the target, keep cooling, and stop if you feel dizzy, chilled or confused.`]));
+ if(cb[0]>cap)wn.push(t([`จำกัดคาร์บไว้ที่ ${cap} ก./ชม. ตามคะแนน Nutrition ฝึกกระเพาะก่อนเพิ่มเป็น ${cb[0]}`,`Carbs are held at ${cap} g/h by your Nutrition rating. Train the gut before moving to ${cb[0]}.`]));
+ $('warn').innerHTML=wn.map(x=>`<p style="margin-top:8px">${x}</p>`).join('');
+ const B=BT[BELT[b1.i]];$('bH').textContent=t([`เข็มขัดสี${t(B[0])}`,`${t(B[0])} belt`]);$('bP').textContent=t(B[2]);
+ $('bN').textContent=t([`คะแนน ${b1.score.toFixed(1)} จาก 10 (ประสบการณ์ 30% ชั่วโมงฝึก 30% Matrix 40%)`,`Score ${b1.score.toFixed(1)} of 10: experience 30%, training hours 30%, Matrix 40%.`])+(b1.i<8?' '+t([`อีก ${(b1.i+2-b1.score).toFixed(1)} คะแนนถึงเข็มขัดสี${BT[BELT[b1.i+1]][0][0]}`,`${(b1.i+2-b1.score).toFixed(1)} more for ${BT[BELT[b1.i+1]][0][1].toLowerCase()}.`]):'');
+ $('lad').innerHTML=BELT.map((k,i)=>`<div class="${i===b1.i?'on':''}"><i style="background:${BT[k][1]}"></i><span>${t(BT[k][0])}</span></div>`).join('');
+ const zr=(a,z,f)=>z?`${f(a)}–${f(z)}`:`> ${f(a)}`,zp=(a,z,T)=>z?`${hms(T*100/a)}–${hms(T*100/z)}`:`< ${hms(T*100/a)}`;
+ $('zP').textContent=t(['Z1 และ Z2 คือ 80% ของการฝึก ส่วน X และ Y เป็นโซนเทาที่ไม่ใช้ตั้งเป้าซ้อม','Z1 and Z2 are 80% of training. X and Y are grey zones you never target in a session.'])+(S.mode==='splits'?' '+t(['ค่านี้ประเมินจากเวลาที่คาดไว้ ทดสอบจริงก่อนตั้งโซน','These are estimated from your splits. Test before you set zones on a device.']):'');
+ $('zt').innerHTML=`<thead><tr><th>${t(['โซน','Zone'])}</th><th>${t(X.bike)} (W)</th><th>${t(X.run)} /km</th><th>${t(X.run)} /mi</th><th>${t(X.swim)} /100 m</th></tr></thead><tbody>${Z.map(z=>`<tr class="${'XY'.includes(z[0])?'zm':''}"><td><b>Z${z[0]}</b></td><td>${zr(z[1],z[2],x=>Math.round(b.ftp*x/100))}</td><td>${zp(z[3],z[4],b.tp)}</td><td>${zp(z[3],z[4],b.tp*1.609344)}</td><td>${zp(z[5],z[6],b.css)}</td></tr>`).join('')}</tbody>`;
+ const ds=days(S,b,w),hp=Math.round(w.hard/w.total*100);
+ $('wH').textContent=t([`สัปดาห์นี้: ${PH[w.ph][0]}`,`This week: ${PH[w.ph][1].toLowerCase()} phase`]);$('wP').textContent=t([`${(w.total/60).toFixed(1)} ชั่วโมง คำนวณจากชั่วโมงฝึกและวันแข่ง วางใน TrainingPeaks ได้ทันที`,`${(w.total/60).toFixed(1)} hours, sized from your training hours and race date. Cards paste straight into TrainingPeaks.`]);
+ $('mix').innerHTML=`<div style="width:${100-hp}%">${t(['เบา','Easy'])} ${100-hp}%</div><div style="flex:1 0 auto">${t(['หนัก','Hard'])} ${hp}%</div>`;
+ $('days').innerHTML=ds.map((x,i)=>`<article class="day"><header><h3>${x.h}${x.s?`<br><span class="mut sm">${x.s}</span>`:''}</h3><button class="b np" data-day="${i}">${t(X.cp)}</button></header><pre>${esc(x.b)}</pre></article>`).join('');
+ OUT={days:ds.map(x=>`${x.h}${x.s?` (${x.s})`:''}\n\n${x.b}`),sum:[`MASTERY MATRIX | TRI NIRVANA`,`${who} | ${S.rname||t(d.n)}${S.date?' | '+S.date:''}`,`${t(['เวลาที่คาดการณ์','Predicted'])}: ${hms(r.total)}  (${hms(sc[2].total)} – ${hms(sc[0].total)})`,...['swim','tr','bike','run'].map(k=>`${t(X[k])}: ${hms(r[k])}`),...P.map(([a,v])=>`${t(a)}: ${v}`),`${t(B[0])} ${b1.score.toFixed(1)}/10`,`CSS ${hms(b.css)}/100 m · FTP ${Math.round(b.ftp)} W · ${pace(b.tp)}${S.mode==='splits'?' '+t(['(ประเมิน)','(estimated)']):''}`].join('\n')};save()}
+function statics(){document.documentElement.lang=L?'en':'th';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(X[e.dataset.t]));$('lth').setAttribute('aria-pressed',!L);$('len').setAttribute('aria-pressed',!!L);
+ $('isteps').innerHTML=ISTEP.map(([h,p])=>`<li><div><b>${t(h)}</b><span class="mut sm">${t(p)}</span></div></li>`).join('');
+ $('gd').innerHTML=GUIDE.map(([h,b])=>`<article><h3>${t(h)}</h3>${t(b)}</article>`).join('');
+ $('meth').innerHTML=[
+ ['จักรยาน: แก้สมการกำลังจากน้ำหนัก แรงต้านลม แรงเสียดทาน ความชัน และความหนาแน่นอากาศ ลมคิดแบบไป-กลับ','Bike: solves the power equation from weight, drag, rolling resistance, slope and air density. Wind is treated as half head, half tail.'],
+ ['ความสูง: สมการ Bassett สำหรับนักกีฬาที่ยังไม่ปรับตัว','Altitude: the Bassett equation for athletes who have not acclimatised.'],
+ ['ความร้อน: ประเมิน WBGT จากอุณหภูมิและความชื้น งานของ Ely และคณะ (2007) พบว่ามาราธอนช้าลงตาม WBGT และคนที่วิ่งช้ากว่าเสียเวลามากกว่า ขนาดของผลในหน้านี้เป็นค่าประมาณของเรา','Heat: WBGT is estimated from temperature and humidity. Ely et al. (2007) found marathons slow as WBGT rises, and slower runners lose more. The size of the penalty here is our estimate.'],
+ ['โซน: เปอร์เซ็นต์ของ 80/20 Endurance','Zones: 80/20 Endurance percentages.'],
+ ['Matrix: คะแนนเต็ม 10 หมายถึงใช้ความฟิตได้ครบ คะแนนต่ำทำให้เสียเวลา แต่คะแนนสูงไม่ทำให้เร็วกว่าที่ร่างกายทำได้','Matrix: all tens means you use all of your fitness. Low ratings cost time, but no rating can make you faster than your body.'],
+ ['ค่าคลื่นน้ำ เวทสูท โค้ง การวิ่งหลังจักรยาน และช่วงเวลา เป็นสมมติฐานที่ยังไม่ได้เทียบกับผลแข่งจริงของนักกีฬา ใช้เป็นแนวทาง ไม่ใช่คำรับประกัน','Chop, wetsuit, cornering, run-off-the-bike and range values are assumptions, not yet checked against real race results. Treat the time as a guide, not a promise.']].map(x=>`<p style="break-inside:avoid;margin-bottom:10px">${t(x)}</p>`).join('')}
+/* share code */
+const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')};
+const enc=()=>{const u=new TextEncoder().encode(JSON.stringify(KEYS.map(k=>typeof S[k]==='number'?+S[k].toFixed(3):S[k])));const s=btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return`TN1.${sum(s)}.${s}`};
+const dec=c=>{const m=/^TN1\.(..)\.([\w-]+)$/.exec(c.replace(/\s/g,''));if(!m||sum(m[2])!==m[1])return null;try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));if(!Array.isArray(a)||a.length!==KEYS.length)return null;const o={};for(let i=0;i<KEYS.length;i++){if(!valid(KEYS[i],a[i]))return null;o[KEYS[i]]=a[i]}return o}catch{return null}};
+async function copy(txt,btn){const was=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent=t(X.ok);setTimeout(()=>btn.textContent=was,1500)}catch{$('out').hidden=false;$('out').value=txt;$('out').scrollIntoView({block:'center'});$('out').focus();$('out').select()}}
+function lang(n){L=n;statics();note('');fields();render()}
+function start(d){let q=d&&d.S?d:null;if(!q)try{q=JSON.parse(localStorage.getItem(KEY))}catch{}if(q){S=adopt(q.S);L=q.L?1:0;touched=!!q.touched}
+ radar();statics();fields();render();
+ $('fields').addEventListener('input',read);
+ $('fields').addEventListener('change',e=>{if(e.target.getAttribute('aria-invalid')==='true'){const k=e.target.dataset.k;e.target.value=show(F.find(f=>f[0]===k),S[k]);e.target.setAttribute('aria-invalid',false);$('e-'+k).textContent=t(['คืนค่าล่าสุดที่ใช้ได้','Restored the last valid value'])}});
+ $('fields').addEventListener('click',e=>{const m=e.target.closest('[data-mode]'),p=e.target.closest('[data-pre]'),pk=e.target.closest('[data-pick]'),c=e.target.closest('[data-v]');
+ if(pk)openPick(pk.dataset.pick);if(c){const k=c.dataset.k,f=F.find(x=>x[0]===k);setField(k,f[2]==='r'?+c.dataset.v:c.dataset.v)}if(m){const v=m.dataset.mode;if(v!==S.mode){S.mode=v;touched=true;fields();render();document.querySelector(`[data-mode=${v}]`).focus()}}if(p){remember();Object.assign(S,PRE[p.dataset.pre][1]);touched=true;fields();render();note(t(PRE[p.dataset.pre][0]),1)}});
+ $('reset').onclick=()=>{remember();S=EX();touched=false;fields();render();note('',1)};
+ $('lth').onclick=()=>lang(0);$('len').onclick=()=>lang(1);
+ let raf=0;$('drums').addEventListener('scroll',e=>{const d=e.target;if(!d.classList?.contains('drum'))return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>PK&&mark(d))},true);
+ $('drums').addEventListener('click',e=>{const li=e.target.closest('li');if(li)li.parentNode.parentNode.scrollTo({top:+li.dataset.i*IH,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ $('drums').addEventListener('keydown',e=>{const d=e.target.closest('.drum');if(!d)return;const c=PK.c[+d.dataset.c],n={ArrowUp:c.i-1,ArrowDown:c.i+1,PageUp:c.i-10,PageDown:c.i+10,Home:0,End:c.v.length-1}[e.key];if(n!=null){e.preventDefault();d.scrollTop=clamp(n,0,c.v.length-1)*IH;mark(d)}else if(e.key==='Enter'){e.preventDefault();closePick(true)}});
+ $('ty').addEventListener('input',typed);$('ty').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(typed())closePick(true)}});
+ $('pkD').onclick=()=>closePick(true);$('pkC').onclick=$('scrim').onclick=()=>closePick(false);
+ $('sheet').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closePick(false)}if(e.key==='Tab'){const q=[...$('sheet').querySelectorAll('.drum,input,button')],a=q[0],z=q[q.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ const R=$('radar');let drag=-1;R.addEventListener('pointerdown',e=>{const k=e.target.closest('.k');if(k){drag=+k.dataset.i;R.setPointerCapture(e.pointerId);k.focus({preventScroll:true});e.preventDefault()}});
+ R.addEventListener('pointermove',e=>{if(drag<0)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(R.getScreenCTM().inverse());rate(drag,(p.x*Math.cos(AN[drag])+p.y*Math.sin(AN[drag]))/RR*10)});
+ for(const x of['pointerup','pointercancel'])R.addEventListener(x,()=>drag=-1);
+ R.addEventListener('keydown',e=>{const k=e.target.closest('.k');if(!k)return;const i=+k.dataset.i,v=S[MX[i]],n={ArrowUp:v+1,ArrowRight:v+1,ArrowDown:v-1,ArrowLeft:v-1,Home:1,End:10}[e.key];if(n!=null){e.preventDefault();rate(i,n)}});
+ $('days').addEventListener('click',e=>{const x=e.target.closest('[data-day]');if(x)copy(OUT.days[x.dataset.day],x)});
+ $('cw').onclick=e=>copy(OUT.days.join('\n\n--------------------\n\n'),e.currentTarget);$('cs').onclick=e=>copy(OUT.sum,e.currentTarget);$('cc').onclick=e=>copy(enc(),e.currentTarget);
+ $('cid').onclick=e=>copy('chotibund',e.currentTarget);$('csum').onclick=e=>copy(OUT.sum,e.currentTarget);
+ $('load').onclick=()=>{const o=dec($('codein').value);if(!o){$('lmsg').textContent=t(X.badcode);return}remember();S=o;touched=true;fields();render();$('lmsg').textContent=t(X.loaded)+(S.name?': '+S.name:'');note(t(X.loaded),1);$('codein').value='';scrollTo(0,0)};
+ if(self===top){$('pr').hidden=false;$('pr').onclick=()=>print()}
+ const io=new IntersectionObserver(es=>{const e=es[es.length-1];$('dock').classList.toggle('s',!e.isIntersecting)}); /* use the latest entry: a batched first callback can start with a stale one */io.observe($('T'))}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,L,touched}));
+hot?.ready?hot.ready(start):start(hot?.data);
+/* ===== Extras chosen by Sam, 25 Dec 2026: race-day background, count-up, share card. Runs inside the app, after start(). ===== */
+const TN_SHARE_SITE='matrix.trinirvana.com'; /* planned address of this app; the share card footer uses only this */
+(()=>{
+const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+const lang=()=>L;
+const tt=a=>a[L];
+
+/* ---------- 1. Race-day background ---------- */
+const skyChip=document.createElement('p');skyChip.className='skyChip';skyChip.id='skyChip';$('rng').after(skyChip);
+const cv=document.createElement('canvas');cv.id='skyBits';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const cx=cv.getContext('2d');
+let skyKey='',parts=[],rafSky=0,lastSky=0,heroSeen=true;
+function skyKind(){const tp=+S.temp,rh=+S.rh,wd=+S.wind;
+ if(tp>=28&&rh>=65)return 'hot'; if(tp>=26)return 'sun'; if(wd>=24)return 'wind'; if(tp<=15)return 'cool'; return 'mild';}
+const SKYNAME={hot:['ร้อนชื้น','hot and humid'],sun:['แดดจัด','sunny'],wind:['ลมแรง','windy'],cool:['อากาศเย็น','cool'],mild:['อากาศกำลังดี','mild']};
+function sizeSky(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);cx.setTransform(d,0,0,d,0,0)}
+function seedSky(k){const n=k==='hot'?14:k==='wind'?22:k==='sun'?8:7;parts=[];
+ for(let i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:k==='hot'?1.2+Math.random()*1.8:.6+Math.random()*1.2,a:.06+Math.random()*.14,v:.25+Math.random()*.45,p:Math.random()*6.28});
+ drawSky(0);}
+function drawSky(dt){const W=innerWidth,H=innerHeight;cx.clearRect(0,0,W,H);
+ for(const q of parts){if(skyKey==='wind'){q.x-=(260+q.v*200)*dt;q.y+=(40+q.v*40)*dt;if(q.x<-30){q.x=W+20;q.y=Math.random()*H}if(q.y>H+20)q.y=-20;
+   cx.strokeStyle=`rgba(220,230,245,${(q.a*.9).toFixed(2)})`;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(q.x+16+q.v*14,q.y-(3+q.v*2));cx.stroke();}
+  else{q.y-=(skyKey==='hot'?14:7)*q.v*dt*2;q.p+=dt;q.x+=Math.sin(q.p)*.15;if(q.y<-10){q.y=H+10;q.x=Math.random()*W}
+   cx.fillStyle=`rgba(255,${skyKey==='hot'?210:240},${skyKey==='hot'?170:230},${q.a.toFixed(2)})`;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.2832);cx.fill();}}}
+function skyRuns(){return !RMQ.matches&&!document.hidden&&heroSeen&&!matchMedia('print').matches}
+function skyLoop(ts){rafSky=0;if(!skyRuns())return;if(ts-lastSky>=33){drawSky(Math.min(.1,(ts-lastSky)/1000)||.033);lastSky=ts}rafSky=requestAnimationFrame(skyLoop)}
+function skyKick(){if(skyRuns()){if(!rafSky){lastSky=performance.now();rafSky=requestAnimationFrame(skyLoop)}}else if(rafSky){cancelAnimationFrame(rafSky);rafSky=0}}
+function sky(){const k=skyKind();document.documentElement.dataset.sky=k;
+ skyChip.textContent=tt(['วันแข่ง: ','Race day: '])+tt(SKYNAME[k])+' · '+S.temp+'°C · '+S.rh+'% · '+tt(['ลม ','wind '])+S.wind+' km/h';
+ if(k!==skyKey){skyKey=k;seedSky(k)}skyKick();}
+sizeSky();addEventListener('resize',()=>{sizeSky();drawSky(0)});
+document.addEventListener('visibilitychange',skyKick);RMQ.addEventListener?.('change',()=>{drawSky(0);skyKick()});
+new IntersectionObserver(([e])=>{heroSeen=e.isIntersecting;skyKick()}).observe($('hero'));
+
+/* ---------- 2. Count-up, all result numbers from one progress value ---------- */
+const DUR=650;let prevV=null,anim=null,rafC=0;
+const live=document.createElement('span');live.id='Tlive';live.className='vh';live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');$('T').after(live);
+$('T').setAttribute('aria-live','off');
+const toS=s=>{const p=String(s).trim().split(':').map(Number);return p.some(isNaN)?null:p.reduce((a,x)=>a*60+x,0)};
+const ease=x=>1-Math.pow(1-x,3);
+function readVals(){const T=toS($('T').textContent);if(T==null)return null;
+ const rg=[...$('rng').textContent.matchAll(/\d+:\d\d(?::\d\d)?/g)].map(m=>toS(m[0]));
+ const sp=[...document.querySelectorAll('#sp b')].map(b=>toS(b.textContent));
+ return {T,dt:toS($('dt').textContent)??T,rg,sp};}
+function paint(from,to,k){const mix=(a,b)=>Math.round(a+(b-a)*k);
+ $('T').textContent=hms(mix(from.T,to.T));$('dt').textContent=hms(mix(from.dt,to.dt));
+ if(from.rg.length===to.rg.length){let i=0;$('rng').textContent=$('rng').textContent.replace(/\d+:\d\d(?::\d\d)?/g,()=>hms(mix(from.rg[i],to.rg[i++])));}
+ const bs=document.querySelectorAll('#sp b');if(from.sp.length===bs.length&&to.sp.length===bs.length)bs.forEach((b,i)=>b.textContent=hms(mix(from.sp[i],to.sp[i])));}
+function shownNow(){ /* values on screen right now (mid-animation or final) */
+ if(!anim)return prevV;const k=ease(Math.min(1,(performance.now()-anim.t0)/DUR));const f=anim.from,t=anim.to,mix=(a,b)=>Math.round(a+(b-a)*k);
+ return {T:mix(f.T,t.T),dt:mix(f.dt,t.dt),rg:t.rg.map((v,i)=>f.rg[i]==null?v:mix(f.rg[i],v)),sp:t.sp.map((v,i)=>f.sp[i]==null?v:mix(f.sp[i],v))};}
+function finish(){if(!anim)return;cancelAnimationFrame(rafC);const f=anim.fin;$('T').textContent=f.T;$('rng').textContent=f.rng;$('dt').textContent=f.dt;document.querySelectorAll('#sp b').forEach((b,i)=>{if(f.sp[i]!=null)b.textContent=f.sp[i]});
+ prevV=anim.to;anim=null;live.textContent=tt(['เวลาที่คาดการณ์ ','Predicted finish '])+f.T+', '+f.rng;}
+function countUp(){const to=readVals();if(!to)return;
+ const fin={T:$('T').textContent,rng:$('rng').textContent,dt:$('dt').textContent,sp:[...document.querySelectorAll('#sp b')].map(b=>b.textContent)};
+ const from=anim?shownNow():prevV;
+ if(anim){cancelAnimationFrame(rafC);anim=null;}
+ const same=from&&from.T===to.T&&from.rg.join()===to.rg.join()&&from.sp.join()===to.sp.join();
+ if(!from||same||RMQ.matches||matchMedia('print').matches||document.hidden){prevV=to;live.textContent=tt(['เวลาที่คาดการณ์ ','Predicted finish '])+fin.T+', '+fin.rng;return;}
+ anim={from,to,fin,t0:performance.now()};paint(from,to,0);
+ const step=now=>{if(!anim)return;const k=Math.min(1,(now-anim.t0)/DUR);if(k>=1){finish();return}paint(anim.from,anim.to,ease(k));rafC=requestAnimationFrame(step)};
+ rafC=requestAnimationFrame(step);}
+addEventListener('beforeprint',finish);document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
+
+/* ---------- 3. Share card ---------- */
+const shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.id='shareBtn';shareBtn.className='np';
+shareBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg><span></span>';
+const acts=document.createElement('div');acts.className='heroActs np';const go=document.querySelector('#hero a.go');go.before(acts);acts.append(go,shareBtn);
+const dlg=document.createElement('dialog');dlg.id='shareDlg';dlg.className='np';dlg.setAttribute('aria-labelledby','shareTitle');
+dlg.innerHTML='<div class="box"><h2 id="shareTitle" class="vh"></h2><div class="fmts" role="group"><button type="button" data-fmt="45" aria-pressed="true">4:5</button><button type="button" data-fmt="916" aria-pressed="false">9:16</button></div><img alt=""><div class="row"><button type="button" class="b p" id="shareGo"></button><button type="button" class="b" id="shareSave"></button><button type="button" class="b" id="shareClose"></button></div><p class="note" id="shareNote" role="status"></p></div>';
+document.body.appendChild(dlg);
+let fmt='45',files={},urls={};
+const canShareFiles=f=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch{return false}};
+function shareLabels(){shareBtn.querySelector('span').textContent=tt(['แชร์ผลลัพธ์','Share result']);
+ $('shareTitle').textContent=tt(['การ์ดผลลัพธ์','Result card']);
+ dlg.querySelector('[data-fmt="45"]').textContent=tt(['โพสต์ 4:5','Post 4:5']);dlg.querySelector('[data-fmt="916"]').textContent=tt(['สตอรี่ 9:16','Story 9:16']);
+ dlg.querySelector('.fmts').setAttribute('aria-label',tt(['ขนาดรูป','Image size']));
+ $('shareGo').textContent=tt(['แชร์…','Share…']);$('shareSave').textContent=tt(['บันทึกรูป','Save image']);$('shareClose').textContent=tt(['ปิด','Close']);
+ dlg.querySelector('img').alt=tt(['ตัวอย่างการ์ดผลลัพธ์','Preview of the result card']);
+ const f=files[fmt];const nat=f&&canShareFiles(f);$('shareGo').hidden=!nat;$('shareSave').classList.toggle('p',!nat);}
+async function loadFonts(){try{await Promise.all([document.fonts.load('400 200px "Instrument Serif"'),document.fonts.load('400 60px "Noto Serif Thai"','ก'),document.fonts.load('500 40px "Noto Sans Thai"','ก'),document.fonts.load('600 30px "Inter Tight"'),document.fonts.load('400 30px "Noto Sans Thai"','ก')]);await document.fonts.ready}catch{}}
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function fit(g,text,max,weight,size,fam){let s=size;do{g.font=`${weight} ${s}px ${fam}`;if(g.measureText(text).width<=max)break;s-=2}while(s>14);return s}
+async function drawCard(kind){await loadFonts();
+ const story=kind==='916',W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const sans='"Inter Tight", "Noto Sans Thai", sans-serif',serif='"Instrument Serif", "Noto Serif Thai", serif';
+ /* background follows the race-day sky */
+ const SK={hot:['#3a170d','#1c0d0c','rgba(255,150,60,.45)','rgba(204,0,0,.34)'],sun:['#0d2a52','#0a1426','rgba(255,214,130,.42)','rgba(42,123,212,.40)'],wind:['#2b333d','#141920','rgba(135,150,168,.36)','rgba(135,150,168,.12)'],cool:['#0c1530','#0a0e1c','rgba(90,120,190,.36)','rgba(85,51,204,.18)'],mild:['#1b2230','#0e1118','rgba(120,140,170,.30)','rgba(85,51,204,.22)']};
+ const sk=SK[skyKind()]||SK.mild;const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,sk[0]);lg.addColorStop(.5,sk[1]);lg.addColorStop(1,'#08070a');g.fillStyle=lg;g.fillRect(0,0,W,H);
+ let rg=g.createRadialGradient(W*.8,-60,0,W*.8,-60,W*1.0);rg.addColorStop(0,sk[2]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ rg=g.createRadialGradient(0,H*.05,0,0,H*.05,W*.9);rg.addColorStop(0,sk[3]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ g.textAlign='center';g.textBaseline='alphabetic';
+ const top=story?250:96;
+ /* wordmark, drawn once: TRI in cream, NIRVANA in coral, tracked like the header pill */
+ g.font='600 34px '+sans;try{g.letterSpacing='6px'}catch{}
+ const A='TRI',B='NIRVANA',gap=22,wa=g.measureText(A).width,wb=g.measureText(B).width,tw=wa+gap+wb,px=34,pw=tw+px*2,ph=76;
+ g.fillStyle='rgba(8,7,12,.42)';g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;rr(g,W/2-pw/2,top-52,pw,ph,ph/2);g.fill();g.stroke();
+ g.textAlign='left';g.fillStyle='rgba(255,255,255,.86)';g.fillText(A,W/2-tw/2,top);g.fillStyle='#ff6a5e';g.fillText(B,W/2-tw/2+wa+gap,top);
+ try{g.letterSpacing='0px'}catch{} g.textAlign='center';
+ g.font='500 32px '+sans;g.fillStyle='#c9b8f2';g.fillText('Mastery Matrix',W/2,top+76);
+ /* who and race */
+ const dd=weeksTo(S.date),d=DIST[S.dist];
+ const days=dd==null?'':dd<0?tt(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?tt(['แข่งวันนี้','race day']):tt([`อีก ${dd} วัน`,`${dd} days to go`]);
+ const nm=(S.name||'').trim();
+ let y=story?600:330;
+ if(nm){fit(g,nm,W-200,500,46,sans);g.fillStyle='#fff';g.fillText(nm,W/2,y);y+=story?70:58;}
+ const race=[S.rname||tt(d.n),days].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?36:42,sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,y);
+ /* predicted time: always the final values, never a mid-animation frame */
+ const fin=anim?anim.fin:null;const T=fin?fin.T:$('T').textContent,RN=fin?fin.rng:$('rng').textContent;
+ y+=story?330:262;g.font=`400 ${story?280:250}px ${serif}`;g.fillStyle='#fff';g.fillText(T,W/2,y);
+ y+=story?96:80;g.font='400 40px '+sans;g.fillStyle='rgba(255,255,255,.84)';g.fillText(RN,W/2,y);
+ /* splits */
+ const cells=[...document.querySelectorAll('#sp div')];const cols=['#5cc8ff','#c9b8f2','#ff6a5e','#3ccf7e'];
+ const cw=222,gp=20,tot=cells.length*cw+(cells.length-1)*gp,sx=W/2-tot/2,sy=y+(story?110:76),ch=200;
+ cells.forEach((dv,i)=>{const x=sx+i*(cw+gp);g.fillStyle='rgba(255,255,255,.06)';g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;rr(g,x,sy,cw,ch,32);g.fill();g.stroke();
+  g.fillStyle=cols[i];rr(g,x+cw/2-24,sy+32,48,7,4);g.fill();
+  g.fillStyle='rgba(255,255,255,.76)';g.font='400 31px '+sans;g.fillText(dv.querySelector('span').textContent,x+cw/2,sy+92);
+  g.fillStyle='#fff';g.font='400 60px '+serif;g.fillText(fin&&fin.sp[i]!=null?fin.sp[i]:dv.querySelector('b').textContent,x+cw/2,sy+166);});
+ /* conditions label */
+ let cy=sy+ch+(story?110:70);g.font='400 30px '+sans;const chip=skyChip.textContent,chw=g.measureText(chip).width+56;
+ g.fillStyle='rgba(8,7,12,.45)';g.strokeStyle='rgba(255,255,255,.16)';rr(g,W/2-chw/2,cy-40,chw,60,30);g.fill();g.stroke();
+ g.fillStyle='#f4efe8';g.fillText(chip,W/2,cy);
+ /* example label only while the example athlete is showing */
+ if(!touched){cy+=story?100:72;const ex=tt(['นักกีฬาตัวอย่าง','Example athlete']);g.font='400 30px '+sans;const ew=g.measureText(ex).width+52;
+  g.fillStyle='rgba(201,184,242,.12)';g.strokeStyle='rgba(201,184,242,.36)';rr(g,W/2-ew/2,cy-40,ew,58,29);g.fill();g.stroke();g.fillStyle='#f4efe8';g.fillText(ex,W/2,cy);}
+ /* footer */
+ const fy=story?H-300:H-150;g.strokeStyle='rgba(244,239,232,.14)';g.lineWidth=2;g.beginPath();g.moveTo(140,fy-64);g.lineTo(W-140,fy-64);g.stroke();
+ g.font='400 34px '+sans;g.fillStyle='#cfc9d4';g.fillText(tt(['ทำนายเวลาเข้าเส้นชัยของคุณที่ ','Predict your finish time at '])+TN_SHARE_SITE,W/2,fy);
+ return new Promise(res=>c.toBlob(res,'image/png'));}
+async function makeAll(){for(const k of ['45','916']){if(urls[k])URL.revokeObjectURL(urls[k]);const b=await drawCard(k);files[k]=new File([b],`tri-nirvana-mastery-matrix-${k==='45'?'post':'story'}.png`,{type:'image/png'});urls[k]=URL.createObjectURL(b);}}
+function showFmt(){dlg.querySelector('img').src=urls[fmt];dlg.querySelectorAll('[data-fmt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fmt===fmt));shareLabels();}
+shareBtn.onclick=async()=>{finish();$('shareNote').textContent='';if(!dlg.open)dlg.showModal();shareLabels();await makeAll();showFmt();};
+dlg.querySelector('.fmts').onclick=e=>{const b=e.target.closest('[data-fmt]');if(b){fmt=b.dataset.fmt;showFmt();}};
+$('shareGo').onclick=async()=>{const f=files[fmt];try{await navigator.share({files:[f],title:'Mastery Matrix · Tri Nirvana'})}catch(e){if(e&&e.name!=='AbortError')$('shareNote').textContent=tt(['แชร์ไม่ได้ ใช้ปุ่มบันทึกรูปแทน','Sharing did not work. Use Save image instead.']);}};
+$('shareSave').onclick=()=>{const a=document.createElement('a');a.href=urls[fmt];a.download=files[fmt].name;document.body.appendChild(a);a.click();a.remove();
+ $('shareNote').textContent=tt(['ถ้าไม่เริ่มดาวน์โหลด ให้กดค้างที่รูปแล้วบันทึก','If the download does not start, press and hold the image to save it.']);};
+$('shareClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- hooks ---------- */
+const r0=render;render=function(){r0();sky();countUp();};
+const s0=statics;statics=function(){s0();sky();shareLabels();};
+sky();shareLabels();prevV=readVals();live.textContent=tt(['เวลาที่คาดการณ์ ','Predicted finish '])+$('T').textContent+', '+$('rng').textContent;
+})();
+}
+</script>
+<!-- Visitor count (Cloudflare Web Analytics). OFF. To switch on: paste the site token from
+     Cloudflare dashboard > Analytics & Logs > Web Analytics > matrix.trinirvana.com between the quotes,
+     and change enabled to true. Leave both as they are and nothing is loaded or sent. -->
+<script>
+window.TN_VISITOR_COUNT = { enabled: false, cloudflareToken: "" };
+(function (c) {
+  if (!c || !c.enabled || !c.cloudflareToken || /^(localhost|127\.0\.0\.1|)$/.test(location.hostname)) return;
+  var s = document.createElement('script');
+  s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({ token: c.cloudflareToken }));
+  document.head.appendChild(s);
+})(window.TN_VISITOR_COUNT);
+</script>
+<style id="tn-premium">
+/* ===== Tri Nirvana premium skin, matched to the Zones app (dark glass, serif display numbers, pill controls) ===== */
+:root{
+ color-scheme:dark;
+ /* Zones tokens */
+ --z-bg:#08070a;--z-card:#121014;--z-ink:#f4efe8;--z-mut:#a39da8;--z-line:rgba(244,239,232,.09);
+ --z-glass:rgba(18,16,22,.72);--z-glass-line:rgba(255,255,255,.10);--z-lav:#c9b8f2;--z-red:#e8352a;--z-coral:#ff6a5e;
+ --z-serif:"Instrument Serif","Noto Serif Thai",Georgia,serif;--z-sans:"Inter Tight","Noto Sans Thai",system-ui,sans-serif;
+ --z-r-card:24px;--z-r-inner:16px;--z-pill:999px;
+ /* Tri Nirvana brand */
+ --brand-red:#CC0000;--brand-purple:#5533CC;--purple-soft:#8b74ee;
+ /* Matrix mapping (overrides the original light/dark tokens) */
+ --bg:var(--z-bg);--ink:var(--z-ink);--mut:var(--z-mut);--line:var(--z-line);--soft:rgba(255,255,255,.045);--red:var(--brand-red);
+ --redt:#ff7a6e;--pur:var(--brand-purple);--purt:var(--z-lav);--field:rgba(255,255,255,.05);
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+html{background:var(--z-bg);scroll-padding-top:20px}
+body{background:var(--z-bg);color:var(--z-ink);font:16px/1.55 var(--z-sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(204,0,0,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(204,0,0,.10),transparent 70%)}
+h1,h2,h3,.num{font-family:var(--z-serif);font-weight:400;letter-spacing:0}
+h2{font-size:clamp(30px,4vw,40px);line-height:1.15;margin-bottom:8px}
+h3{font-size:22px;line-height:1.25}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
+:focus-visible{outline:2px solid var(--z-lav);outline-offset:3px}
+
+/* layout: cards on the dark ground */
+.band{padding:0 max(16px,4vw)}
+.in{max-width:1080px}
+main{display:block;padding-top:6px}
+main>section{margin:14px auto 0;max-width:1112px}
+main>section>.in{background:var(--z-glass);border:1px solid var(--z-glass-line);border-radius:var(--z-r-card);padding:clamp(20px,3.2vw,34px);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+main>section>.in.two{gap:28px clamp(24px,4vw,56px)}
+.soft{background:none}
+.mut{color:var(--z-mut)}
+
+/* hero */
+#hero{background:transparent;color:var(--z-ink);padding:18px max(16px,4vw) 10px}
+#hero .in{max-width:720px}
+#hero :focus-visible{outline-color:var(--z-lav)}
+.top{margin-bottom:0;padding:6px 0 4px}
+.mark{font:600 13px/1 var(--z-sans)!important;letter-spacing:.18em;color:rgba(255,255,255,.82);padding:9px 13px;border-radius:var(--z-pill);background:rgba(8,7,12,.42);border:1px solid rgba(255,255,255,.08)}
+.mark i{font-style:normal;color:var(--z-coral);font-weight:600}
+.topr{display:flex;align-items:center;gap:10px}
+.appn{font-size:13px;color:rgba(255,255,255,.72);letter-spacing:.02em}
+.lang{border:1px solid rgba(255,255,255,.2);border-radius:var(--z-pill);background:rgba(0,0,0,.18);padding:2px;gap:2px;overflow:visible;flex:none}
+.lang button{min-height:36px;min-width:46px;padding:0 12px;border-radius:var(--z-pill);color:#fff;font-weight:500;font-size:14px;white-space:nowrap;overflow:visible}
+.lang button[aria-pressed=true]{background:var(--z-ink);color:#0b0a0c}
+.glance{text-align:center;padding:clamp(18px,4vh,40px) 0 8px}
+#race{font-size:17px;font-weight:500;margin:0;color:#fff;letter-spacing:.01em}
+#T{font-family:var(--z-serif);font-weight:400;font-size:clamp(92px,27vw,140px);line-height:1;margin:8px 0 2px;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+#rng{font-size:16px;color:rgba(255,255,255,.82)}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px auto 0;max-width:560px}
+.sp div,.sp .tr{flex-basis:auto;min-width:0;border-top:0;padding:10px 6px 11px;border-radius:var(--z-r-inner);background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);position:relative}
+.sp div::before{content:"";display:block;width:22px;height:3px;border-radius:2px;margin:0 auto 7px;background:var(--c,#fff)}
+.sp div:nth-child(1){--c:#5cc8ff}.sp div:nth-child(2){--c:#c9b8f2}.sp div:nth-child(3){--c:#ff6a5e}.sp div:nth-child(4){--c:#3ccf7e}
+.sp span{font-size:13px;color:rgba(255,255,255,.74)}
+.sp b{font:400 clamp(19px,5vw,24px)/1.2 var(--z-serif);color:#fff}
+#eg{display:table;margin:16px auto 0;padding:5px 13px;border-radius:var(--z-pill);font-size:13.5px;color:var(--z-ink);background:rgba(201,184,242,.12);border:1px solid rgba(201,184,242,.32);border-radius:18px}
+#eg:empty{display:none}
+.go{display:flex;width:max-content;max-width:100%;margin:18px auto 0;justify-content:center;min-height:52px;padding:12px 28px;border-radius:var(--z-pill);background:var(--z-ink);color:#0b0a0c;font:600 17px var(--z-sans);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.go:hover{background:#fff}
+.lead{font-size:14px;font-weight:400;color:rgba(255,255,255,.62);margin:16px auto 0;max-width:40ch;text-wrap:balance}
+
+/* intro steps */
+.steps li::before{background:var(--brand-red);font:400 19px var(--z-serif)}
+.steps b{font-family:var(--z-sans);font-weight:600}
+#intro a{color:var(--z-lav)}
+
+/* inputs */
+fieldset{background:rgba(255,255,255,.025);border:1px solid var(--z-line);border-radius:20px;padding:18px 16px 20px}
+legend{font:400 25px/1.2 var(--z-serif);padding:0 6px;margin-left:-6px}
+.tile{border-radius:var(--z-r-inner);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);min-height:74px}
+.tile span{color:var(--z-mut);font-size:13.5px}
+.tile b{font:400 27px var(--z-serif)}
+.tile:hover{border-color:var(--z-lav)}
+.ff input,.ff select,textarea{border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--z-ink)}
+.chips button,.rate button{border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);min-height:46px}
+.chips button[aria-pressed=true]{background:var(--z-ink);border-color:var(--z-ink);color:#0b0a0c}
+.rate{gap:5px}
+.rate button{padding:0;border-radius:12px;font:500 16px var(--z-sans)}
+.rate button[aria-pressed=true]{background:var(--brand-purple);border-color:var(--purple-soft);color:#fff;box-shadow:0 0 0 3px rgba(139,116,238,.25)}
+.seg{border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.14);padding:3px;gap:3px;background:rgba(0,0,0,.2)}
+.seg button{border-radius:var(--z-pill);background:transparent;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--z-ink);color:#0b0a0c}
+.b{border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);min-height:46px;padding:8px 18px}
+.b:hover{border-color:var(--z-lav)}
+.b.p{background:var(--brand-red);border-color:var(--brand-red);color:#fff}
+.rd{color:var(--z-mut)}
+
+/* radar card */
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(20px,4vw,48px);align-items:center}
+.radarwrap{position:relative}
+#radar{max-width:500px}
+#radar text{font-family:var(--z-sans)}
+.hint{color:var(--z-mut)}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.rtext{text-align:center}.rtext p{margin:auto}}
+
+/* bars and tables */
+.bar{border-bottom:1px solid var(--z-line);padding:11px 0}
+.bar b{font:400 20px var(--z-serif)}
+.bar i{height:6px;border-radius:3px;background:linear-gradient(90deg,#ff6a5e,var(--brand-red))}
+.bar i.g{background:linear-gradient(90deg,var(--z-lav),var(--purple-soft))}
+.bar.tot b{font-size:26px}
+.bar.tot{border-top:1px solid rgba(255,255,255,.18);margin-top:4px}
+th,td{border-bottom:1px solid var(--z-line)}
+th{color:var(--z-mut)}
+#sc tr:last-child td{font:400 21px var(--z-serif)}
+#sc .m{background:rgba(204,0,0,.18)}
+table td{font-variant-numeric:tabular-nums}
+
+/* belt */
+#belt{background:none;color:var(--z-ink)}#belt .mut{color:var(--z-mut)}
+.lad div{color:var(--z-mut)}.lad .on{color:#fff}
+
+/* week */
+.day{border-top:1px solid rgba(255,255,255,.18)}
+.mix{border-radius:var(--z-pill)}.mix div{background:var(--brand-purple)}.mix div+div{background:var(--brand-red)}
+
+/* coaching */
+#coach{border:1px solid rgba(255,255,255,.10);border-left:1px solid rgba(255,255,255,.10);border-radius:20px;background:rgba(8,7,12,.45);padding:18px}
+#coach h3{font-size:24px}
+#cline{background:#047a35;border-color:#047a35;color:#fff;gap:8px}
+#cline:hover{border-color:#fff}
+
+/* guide */
+.gd article{border-top:1px solid rgba(255,255,255,.18)}
+.gd h3::before{color:var(--z-coral)}
+
+/* footer + dock */
+footer.band{background:transparent!important;color:var(--z-mut);padding-block:30px 96px!important;font-size:14px}
+footer .in{border-top:1px solid var(--z-line);padding-top:22px}
+footer b{letter-spacing:.18em;font-size:12px;color:rgba(255,255,255,.8)}
+footer a{color:var(--z-lav)!important}
+#dock{background:rgba(12,10,15,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.1)}
+#dock b{font:400 28px var(--z-serif)}
+
+/* picker sheet */
+.pan{background:#141217;border:1px solid rgba(255,255,255,.1)}
+#drums::before{background:rgba(255,255,255,.06);border-color:var(--z-lav)}
+.drum li{font-family:var(--z-sans)}
+
+/* zones table on phones: keep each range on one line */
+@media(max-width:480px){#zt td{white-space:nowrap;padding-right:6px;font-size:13.5px}#zt th{padding-right:6px}}
+/* narrow phones: 1-10 rating buttons in two rows of five, so each is wide enough for a thumb */
+@media(max-width:400px){.rate{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rate button{min-height:48px;font-size:17px}}
+@media(max-width:380px){.sp{gap:6px}.sp b{font-size:18px}.sp span{font-size:12px}#T{font-size:88px}.appn{display:none}}
+@media print{
+ :root{--bg:#fff;--ink:#151316;--mut:#444;--line:#ccc;--z-ink:#151316;--z-mut:#444;--soft:#fff}
+ body,html{background:#fff!important;color:#151316!important}body::before{display:none}
+ main>section>.in{background:none;border:0;padding:8px 0;backdrop-filter:none}
+ #hero{color:#151316}#T,#race,.sp b,.sp span,#rng{color:#151316!important;text-shadow:none}
+ .sp div{background:none;border:1px solid #ccc}#eg{color:#151316}
+ .lead,.appn,.mark,.topr{color:#333!important}
+}
+
+/* plan table: keep short labels on one line, let long values wrap */
+#plan th{white-space:nowrap;padding-right:14px;width:1%}
+@media(max-width:380px){#plan th{white-space:normal}}
+
+.introLinks{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.introLinks a.go2{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--z-ink)!important;font-weight:500;text-decoration:none}
+/* ===== Extras chosen by Sam: race-day background, count-up, share card ===== */
+/* 1. Race-day background, driven by the entered weather (data-sky on <html>) */
+:root{--sky:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(204,0,0,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(204,0,0,.10),transparent 70%)}
+:root[data-sky=hot]{--sky:radial-gradient(120% 70% at 80% -10%,rgba(255,150,60,0.39),transparent 60%),radial-gradient(90% 60% at 10% 0%,rgba(204,0,0,0.27),transparent 65%),linear-gradient(#230e08,#110807 50%,#040406)}
+:root[data-sky=sun]{--sky:radial-gradient(90% 55% at 82% -8%,rgba(255,214,130,0.39),transparent 60%),radial-gradient(120% 70% at 20% 0%,rgba(42,123,212,0.32),transparent 65%),linear-gradient(#081a32,#060c17 55%,#040406)}
+:root[data-sky=wind]{--sky:radial-gradient(120% 60% at 50% -10%,rgba(135,150,168,0.29),transparent 65%),linear-gradient(#1a1f25,#0c0f13 55%,#040406)}
+:root[data-sky=cool]{--sky:radial-gradient(110% 60% at 50% -10%,rgba(90,120,190,0.28),transparent 65%),linear-gradient(#070d1d,#060811 55%,#040406)}
+:root[data-sky=mild]{--sky:radial-gradient(110% 60% at 60% -10%,rgba(120,140,170,0.24),transparent 65%),radial-gradient(70% 40% at 0% 10%,rgba(85,51,204,0.15),transparent 70%),linear-gradient(#10151d,#080a0e 55%,#040406)}
+body::before{background:var(--sky);transition:background 1.2s ease;z-index:0} /* above the body background, below the content */
+#skyBits{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+body>*:not(#skyBits,#dock,#sheet){position:relative;z-index:1} /* picker sheet and dock keep position:fixed */
+.skyChip{display:table;margin:12px auto 0;padding:4px 12px;border-radius:var(--z-pill);font-size:13px;line-height:1.5;color:var(--z-ink);background:rgba(8,7,12,.55);border:1px solid rgba(255,255,255,.16);max-width:100%}
+/* 3. Share card */
+.heroActs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:18px}
+.heroActs .go{margin:0}
+#shareBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.24);background:rgba(8,7,12,.42);color:var(--z-ink);font:500 16px var(--z-sans);text-decoration:none;cursor:pointer}
+#shareBtn:hover{background:rgba(255,255,255,.10)}
+#shareBtn svg{width:18px;height:18px;flex:none}
+#shareDlg{border:0;padding:0;background:transparent;max-width:min(94vw,400px);width:100%;max-height:94vh;color:var(--z-ink)}
+#shareDlg::backdrop{background:rgba(4,3,6,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#shareDlg .box{background:#141217;border:1px solid var(--z-glass-line);border-radius:var(--z-r-card);padding:14px;color:var(--z-ink)}
+#shareDlg .fmts{display:flex;gap:4px;padding:3px;border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.16);width:max-content;margin:0 auto 12px}
+#shareDlg .fmts button{min-height:38px;padding:0 16px;border:0;border-radius:var(--z-pill);background:none;color:var(--z-ink);font:500 14px var(--z-sans);cursor:pointer}
+#shareDlg .fmts button[aria-pressed=true]{background:var(--z-ink);color:#0b0a0c}
+#shareDlg img{display:block;margin:auto;max-width:100%;max-height:62vh;width:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+#shareDlg .row{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+#shareDlg .b{min-height:46px;padding:8px 22px;border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--z-ink);font:500 16px var(--z-sans);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+#shareDlg .b.p{background:var(--z-ink);border-color:var(--z-ink);color:#0b0a0c;font-weight:600}
+#shareDlg .note{margin:10px auto 0;text-align:center;font-size:13px;color:var(--z-mut)}
+#shareDlg .note:empty{display:none}
+/* keep hero text at WCAG AA on every race-day background, including under particles */
+.lead{color:rgba(255,255,255,.96)}
+.sp span{color:rgba(255,255,255,.88)}
+.appn{color:rgba(255,255,255,.86)}
+#rng{color:rgba(255,255,255,.9)}
+.mark{background:rgba(8,7,12,.66)}
+.lang{background:rgba(0,0,0,.42)}
+@media print{
+.lead,.sp span,.appn,#rng{color:#333!important}
+
+ :root{--sky:none}body::before,#skyBits,.skyChip,#shareBtn,#shareDlg{display:none!important}
+}
+</style>
+</body>
+</html>
