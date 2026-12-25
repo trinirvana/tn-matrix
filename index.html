@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121113);--ink:light-dark(#151316,#f3f1f4);--mut:light-dark(#5c5761,#b3adb9);--line:light-dark(#d9d5dd,#39353d);--soft:light-dark(#f3f1f5,#1d1b20);--red:#c00;--redt:light-dark(#c00,#ff6b6b);--pur:#53c;--purt:light-dark(#53c,#ab9bff);--field:light-dark(#fff,#1d1b20)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121113);--ink:light-dark(#151316,#f3f1f4);--mut:light-dark(#5c5761,#b3adb9);--line:light-dark(#d9d5dd,#39353d);--soft:light-dark(#f3f1f5,#1d1b20);--red:#E8352A;--redt:light-dark(#E8352A,#ff6b6b);--pur:#53c;--purt:light-dark(#53c,#ab9bff);--field:light-dark(#fff,#1d1b20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -394,7 +394,7 @@ function typed(){const f=PK.f,raw=$('ty').value,v=f[2]==='t'?ptime(raw):Number(r
 /* radar */
 const AN=MX.map((_,i)=>-Math.PI/2+i*2*Math.PI/7),RR=152,pt=(i,r)=>[Math.cos(AN[i])*r,Math.sin(AN[i])*r].map(x=>x.toFixed(1));
 function radar(){const ring=q=>AN.map((_,i)=>pt(i,RR*q)).join(' ');
- $('radar').innerHTML=`<defs><radialGradient id="rg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#221a33"/><stop offset=".7" stop-color="#120f18"/><stop offset="1" stop-color="#0b0a0e"/></radialGradient><radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b74ee" stop-opacity=".75"/><stop offset="1" stop-color="#5533CC" stop-opacity=".55"/></radialGradient></defs><circle r="246" fill="url(#rg)" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/><circle r="236" fill="none" stroke="rgba(201,184,242,.10)"/><g id="web"><g fill="none" stroke="rgba(244,239,232,.16)">${[.2,.4,.6,.8,1].map(q=>`<polygon points="${ring(q)}"/>`).join('')}${AN.map((_,i)=>`<line x2="${pt(i,RR)[0]}" y2="${pt(i,RR)[1]}"/>`).join('')}</g><polygon id="poly" fill="url(#pg)" stroke="#c9b8f2" stroke-width="2.5" stroke-linejoin="round"/></g>${MX.map((k,i)=>{const[x,y]=pt(i,[0,3,4].includes(i)?196:203);return`<text x="${x}" y="${+y+5}" text-anchor="middle" fill="#fff" font-size="16" font-weight="500">${F.find(f=>f[0]===k)[3][1]}</text>`}).join('')}${MX.map((k,i)=>`<g class="k" data-i="${i}" tabindex="0" role="slider" aria-label="${F.find(f=>f[0]===k)[3][1]}" aria-valuemin="1" aria-valuemax="10"><circle r="26" fill="transparent"/><circle r="22" fill="#CC0000" fill-opacity=".22"/><circle class="kn" r="16" fill="#CC0000" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" fill="#fff" font-size="16" font-weight="600"></text></g>`).join('')}`}
+ $('radar').innerHTML=`<defs><radialGradient id="rg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#221a33"/><stop offset=".7" stop-color="#120f18"/><stop offset="1" stop-color="#0b0a0e"/></radialGradient><radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8b74ee" stop-opacity=".75"/><stop offset="1" stop-color="#5533CC" stop-opacity=".55"/></radialGradient></defs><circle r="246" fill="url(#rg)" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/><circle r="236" fill="none" stroke="rgba(201,184,242,.10)"/><g id="web"><g fill="none" stroke="rgba(244,239,232,.16)">${[.2,.4,.6,.8,1].map(q=>`<polygon points="${ring(q)}"/>`).join('')}${AN.map((_,i)=>`<line x2="${pt(i,RR)[0]}" y2="${pt(i,RR)[1]}"/>`).join('')}</g><polygon id="poly" fill="url(#pg)" stroke="#c9b8f2" stroke-width="2.5" stroke-linejoin="round"/></g>${MX.map((k,i)=>{const[x,y]=pt(i,[0,3,4].includes(i)?196:203);return`<text x="${x}" y="${+y+5}" text-anchor="middle" fill="#fff" font-size="16" font-weight="500">${F.find(f=>f[0]===k)[3][1]}</text>`}).join('')}${MX.map((k,i)=>`<g class="k" data-i="${i}" tabindex="0" role="slider" aria-label="${F.find(f=>f[0]===k)[3][1]}" aria-valuemin="1" aria-valuemax="10"><circle r="26" fill="transparent"/><circle r="22" fill="#E8352A" fill-opacity=".22"/><circle class="kn" r="16" fill="#E8352A" stroke="#fff" stroke-width="2.5"/><text y="6" text-anchor="middle" fill="#fff" font-size="16" font-weight="600"></text></g>`).join('')}`}
 function place(){$('poly').setAttribute('points',MX.map((k,i)=>pt(i,RR*S[k]/10)).join(' '));document.querySelectorAll('#radar .k').forEach((g,i)=>{const v=S[MX[i]];g.setAttribute('transform',`translate(${pt(i,RR*v/10)})`);g.setAttribute('aria-valuenow',v);g.lastChild.textContent=v})}
 function rate(i,v){v=clamp(Math.round(v),1,10);const k=MX[i];if(v===S[k])return;S[k]=v;press(k);touched=true;render()}
 
@@ -573,8 +573,8 @@ async function drawCard(kind,style='classic'){await loadFonts();const mtx=style=
  const story=kind==='916',W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const sans='"Inter Tight", "Noto Sans Thai", sans-serif',serif='"Instrument Serif", "Noto Serif Thai", serif';
  /* background follows the race-day sky */
- const SK={hot:['#3a170d','#1c0d0c','rgba(255,150,60,.45)','rgba(204,0,0,.34)'],sun:['#0d2a52','#0a1426','rgba(255,214,130,.42)','rgba(42,123,212,.40)'],wind:['#2b333d','#141920','rgba(135,150,168,.36)','rgba(135,150,168,.12)'],cool:['#0c1530','#0a0e1c','rgba(90,120,190,.36)','rgba(85,51,204,.18)'],mild:['#1b2230','#0e1118','rgba(120,140,170,.30)','rgba(85,51,204,.22)']};
- const sk=mtx?['#1a0b10','#0d090d','rgba(204,0,0,.30)','rgba(85,51,204,.26)']:SK[skyKind()]||SK.mild;const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,sk[0]);lg.addColorStop(.5,sk[1]);lg.addColorStop(1,'#08070a');g.fillStyle=lg;g.fillRect(0,0,W,H);
+ const SK={hot:['#3a170d','#1c0d0c','rgba(255,150,60,.45)','rgba(232,53,42,.34)'],sun:['#0d2a52','#0a1426','rgba(255,214,130,.42)','rgba(42,123,212,.40)'],wind:['#2b333d','#141920','rgba(135,150,168,.36)','rgba(135,150,168,.12)'],cool:['#0c1530','#0a0e1c','rgba(90,120,190,.36)','rgba(85,51,204,.18)'],mild:['#1b2230','#0e1118','rgba(120,140,170,.30)','rgba(85,51,204,.22)']};
+ const sk=mtx?['#1a0b10','#0d090d','rgba(232,53,42,.30)','rgba(85,51,204,.26)']:SK[skyKind()]||SK.mild;const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,sk[0]);lg.addColorStop(.5,sk[1]);lg.addColorStop(1,'#08070a');g.fillStyle=lg;g.fillRect(0,0,W,H);
  let rg=g.createRadialGradient(W*.8,-60,0,W*.8,-60,W*1.0);rg.addColorStop(0,sk[2]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
  rg=g.createRadialGradient(0,H*.05,0,0,H*.05,W*.9);rg.addColorStop(0,sk[3]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
  g.textAlign='center';g.textBaseline='alphabetic';
@@ -620,7 +620,7 @@ async function drawCard(kind,style='classic'){await loadFonts();const mtx=style=
   an.forEach((_,i)=>{const [x,y]=pp(i,R0);g.beginPath();g.moveTo(0,0);g.lineTo(x,y);g.stroke();});
   g.beginPath();MX.forEach((k,i)=>{const [x,y]=pp(i,R0*S[k]/10);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
   g.fillStyle='rgba(85,51,204,.55)';g.fill();g.strokeStyle='#c9b8f2';g.lineWidth=4;g.stroke();
-  MX.forEach((k,i)=>{const [x,y]=pp(i,R0*S[k]/10);g.beginPath();g.arc(x,y,11,0,6.2832);g.fillStyle='#CC0000';g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();});
+  MX.forEach((k,i)=>{const [x,y]=pp(i,R0*S[k]/10);g.beginPath();g.arc(x,y,11,0,6.2832);g.fillStyle='#E8352A';g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();});
   g.restore();
   const b1=belt(S),B=BT[BELT[b1.i]];
   cy=my+R0+(story?58:44);g.font='500 32px '+sans;const bl=$('bH').textContent+' · '+b1.score.toFixed(1)+'/10',bw=g.measureText(bl).width+70;
@@ -1007,7 +1007,7 @@ async function drawMatrixCard(g,{story,W,H,top,sans,serif}){
  /* fixed rows so nothing overlaps; story keeps 250 px clear at top and bottom */
  const P=story
   ? {name:nm?470:0, race:nm?530:500, time:790, timePx:240, range:852, my:1152, R:186, fs:33, sy:1404, ch:146, belt:1590, cond:1590, url:1662}
-  : {name:nm?236:0, race:nm?284:266, time:452, timePx:176, range:498, my:792, R:176, fs:28, sy:1038, ch:148, belt:1230, cond:1294, url:1332};
+  : {name:nm?236:0, race:nm?284:266, time:452, timePx:176, range:498, my:792, R:176, fs:28, sy:1038, ch:148, belt:1230, cond:1290, url:1336};
  if(nm){fit(g,nm,W-200,500,story?52:46,sans);g.fillStyle='#fff';g.fillText(nm,W/2,P.name);}
  const race=[S.rname||tt(d.n),...rs].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?(story?40:36):(story?46:42),sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,P.race);
  g.font='400 '+P.timePx+'px '+serif;g.fillStyle='#fff';g.fillText(T,W/2,P.time);
@@ -1052,7 +1052,7 @@ function drawCardMatrix(g,cx,cy,R,fs,sans){
  an.forEach((_,i)=>{const [x,y]=pp(i,R);g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();});
  g.beginPath();MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
  g.fillStyle='rgba(85,51,204,.55)';g.fill();g.strokeStyle='#c9b8f2';g.lineWidth=6;g.lineJoin='round';g.stroke();
- MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);g.beginPath();g.arc(x,y,15,0,6.2832);g.fillStyle='#CC0000';g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();});
+ MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);g.beginPath();g.arc(x,y,15,0,6.2832);g.fillStyle='#E8352A';g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();});
  /* labels: name and score. Top label sits above the ring; bottom labels sit on one line each so they stay close to the ring */
  const TH={heart:'ใจ',time:'เวลา',reality:'ความเป็นจริง',elements:'ธาตุ',nutrition:'โภชนาการ',knowledge:'ความรู้',motivation:'แรงจูงใจ'};
  MX.forEach((k,i)=>{const a=an[i],c=Math.cos(a),s=Math.sin(a);
@@ -1105,7 +1105,7 @@ window.TN_VISITOR_COUNT = { enabled: false, cloudflareToken: "" };
  --z-serif:"Instrument Serif","Noto Serif Thai",Georgia,serif;--z-sans:"Inter Tight","Noto Sans Thai",system-ui,sans-serif;
  --z-r-card:24px;--z-r-inner:16px;--z-pill:999px;
  /* Tri Nirvana brand */
- --brand-red:#CC0000;--brand-purple:#5533CC;--purple-soft:#8b74ee;
+ --brand-red:#E8352A;--brand-purple:#5533CC;--purple-soft:#8b74ee;
  /* Matrix mapping (overrides the original light/dark tokens) */
  --bg:var(--z-bg);--ink:var(--z-ink);--mut:var(--z-mut);--line:var(--z-line);--soft:rgba(255,255,255,.045);--red:var(--brand-red);
  --redt:#ff7a6e;--pur:var(--brand-purple);--purt:var(--z-lav);--field:rgba(255,255,255,.05);
@@ -1113,7 +1113,7 @@ window.TN_VISITOR_COUNT = { enabled: false, cloudflareToken: "" };
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 html{background:var(--z-bg);scroll-padding-top:20px}
 body{background:var(--z-bg);color:var(--z-ink);font:16px/1.55 var(--z-sans);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(204,0,0,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(204,0,0,.10),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(232,53,42,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(232,53,42,.10),transparent 70%)}
 h1,h2,h3,.num{font-family:var(--z-serif);font-weight:400;letter-spacing:0}
 h2{font-size:clamp(30px,4vw,40px);line-height:1.15;margin-bottom:8px}
 h3{font-size:22px;line-height:1.25}
@@ -1202,7 +1202,7 @@ legend{font:400 25px/1.2 var(--z-serif);padding:0 6px;margin-left:-6px}
 th,td{border-bottom:1px solid var(--z-line)}
 th{color:var(--z-mut)}
 #sc tr:last-child td{font:400 21px var(--z-serif)}
-#sc .m{background:rgba(204,0,0,.18)}
+#sc .m{background:rgba(232,53,42,.18)}
 table td{font-variant-numeric:tabular-nums}
 
 /* belt */
@@ -1258,8 +1258,8 @@ footer a{color:var(--z-lav)!important}
 .introLinks a.go2{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:var(--z-pill);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--z-ink)!important;font-weight:500;text-decoration:none}
 /* ===== Extras chosen by Sam: race-day background, count-up, share card ===== */
 /* 1. Race-day background, driven by the entered weather (data-sky on <html>) */
-:root{--sky:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(204,0,0,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(204,0,0,.10),transparent 70%)}
-:root[data-sky=hot]{--sky:radial-gradient(120% 70% at 80% -10%,rgba(255,150,60,0.39),transparent 60%),radial-gradient(90% 60% at 10% 0%,rgba(204,0,0,0.27),transparent 65%),linear-gradient(#230e08,#110807 50%,#040406)}
+:root{--sky:radial-gradient(110% 55% at 50% -8%,rgba(85,51,204,.34),transparent 62%),radial-gradient(70% 38% at 92% -4%,rgba(232,53,42,.26),transparent 62%),radial-gradient(60% 30% at 0% 12%,rgba(232,53,42,.10),transparent 70%)}
+:root[data-sky=hot]{--sky:radial-gradient(120% 70% at 80% -10%,rgba(255,150,60,0.39),transparent 60%),radial-gradient(90% 60% at 10% 0%,rgba(232,53,42,0.27),transparent 65%),linear-gradient(#230e08,#110807 50%,#040406)}
 :root[data-sky=sun]{--sky:radial-gradient(90% 55% at 82% -8%,rgba(255,214,130,0.39),transparent 60%),radial-gradient(120% 70% at 20% 0%,rgba(42,123,212,0.32),transparent 65%),linear-gradient(#081a32,#060c17 55%,#040406)}
 :root[data-sky=wind]{--sky:radial-gradient(120% 60% at 50% -10%,rgba(135,150,168,0.29),transparent 65%),linear-gradient(#1a1f25,#0c0f13 55%,#040406)}
 :root[data-sky=cool]{--sky:radial-gradient(110% 60% at 50% -10%,rgba(90,120,190,0.28),transparent 65%),linear-gradient(#070d1d,#060811 55%,#040406)}
@@ -1306,7 +1306,7 @@ body>*:not(#skyBits,#dock,#sheet){position:relative;z-index:1} /* picker sheet a
  --c-swim:#5cc8ff;--c-tr:#c9b8f2;--c-bike:#ff6a5e;--c-run:#3ccf7e}
 html{scroll-padding-top:calc(var(--tb-h) + var(--safe-t) + 12px);scroll-padding-bottom:calc(var(--tab-h) + var(--safe-b) + 12px)}
 /* identity: near-black performance base, no weather sky */
-:root,:root[data-sky]{--sky:radial-gradient(90% 40% at 50% -10%,rgba(85,51,204,.20),transparent 65%),radial-gradient(60% 30% at 100% 0%,rgba(204,0,0,.10),transparent 70%)}
+:root,:root[data-sky]{--sky:radial-gradient(90% 40% at 50% -10%,rgba(85,51,204,.20),transparent 65%),radial-gradient(60% 30% at 100% 0%,rgba(232,53,42,.10),transparent 70%)}
 #skyBits,.skyChip{display:none!important}
 body{padding-top:calc(var(--tb-h) + var(--safe-t));padding-bottom:calc(var(--tab-h) + var(--safe-b))}
 #dock{display:none!important}
@@ -1433,8 +1433,9 @@ fieldset.s-swim{border-top:2px solid color-mix(in srgb,var(--c-swim) 55%,transpa
  #tabbar button[aria-selected=true]::before{top:auto;bottom:0;border-radius:3px 3px 0 0}
  body{padding-bottom:0}
  :root{--tb-h:60px}
- #topbar .tbIn{display:grid;grid-template-columns:1fr auto 1fr}
- #topbar .tbMid{justify-content:flex-end;padding-right:6px}
+ /* predicted time sits just left of the language switch, clear of the centred tabs */
+ #topbar .tbIn{display:grid;grid-template-columns:1fr auto auto;column-gap:18px}
+ #topbar .tbMid{justify-content:center;padding-right:0;min-width:64px}
  #topbar .lang{justify-self:end}
  .radarwrap.heroR{width:min(100%,470px)}
  #T{font-size:64px!important}
@@ -1503,6 +1504,9 @@ fieldset.s-swim{border-top:2px solid color-mix(in srgb,var(--c-swim) 55%,transpa
 .tp,#topbar{touch-action:pan-y}
 
 .axInfo:not(.on) *{display:inline-block;max-width:1px;overflow:hidden}
+
+/* between 900 and 1023 px the centred tabs leave no room beside the language switch */
+@media(min-width:900px) and (max-width:1023px){#topbar .tbMid{visibility:hidden}}
 </style>
 </body>
 </html>
