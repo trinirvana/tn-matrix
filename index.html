@@ -555,7 +555,7 @@ const acts=document.createElement('div');acts.className='heroActs np';const go=d
 const dlg=document.createElement('dialog');dlg.id='shareDlg';dlg.className='np';dlg.setAttribute('aria-labelledby','shareTitle');
 dlg.innerHTML='<div class="box"><h2 id="shareTitle" class="vh"></h2><div class="fmts" role="group"><button type="button" data-fmt="45" aria-pressed="true">4:5</button><button type="button" data-fmt="916" aria-pressed="false">9:16</button></div><img alt=""><div class="row"><button type="button" class="b p" id="shareGo"></button><button type="button" class="b" id="shareSave"></button><button type="button" class="b" id="shareClose"></button></div><p class="note" id="shareNote" role="status"></p></div>';
 document.body.appendChild(dlg);
-let fmt='45',files={},urls={},cardStyle='classic';
+let fmt='45',files={},urls={},cardStyle='matrix';
 const canShareFiles=f=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch{return false}};
 function shareLabels(){shareBtn.querySelector('span').textContent=tt(['แชร์ผลลัพธ์','Share result']);
  $('shareTitle').textContent=tt(['การ์ดผลลัพธ์','Result card']);
@@ -578,7 +578,7 @@ async function drawCard(kind,style='classic'){await loadFonts();const mtx=style=
  let rg=g.createRadialGradient(W*.8,-60,0,W*.8,-60,W*1.0);rg.addColorStop(0,sk[2]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
  rg=g.createRadialGradient(0,H*.05,0,0,H*.05,W*.9);rg.addColorStop(0,sk[3]);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
  g.textAlign='center';g.textBaseline='alphabetic';
- const top=story?250:96;
+ const top=story?(mtx?318:250):96;
  /* wordmark, drawn once: TRI in cream, NIRVANA in coral, tracked like the header pill */
  g.font='600 34px '+sans;try{g.letterSpacing='6px'}catch{}
  const A='TRI',B='NIRVANA',gap=22,wa=g.measureText(A).width,wb=g.measureText(B).width,tw=wa+gap+wb,px=34,pw=tw+px*2,ph=76;
@@ -590,6 +590,7 @@ async function drawCard(kind,style='classic'){await loadFonts();const mtx=style=
  g.textAlign='left';g.fillStyle='rgba(255,255,255,.86)';g.fillText(A,tx,top);g.fillStyle='#ff6a5e';g.fillText(B,tx+wa+gap,top);
  try{g.letterSpacing='0px'}catch{} g.textAlign='center';
  g.font='500 32px '+sans;g.fillStyle='#c9b8f2';g.fillText('Mastery Matrix',W/2,top+76);
+ if(mtx){await drawMatrixCard(g,{story,W,H,top,sans,serif});return new Promise(res=>c.toBlob(res,'image/png'));}
  /* who and race */
  const dd=weeksTo(S.date),d=DIST[S.dist];
  const days=dd==null?'':dd<0?tt(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?tt(['แข่งวันนี้','race day']):tt([`อีก ${dd} วัน`,`${dd} days to go`]);
@@ -597,7 +598,7 @@ async function drawCard(kind,style='classic'){await loadFonts();const mtx=style=
  let y=story?600:330;
  if(nm){fit(g,nm,W-200,500,46,sans);g.fillStyle='#fff';g.fillText(nm,W/2,y);y+=story?70:58;}
  const dateW=cardDate(S.date);
- const race=[S.rname||tt(d.n),days,dateW].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?36:42,sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,y);
+ const race=[S.rname||tt(d.n),...cardRaceStatus()].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?36:42,sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,y);
  /* predicted time: always the final values, never a mid-animation frame */
  const fin=anim?anim.fin:null;const T=fin?fin.T:$('T').textContent,RN=fin?fin.rng:$('rng').textContent;
  y+=story?330:262;g.font=`400 ${story?280:250}px ${serif}`;g.fillStyle='#fff';g.fillText(T,W/2,y);
@@ -767,11 +768,43 @@ panels.matrix.querySelector('.subnav [data-sub=mx]').dataset.sub='matrixTab';SUB
 /* sport icons in splits */
 function sportSplits(){const ks=['swim','tr','bike','run'];[...$('sp').children].forEach((d,i)=>{if(!d.querySelector('.spi'))d.insertAdjacentHTML('afterbegin',ICON[ks[i]]);});}
 
+
+/* ===== Race date handling, 25 Dec 2026 =====
+   - A race name of the user's own with no date ever set shows "Add race date" / "ใส่วันแข่ง" instead of the example countdown.
+   - The untouched example keeps its example date, labelled as the example.
+   - Only complete dates from 2026 to 2040 are accepted; Buddhist years 2569-2583 are converted (minus 543); partial years are ignored.
+   - Day / month name / year picker replaces the native date field, so day and month cannot be swapped. */
+const EXR='Ironman 70.3 Thailand';
+const DKEY='tn-matrix-date';
+let dateSet=false;
+function isoOk(v){if(typeof v!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v))return false;const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;}
+/* returns a clean ISO date, '' for empty, or null if not acceptable */
+function cleanDate(v){if(v===''||v==null)return '';if(typeof v!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v))return null;let [y,m,d]=v.split('-').map(Number);
+ if(y>=2569&&y<=2583)y-=543;if(y<2026||y>2040)return null;const o=y+'-'+pad(m)+'-'+pad(d);return isoOk(o)?o:null;}
+/* saved data / coach codes: convert Buddhist years and drop partial years, keep anything else that loads */
+function cleanStored(v){if(typeof v!=='string'||!v)return '';if(!/^\d{4}-\d\d-\d\d$/.test(v))return '';let [y,m,d]=v.split('-').map(Number);
+ if(y>=2569&&y<=2583){y-=543;const o=y+'-'+pad(m)+'-'+pad(d);return isoOk(o)?o:'';}
+ if(y<1000)return '';return isoOk(v)?v:'';}
+function ownRaceName(){const n=String(S.rname||'').trim();return !!n&&n!==EXR;}
+function dateMissing(){return touched&&!dateSet&&ownRaceName();}
+function effDate(){return dateMissing()?'':S.date;}
+/* pieces after the race name: countdown and date, or Add race date, or example label */
+
+function raceLine(){const el=$('race');if(!el)return;const d=DIST[S.dist];
+ el.textContent=[S.name,S.rname,...raceStatus()].filter(Boolean).join(' · ');}
+function cardRaceStatus(){return raceStatus().filter(x=>x!=='Add race date'&&x!=='ใส่วันแข่ง');}
+function raceStatus(){const ex=tt(['ตัวอย่าง','example']);
+ if(dateMissing())return [tt(['ใส่วันแข่ง','Add race date'])];
+ const dd=weeksTo(S.date);if(dd==null)return touched&&!S.date&&ownRaceName()?[tt(['ใส่วันแข่ง','Add race date'])]:[];
+ const days=dd<0?tt(['วันแข่งผ่านไปแล้ว','race date has passed']):dd===0?tt(['แข่งวันนี้','race day']):tt(['อีก '+dd+' วัน',dd+' days to go']);
+ const dw=cardDate(S.date);
+ return !touched?[days+' ('+ex+')',dw]:[days,dw];}
+
 /* date in words */
 /* keep 'days to go' and the date together so the race line wraps cleanly */
 function raceWrap(){const el=$('race');if(!el||el.children.length)return;const tx=el.textContent;const nt=tx.replace(/(\d+) (days to go)/,'$1\u00a0$2').replace(/อีก (\d+) วัน/,'อีก\u00a0$1\u00a0วัน').replace(/ · (\d+ \S+ \d{4})$/,' ·\u00a0$1');if(nt!==tx)el.textContent=nt;}
 function dateWords(){const inp=$('f-date');if(!inp)return;let el=$('dateWords');if(!el){el=document.createElement('span');el.id='dateWords';el.className='dw';inp.parentNode.appendChild(el);}
- el.textContent=fmtDate(S.date);}
+ const miss=dateMissing();el.textContent=miss?tt(['ใส่วันแข่ง','Add race date']):(S.date?fmtDate(S.date):'');el.classList.toggle('miss',miss);}
 function fmtDate(v){if(!/^\d{4}-\d\d-\d\d$/.test(v||''))return '';const [y,m,d]=v.split('-').map(Number);const dt=new Date(Date.UTC(y,m-1,d));
  try{return new Intl.DateTimeFormat(L?'en-GB':'th-TH-u-ca-gregory',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}catch{return v}}
 
@@ -826,7 +859,7 @@ function course(){const bs=[...$('sp').children].map(d=>d.querySelector('b'));
  $('courseH').textContent=tt(['เส้นทางการแข่ง','Race course']);
  const d=DIST[S.dist];
  const cond=[S.temp+'°C',S.rh+'%',tt(['ลม ','wind '])+S.wind+' km/h'].join(' · ');
- $('condLine').innerHTML=esc((S.rname||t(d.n))+' · '+cond)+(S.date?' · '+esc(fmtDate(S.date)):'')+' · <a href="#numbers">'+esc(tt(['แก้ไขในข้อมูล','Edit in Numbers']))+'</a>';}
+ $('condLine').innerHTML=esc((S.rname||t(d.n))+' · '+cond)+(dateMissing()?' · <a href="#numbers">'+esc(tt(['ใส่วันแข่ง','Add race date']))+'</a>':S.date?' · '+esc(fmtDate(S.date)):'')+' · <a href="#numbers">'+esc(tt(['แก้ไขในข้อมูล','Edit in Numbers']))+'</a>';}
 
 /* tab switching */
 let cur=null;const pos={};
@@ -857,7 +890,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 
 /* swipe */
 {let x0=null,y0=0,pid=null,lock=null,edge=false,t0=0;
- const bad='input,textarea,select,.drum,#drums,#radar,.rate,.chips,.subnav,table,pre,dialog,#sheet,#shareDlg,#tabbar,#topbar,[contenteditable]';
+ const bad='input,textarea,select,.drum,#drums,#radar .k,.rate,.chips,.subnav,table,pre,dialog,#sheet,#shareDlg,#tabbar,#topbar,[contenteditable]';
  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;if(e.target.closest(bad)){x0=null;return}
   x0=e.clientX;y0=e.clientY;pid=e.pointerId;lock=null;t0=Date.now();edge=e.clientX<22||e.clientX>innerWidth-22;},{passive:true});
  document.addEventListener('pointermove',e=>{if(x0==null||e.pointerId!==pid||lock)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)<12&&Math.abs(dy)<12)return;lock=Math.abs(dx)>Math.abs(dy)*1.4?'x':'y';},{passive:true});
@@ -876,24 +909,24 @@ function tabLabels(){tl.setAttribute('aria-label',tt(['ส่วนของแ�
 function syncTop(){$('topT').textContent=$('T').textContent;}
 
 /* hooks into render/statics/fields */
-const f0=fields;fields=function(){f0();tagFields();};
-const r1=render;render=function(){r1();sportSplits();course();dateWords();raceWrap();showAx();syncTop();};
-const s1=statics;statics=function(){s1();tabLabels();radarLabels();course();dateWords();raceWrap();syncTop();};
+const f0=fields;fields=function(){f0();tagFields();buildDatePicker(true);};
+const r1=render;render=function(){r1();sportSplits();course();dateWords();raceLine();raceWrap();showAx();syncTop();buildDatePicker();persistDateFlag();};
+const s1=statics;statics=function(){s1();tabLabels();radarLabels();course();dateWords();raceLine();raceWrap();syncTop();buildDatePicker(true);};
 $('radar').setAttribute('viewBox','-300 -262 600 524');buildRadarExtras();
 tagFields();sportSplits();tabLabels();radarLabels();course();syncTop();
 /* count-up writes #T; mirror it */
 new MutationObserver(syncTop).observe($('T'),{childList:true,characterData:true,subtree:true});
 if(!RM.matches){$('radar').classList.add('draw');}
 
-/* share dialog: optional Matrix card version, classic stays the default */
+/* share dialog: Matrix card version is the default, classic stays available */
 {let lastL=L;const dlg=$('shareDlg');
  if(dlg){const st=document.createElement('div');st.className='fmts styles';st.setAttribute('role','group');st.id='shareStyles';
-  st.innerHTML='<button type="button" data-style="classic" aria-pressed="true"></button><button type="button" data-style="matrix" aria-pressed="false"></button>';
+  st.innerHTML='<button type="button" data-style="matrix" aria-pressed="true"></button><button type="button" data-style="classic" aria-pressed="false"></button>';
   dlg.querySelector('.fmts').after(st);
   const lab=()=>{st.querySelector('[data-style=classic]').textContent=tt(['แบบเดิม','Classic']);st.querySelector('[data-style=matrix]').textContent=tt(['แบบ Matrix','With Matrix']);st.setAttribute('aria-label',tt(['แบบการ์ด','Card style']));};
   st.onclick=async e=>{const b=e.target.closest('[data-style]');if(!b||b.dataset.style===TN_SHARE.getStyle())return;TN_SHARE.setStyle(b.dataset.style);st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x===b));await TN_SHARE.makeAll();TN_SHARE.showFmt();};
   
-  $('shareBtn')?.addEventListener('click',()=>{setTimeout(()=>{TN_SHARE.setStyle('classic');st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.style==='classic'));lab();},0);return;TN_SHARE.setStyle('classic');st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.style==='classic'));});
+  $('shareBtn')?.addEventListener('click',()=>{setTimeout(()=>{TN_SHARE.setStyle('matrix');st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.style==='matrix'));lab();},0);return;TN_SHARE.setStyle('matrix');st.querySelectorAll('[data-style]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.style==='matrix'));});
   lab();new MutationObserver(()=>{if(L!==lastL){lastL=L;lab();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}}
 
 /* photos: subtle behind the matrix, stronger bands on Race and Training; the app works if one fails */
@@ -904,6 +937,145 @@ if(!RM.matches){$('radar').classList.add('draw');}
  panels.training.insertBefore(band('img/bike-wide.webp','','center 40%'),zSec);}
 fromHash(location.hash,'replace');
 /* loading a code scrolls to top of its tab */
+
+
+/* date state: remember whether the user ever set a date (kept beside the saved data, not inside S, so TN1 codes keep their format) */
+function persistDateFlag(){try{const q=JSON.parse(localStorage.getItem(KEY));if(!q||!q.S)return;if(q.dateSet===dateSet)return;q.dateSet=dateSet;localStorage.setItem(KEY,JSON.stringify(q));}catch{}}
+{let q=null;try{q=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(q&&q.S){const before=q.S.date,after=cleanStored(before);if(before!==after)S.date=after;
+  if(typeof q.dateSet==='boolean')dateSet=q.dateSet;
+  else{const own=String(q.S.rname||'').trim()!==''&&String(q.S.rname||'').trim()!==EXR;
+   /* older saves carry no flag: a date counts as set, unless the race was renamed and the date is still the example's 168-days-ahead date */
+   dateSet=!!q.touched&&!!after&&!(own&&after===EX().date);}}}
+if(S.date&&cleanStored(S.date)!==S.date)S.date=cleanStored(S.date);
+/* training week: without a usable date it falls back to the base phase, the same as an empty date */
+const weekD=week;week=function(s,days){return weekD(s,dateMissing()?null:days);};
+/* loading a coach code: its date counts as set */
+$('load').addEventListener('click',()=>{setTimeout(()=>{if($('lmsg').textContent&&S.date!==undefined){dateSet=!!cleanStored(S.date);if(S.date!==cleanStored(S.date)){S.date=cleanStored(S.date);}persistDateFlag();render();buildDatePicker(true);}},0);});
+$('reset')?.addEventListener('click',()=>{setTimeout(()=>{dateSet=false;persistDateFlag();render();buildDatePicker(true);},0);});
+
+/* picker */
+var MON_TH=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var MON_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function daysIn(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+function buildDatePicker(force){const inp=$('f-date');if(!inp)return;
+ let box=$('dpick');
+ if(!box){box=document.createElement('div');box.id='dpick';box.className='dpick';
+  box.innerHTML='<select id="dp-d" data-dp="d"></select><select id="dp-m" data-dp="m"></select><select id="dp-y" data-dp="y"></select>';
+  inp.after(box);inp.classList.add('nativeDate');inp.tabIndex=-1;inp.setAttribute('aria-hidden','true');
+  const lab=document.querySelector('label[for=f-date]');if(lab)lab.htmlFor='dp-d';
+  box.addEventListener('change',onPick);}
+ if(!force&&box.contains(document.activeElement))return; /* never overwrite while focused */
+ fillPicker();}
+function fillPicker(){
+ const v=dateMissing()?'':(cleanStored(S.date)||'');
+ const [y,m,d]=v?v.split('-').map(Number):[0,0,0];
+ const sd=$('dp-d'),sm=$('dp-m'),sy=$('dp-y');
+ const dl=tt(['วัน','Day']),ml=tt(['เดือน','Month']),yl=tt(['ปี','Year']);
+ sd.setAttribute('aria-label',dl);sm.setAttribute('aria-label',ml);sy.setAttribute('aria-label',yl);
+ const nd=y&&m?daysIn(y,m):31;
+ sd.innerHTML='<option value="">'+esc(dl)+'</option>'+Array.from({length:nd},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+ sm.innerHTML='<option value="">'+esc(ml)+'</option>'+(L?MON_EN:MON_TH).map((n,i)=>'<option value="'+(i+1)+'">'+n+'</option>').join('');
+ const ys=[];for(let k=2026;k<=2040;k++)ys.push(k);if(y&&!ys.includes(y))ys.push(y);ys.sort((a,b)=>a-b);
+ sy.innerHTML='<option value="">'+esc(yl)+'</option>'+ys.map(k=>'<option value="'+k+'">'+(L?k:k+' ('+(k+543)+')')+'</option>').join('');
+ sd.value=d?String(d):'';sm.value=m?String(m):'';sy.value=y?String(y):'';
+ sd.classList.toggle('ph',!d);sm.classList.toggle('ph',!m);sy.classList.toggle('ph',!y);}
+function onPick(){const sd=$('dp-d'),sm=$('dp-m'),sy=$('dp-y');const d=+sd.value,m=+sm.value,y=+sy.value;const er=$('e-date');
+ [sd,sm,sy].forEach(s=>s.classList.toggle('ph',!s.value));
+ if(!sd.value&&!sm.value&&!sy.value){ /* all cleared: no date */
+  if(er)er.textContent='';dateSet=false;S.date='';touched=true;render();persistDateFlag();return;}
+ if(!d||!m||!y){if(er)er.textContent=tt(['เลือกวัน เดือน และปีให้ครบ','Choose day, month and year']);return;}
+ if(d>daysIn(y,m)){if(er)er.textContent=tt(['วันที่ไม่ถูกต้อง','Not a valid date']);return;}
+ const v=cleanDate(y+'-'+pad(m)+'-'+pad(d));if(!v){if(er)er.textContent=tt(['วันที่ไม่ถูกต้อง','Not a valid date']);return;}
+ if(er)er.textContent='';
+ dateSet=true;S.date=v;touched=true;render();persistDateFlag();
+ /* day list length can change with month */
+ const keep=sd.value;const nd=daysIn(y,m);if(sd.options.length-1!==nd){sd.innerHTML='<option value="">'+esc(tt(['วัน','Day']))+'</option>'+Array.from({length:nd},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');sd.value=keep;}}
+
+buildDatePicker(true);render();persistDateFlag();
+
+globalThis.raceStatus=raceStatus;
+
+function cardBelt(s){const avg=MX.reduce((a,k)=>a+s[k],0)/7,score=Math.min(10,s.exp*2)*.3+Math.min(10,s.hrs/2)*.3+avg*.4;return{score,i:clamp(Math.floor(score)-1,0,8)}}
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function fit(g,text,max,weight,size,fam){let s=size;do{g.font=`${weight} ${s}px ${fam}`;if(g.measureText(text).width<=max)break;s-=2}while(s>14);return s}
+/* matrix share card layout (4:5 post and 9:16 story): name and race, time, matrix, splits, belt, conditions, URL */
+async function drawMatrixCard(g,{story,W,H,top,sans,serif}){
+ const A=(typeof anim!=='undefined')?anim:null;const fin=A?A.fin:null;const T=fin?fin.T:$('T').textContent,RN=fin?fin.rng:$('rng').textContent;
+ const d=DIST[S.dist],nm=(S.name||'').trim();
+ const rs=cardRaceStatus();
+ /* fixed rows so nothing overlaps; story keeps 250 px clear at top and bottom */
+ const P=story
+  ? {name:nm?470:0, race:nm?530:500, time:790, timePx:240, range:852, my:1152, R:186, fs:33, sy:1404, ch:146, belt:1590, cond:1590, url:1662}
+  : {name:nm?236:0, race:nm?284:266, time:452, timePx:176, range:498, my:792, R:176, fs:28, sy:1038, ch:148, belt:1230, cond:1294, url:1332};
+ if(nm){fit(g,nm,W-200,500,story?52:46,sans);g.fillStyle='#fff';g.fillText(nm,W/2,P.name);}
+ const race=[S.rname||tt(d.n),...rs].filter(Boolean).join(' · ');fit(g,race,W-160,500,nm?(story?40:36):(story?46:42),sans);g.fillStyle=nm?'rgba(255,255,255,.78)':'#fff';g.fillText(race,W/2,P.race);
+ g.font='400 '+P.timePx+'px '+serif;g.fillStyle='#fff';g.fillText(T,W/2,P.time);
+ g.font='400 '+(story?42:38)+'px '+sans;g.fillStyle='rgba(255,255,255,.84)';g.fillText(RN,W/2,P.range);
+ drawCardMatrix(g,W/2,P.my,P.R,P.fs,sans);
+ const cells=[...document.querySelectorAll('#sp div')];const cols=['#5cc8ff','#c9b8f2','#ff6a5e','#3ccf7e'];
+ const cw=222,gp=20,tot=cells.length*cw+(cells.length-1)*gp,sx=W/2-tot/2,sy=P.sy,ch=P.ch;
+ cells.forEach((dv,i)=>{const x=sx+i*(cw+gp);g.fillStyle='rgba(255,255,255,.06)';g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;rr(g,x,sy,cw,ch,28);g.fill();g.stroke();
+  g.fillStyle=cols[i];rr(g,x+cw/2-24,sy+(story?22:16),48,7,4);g.fill();
+  g.fillStyle='rgba(255,255,255,.76)';g.font='400 '+(story?31:28)+'px '+sans;g.fillText(dv.querySelector('span').textContent,x+cw/2,sy+(story?68:58));
+  g.fillStyle='#fff';g.font='400 '+(story?58:50)+'px '+serif;g.fillText(fin&&fin.sp[i]!=null?fin.sp[i]:dv.querySelector('b').textContent,x+cw/2,sy+(story?124:116));});
+ const b1=cardBelt(S),B=BT[BELT[b1.i]];
+ const cond=S.temp+'°C · '+S.rh+'% · '+tt(['ลม ','wind '])+S.wind+' km/h';
+ const bl=$('bH').textContent+' · '+b1.score.toFixed(1)+'/10';
+ const pill=(cxp,cyp)=>{
+  g.font='500 '+(story?34:32)+'px '+sans;const bw=g.measureText(bl).width+78,bh=story?60:56;
+  g.fillStyle='rgba(8,7,12,.45)';g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=2;rr(g,cxp-bw/2,cyp-bh/2,bw,bh,bh/2);g.fill();g.stroke();
+  g.beginPath();g.arc(cxp-bw/2+34,cyp,13,0,6.2832);g.fillStyle=B[1];g.fill();g.strokeStyle='rgba(255,255,255,.5)';g.stroke();
+  g.fillStyle='#f4efe8';g.fillText(bl,cxp+16,cyp+11);return bw;};
+ if(story){
+  g.font='500 34px '+sans;const bw=g.measureText(bl).width+78;
+  g.font='400 30px '+sans;const cw2=g.measureText(cond).width,gap2=40,x0=W/2-(bw+gap2+cw2)/2;
+  pill(x0+bw/2,P.belt);
+  g.font='400 30px '+sans;g.fillStyle='rgba(244,239,232,.7)';g.textAlign='left';g.fillText(cond,x0+bw+gap2,P.belt+10);g.textAlign='center';
+ } else {
+  pill(W/2,P.belt);
+  g.font='400 27px '+sans;g.fillStyle='rgba(244,239,232,.7)';g.fillText(cond,W/2,P.cond);
+ }
+ /* the example is labelled in the race line: '168 days to go (example)' */
+ const fy=P.url;g.strokeStyle='rgba(244,239,232,.14)';g.lineWidth=2;if(!story){g.beginPath();g.moveTo(140,fy-30);g.lineTo(W-140,fy-30);g.stroke();}
+ g.font='400 '+(story?34:32)+'px '+sans;g.fillStyle='#cfc9d4';g.fillText(tt(['ทำนายเวลาเข้าเส้นชัยของคุณที่ ','Predict your finish time at '])+TN_SHARE_SITE,W/2,fy);
+}
+function drawCardMatrix(g,cx,cy,R,fs,sans){
+ const an=MX.map((_,i)=>-Math.PI/2+i*2*Math.PI/7),pp=(i,r)=>[cx+Math.cos(an[i])*r,cy+Math.sin(an[i])*r];
+ g.save();
+ /* sport sectors outside the ring: swim, bike, run */
+ const seg=2*Math.PI/3,off=-Math.PI/2-seg/2,cols=['#5cc8ff','#ff6a5e','#3ccf7e'];
+ cols.forEach((c,i)=>{g.beginPath();g.arc(cx,cy,R+12,off+i*seg+.04,off+(i+1)*seg-.04);g.strokeStyle=c;g.globalAlpha=.75;g.lineWidth=7;g.lineCap='round';g.stroke();});
+ g.globalAlpha=1;
+ g.strokeStyle='rgba(244,239,232,.20)';g.lineWidth=2.5;
+ for(const q of [.25,.5,.75,1]){g.beginPath();an.forEach((_,i)=>{const [x,y]=pp(i,R*q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();}
+ an.forEach((_,i)=>{const [x,y]=pp(i,R);g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();});
+ g.beginPath();MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();
+ g.fillStyle='rgba(85,51,204,.55)';g.fill();g.strokeStyle='#c9b8f2';g.lineWidth=6;g.lineJoin='round';g.stroke();
+ MX.forEach((k,i)=>{const [x,y]=pp(i,R*S[k]/10);g.beginPath();g.arc(x,y,15,0,6.2832);g.fillStyle='#CC0000';g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();});
+ /* labels: name and score. Top label sits above the ring; bottom labels sit on one line each so they stay close to the ring */
+ const TH={heart:'ใจ',time:'เวลา',reality:'ความเป็นจริง',elements:'ธาตุ',nutrition:'โภชนาการ',knowledge:'ความรู้',motivation:'แรงจูงใจ'};
+ MX.forEach((k,i)=>{const a=an[i],c=Math.cos(a),s=Math.sin(a);
+  const f=F.find(q=>q[0]===k);const name=L?f[3][1]:TH[k];const sc=S[k]+'/10';
+  if(s<-.9){ /* top: name then score, stacked upward from the ring */
+   const yb=cy-(R+26);g.textAlign='center';
+   g.font='500 '+Math.round(fs*.8)+'px '+sans;g.fillStyle='rgba(255,255,255,.66)';g.fillText(sc,cx,yb);
+   g.font='600 '+fs+'px '+sans;g.fillStyle='#fff';g.fillText(name,cx,yb-fs*.86);return;}
+  if(s>.3){ /* bottom: one line, name and score; the pair is kept at least 28 px from the centre line so the two bottom labels never touch */
+   const lr=R+34,y=cy+s*lr;
+   g.textAlign='center';g.font='600 '+fs+'px '+sans;
+   const wn=g.measureText(name).width;g.font='500 '+Math.round(fs*.8)+'px '+sans;const ws=g.measureText(sc).width;const gap=10,tot=wn+gap+ws;
+   const x=c<0?Math.min(cx+c*lr,cx-14-tot/2):Math.max(cx+c*lr,cx+14+tot/2);
+   const base=y+fs*.75;
+   g.textAlign='left';g.font='600 '+fs+'px '+sans;g.fillStyle='#fff';g.fillText(name,x-tot/2,base);
+   g.font='500 '+Math.round(fs*.8)+'px '+sans;g.fillStyle='rgba(255,255,255,.66)';g.fillText(sc,x-tot/2+wn+gap,base);return;}
+  const lr=R+40,x=cx+c*lr,y=cy+s*lr;
+  g.textAlign=c>0?'left':'right';
+  g.font='600 '+fs+'px '+sans;g.fillStyle='#fff';g.fillText(name,x,y-2);
+  g.font='500 '+Math.round(fs*.8)+'px '+sans;g.fillStyle='rgba(255,255,255,.66)';g.fillText(sc,x,y+fs*.9);});
+ g.textAlign='center';g.restore();
+}
+globalThis.drawMatrixCard=drawMatrixCard;globalThis.cardRaceStatus=cardRaceStatus;
 })();
 
 
@@ -1312,6 +1484,25 @@ fieldset.s-swim{border-top:2px solid color-mix(in srgb,var(--c-swim) 55%,transpa
 #topbar .mark{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px!important}
 #topbar .mark .markLogo{display:block;width:26px;height:26px;border-radius:50%}
 @media(max-width:359px){#topbar .mark{font-size:11px!important;letter-spacing:.12em}}
+
+/* race date picker: day / month name / year, unambiguous in every browser language */
+.nativeDate{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important;border:0!important;min-height:0!important}
+.dpick{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.35fr) minmax(0,1.45fr);gap:8px}
+.dpick select{width:100%;min-width:0;min-height:46px;font-size:16px;padding:9px 22px 9px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background-color:rgba(255,255,255,.05);color:var(--z-ink);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.6) 50%),linear-gradient(135deg,rgba(255,255,255,.6) 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.dpick select.ph{color:var(--z-mut)}
+.dpick select option{color:#111;background:#fff}
+.dw.miss{color:var(--z-coral,#ff6a5e)}
+
+/* photo bands: show the whole photo so no crop cuts off the head or hands */
+.photoBand,.photoBand.tall{height:auto!important;aspect-ratio:auto}
+.photoBand img,.photoBand.tall img{height:auto!important;object-fit:contain;object-position:center}
+.ff>div:has(>#dpick){grid-column:1/-1}
+.dpick{max-width:560px}
+
+/* horizontal swipes stay with the page so tab swipes are not cancelled by the browser */
+.tp,#topbar{touch-action:pan-y}
+
+.axInfo:not(.on) *{display:inline-block;max-width:1px;overflow:hidden}
 </style>
 </body>
 </html>
