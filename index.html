@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Predict your triathlon finish time and plan race day, in about 3 minutes. Thai and English, free from Tri Nirvana.">
 <meta name="twitter:image" content="https://matrix.trinirvana.com/og-image.png">
 <meta name="theme-color" content="#08070a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c00'/%3E%3Cpolygon points='32,9 53.9,24.9 45.5,50.6 18.5,50.6 10.1,24.9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpolygon points='32,20 43.4,28.3 39.1,41.7 24.9,41.7 20.6,28.3' fill='%23a45cff' stroke='%23ffb08a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Triathlon race time predictor and calculator in Thai and English from Tri Nirvana. An athlete enters tested thresholds or expected splits, course and weather, and picks numbers on scroll-wheel pickers, taps buttons for the course and weather, and drags seven points on a radar chart; the page updates finish time, splits, pacing, fuelling, 80/20 zones, belt level and a training week. Red header with a black radar disc, white body.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +50,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 @media print{@page{size:A4;margin:12mm 15mm 14mm}body{font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.np,#dock{display:none!important}.band{padding:14px!important}.soft{background:none}.in{max-width:794px}.day,section.keep,tr{break-inside:avoid}}
 </style>
 
+<style>.top .mark{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px!important}.top .mark .markLogo{display:block;width:26px;height:26px;border-radius:50%}.top .appn{white-space:nowrap}</style>
 </head>
 <body>
 <style>
@@ -79,7 +80,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 </style>
 <header id="hero" class="band">
 <div class="in">
- <div class="top"><b class="mark">TRI <i>NIRVANA</i></b><div class="topr"><span class="appn">Mastery Matrix</span><div class="lang np" role="group" aria-label="Language"><button id="lth">ไทย</button><button id="len">EN</button></div></div></div>
+ <div class="top"><b class="mark"><img class="markLogo" src="logo-b-small.png" alt="" width="26" height="26">TRI <i>NIRVANA</i></b><div class="topr"><span class="appn">Mastery Matrix</span><div class="lang np" role="group" aria-label="Language"><button id="lth">ไทย</button><button id="len">EN</button></div></div></div>
  <div class="glance">
   <h1 class="vh">Mastery Matrix</h1>
   <p id="race"></p>
@@ -565,6 +566,8 @@ function shareLabels(){shareBtn.querySelector('span').textContent=tt(['แชร
 async function loadFonts(){try{await Promise.all([document.fonts.load('400 200px "Instrument Serif"'),document.fonts.load('400 60px "Noto Serif Thai"','ก'),document.fonts.load('500 40px "Noto Sans Thai"','ก'),document.fonts.load('600 30px "Inter Tight"'),document.fonts.load('400 30px "Noto Sans Thai"','ก')]);await document.fonts.ready}catch{}}
 function rr(g,x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 function fit(g,text,max,weight,size,fam){let s=size;do{g.font=`${weight} ${s}px ${fam}`;if(g.measureText(text).width<=max)break;s-=2}while(s>14);return s}
+let logoP=null;
+function logoImg(){if(!logoP)logoP=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='logo-b-small.png';});return logoP;}
 async function drawCard(kind){await loadFonts();
  const story=kind==='916',W=1080,H=story?1920:1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const sans='"Inter Tight", "Noto Sans Thai", sans-serif',serif='"Instrument Serif", "Noto Serif Thai", serif';
@@ -578,8 +581,12 @@ async function drawCard(kind){await loadFonts();
  /* wordmark, drawn once: TRI in cream, NIRVANA in coral, tracked like the header pill */
  g.font='600 34px '+sans;try{g.letterSpacing='6px'}catch{}
  const A='TRI',B='NIRVANA',gap=22,wa=g.measureText(A).width,wb=g.measureText(B).width,tw=wa+gap+wb,px=34,pw=tw+px*2,ph=76;
- g.fillStyle='rgba(8,7,12,.42)';g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;rr(g,W/2-pw/2,top-52,pw,ph,ph/2);g.fill();g.stroke();
- g.textAlign='left';g.fillStyle='rgba(255,255,255,.86)';g.fillText(A,W/2-tw/2,top);g.fillStyle='#ff6a5e';g.fillText(B,W/2-tw/2+wa+gap,top);
+ const logo=await logoImg();const ls=logo?60:0,lgap=logo?16:0;
+ const pw2=pw+ls+lgap;
+ g.fillStyle='rgba(8,7,12,.42)';g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;rr(g,W/2-pw2/2,top-52,pw2,ph,ph/2);g.fill();g.stroke();
+ const tx=W/2-pw2/2+px+ls+lgap;
+ if(logo){const ly=top-52+(ph-ls)/2;g.save();g.beginPath();g.arc(W/2-pw2/2+px+ls/2,ly+ls/2,ls/2,0,Math.PI*2);g.clip();g.drawImage(logo,W/2-pw2/2+px,ly,ls,ls);g.restore();}
+ g.textAlign='left';g.fillStyle='rgba(255,255,255,.86)';g.fillText(A,tx,top);g.fillStyle='#ff6a5e';g.fillText(B,tx+wa+gap,top);
  try{g.letterSpacing='0px'}catch{} g.textAlign='center';
  g.font='500 32px '+sans;g.fillStyle='#c9b8f2';g.fillText('Mastery Matrix',W/2,top+76);
  /* who and race */
